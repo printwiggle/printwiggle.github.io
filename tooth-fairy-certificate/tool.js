@@ -3,61 +3,75 @@
   'use strict';
 
   // ---------- Wording. All copy is original to this site. ----------
-  var BODY = {
-    sparkling: [
-      'The tooth was inspected by moonlight and found to be sparkling clean. It now holds a place of honor in the royal collection.',
-      'After careful inspection, this tooth earned top marks for shine. It was clearly brushed every morning and every night.',
-      'This tooth passed inspection with flying colors and has been filed under \u201CExtra Shiny.\u201D'
-    ],
-    good: [
-      'The tooth was inspected by moonlight and found to be in fine condition. A little extra brushing and the next one will dazzle.',
-      'After careful inspection, this tooth was accepted with thanks. Two minutes of brushing, twice a day, will make the next one shine.',
-      'This tooth passed inspection and has been added to the collection. Keep up the brushing!'
-    ],
-    needs: [
-      'The tooth was inspected by moonlight and accepted, with a friendly reminder to brush for two minutes, morning and night.',
-      'After careful inspection, a few sugar bug footprints were found. The holder promises to brush extra well from now on.',
-      'This tooth has been accepted on one condition: more brushing, especially at the back.'
-    ],
-    lost: [
-      'The tooth itself went missing before collection, which happens more often than you would think. It has been counted all the same.',
-      'No tooth was found at the scene, but the gap in the smile is proof enough. This loss is officially on record.',
-      'Although the tooth escaped, the Tooth Fairy\u2019s records confirm that it came out fair and square.'
-    ]
-  };
+  // A page in another language sets window.CARD_TEXT before this file loads. "@" stands for the name, the date or the number.
+  // "{a|b}" lets a line change with the signer: b is used when the name in "Signed by" matches T.altSign.
+  var T = Object.assign({
+    BODY: {
+      sparkling: [
+        'The tooth was inspected by moonlight and found to be sparkling clean. It now holds a place of honor in the royal collection.',
+        'After careful inspection, this tooth earned top marks for shine. It was clearly brushed every morning and every night.',
+        'This tooth passed inspection with flying colors and has been filed under \u201CExtra Shiny.\u201D'
+      ],
+      good: [
+        'The tooth was inspected by moonlight and found to be in fine condition. A little extra brushing and the next one will dazzle.',
+        'After careful inspection, this tooth was accepted with thanks. Two minutes of brushing, twice a day, will make the next one shine.',
+        'This tooth passed inspection and has been added to the collection. Keep up the brushing!'
+      ],
+      needs: [
+        'The tooth was inspected by moonlight and accepted, with a friendly reminder to brush for two minutes, morning and night.',
+        'After careful inspection, a few sugar bug footprints were found. The holder promises to brush extra well from now on.',
+        'This tooth has been accepted on one condition: more brushing, especially at the back.'
+      ],
+      lost: [
+        'The tooth itself went missing before collection, which happens more often than you would think. It has been counted all the same.',
+        'No tooth was found at the scene, but the gap in the smile is proof enough. This loss is officially on record.',
+        'Although the tooth escaped, the Tooth Fairy\u2019s records confirm that it came out fair and square.'
+      ]
+    },
+    // The line under the name. {on} is the date phrase, or nothing when the date is hidden.
+    first: 'has lost a very first tooth{on}. ', nth: 'has lost a @ baby tooth{on}. ', any: 'has lost a baby tooth{on}. ', on: ' on @',
+    blankText: 'has lost tooth number ______ on ______________________. The tooth has been inspected, counted and added to the Tooth Fairy\u2019s collection.',
+    ordinal: function (n) {
+      var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    },
+    title: 'Official Lost Tooth Certificate', name: 'Your Child\u2019s Name', sign: 'The Tooth Fairy', seal: 'Tooth No. @', sealPlain: 'Official',
+    blank: 'Blank version', back: 'Back to filled-in version',
+    locale: 'en-US'
+  }, window.CARD_TEXT);
 
   var $ = function (id) { return document.getElementById(id); };
   var wrap = $('sheetWrap'), sheet = $('sheet'), bodyEl = $('c-body'), nameEl = $('c-name'), textEl = $('c-text'), titleEl = $('c-title');
   var variant = 0, blank = false, edited = false;
-  var DEFAULT_TITLE = 'Official Lost Tooth Certificate';
+  var DEFAULT_TITLE = T.title;
 
   function val(name) {
     var el = document.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : '';
   }
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
-  function ordinal(n) {
-    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
-    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  function voice(line) {
+    var other = T.altSign && T.altSign.test($('f-sign').value);
+    return line.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, other ? '$2' : '$1');
   }
   function dateText() {
     var d = $('f-date').value;
     if (!d) return '';
     var dt = new Date(d + 'T12:00:00');
-    return isNaN(dt) ? '' : dt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return isNaN(dt) ? '' : dt.toLocaleDateString(T.locale, { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
   function buildText() {
     var num = parseInt($('f-num').value, 10) || 0;
     var date = dateText();
     if (blank) {
-      textEl.textContent = 'has lost tooth number ______ on ______________________. The tooth has been inspected, counted and added to the Tooth Fairy\u2019s collection.';
+      textEl.textContent = voice(T.blankText);
       textEl.contentEditable = 'false';
       return;
     }
     textEl.contentEditable = 'true';
-    var lead = num === 1 ? 'has lost a very first tooth' : num > 1 ? 'has lost a ' + ordinal(num) + ' baby tooth' : 'has lost a baby tooth';
-    textEl.textContent = lead + (date ? ' on ' + date : '') + '. ' + BODY[val('care')][variant % 3];
+    var lead = num === 1 ? T.first : num > 1 ? T.nth.replace('@', T.ordinal(num)) : T.any;
+    textEl.textContent = lead.replace('{on}', date ? T.on.replace('@', date) : '') + voice(T.BODY[val('care')][variant % 3]);
   }
 
   function applyLook() {
@@ -65,10 +79,10 @@
     wrap.classList.toggle('paper-a4', val('paper') === 'a4');
 
     var num = parseInt($('f-num').value, 10) || 0;
-    nameEl.textContent = blank ? '' : (clean($('f-name').value) || 'Your Child\u2019s Name');
+    nameEl.textContent = blank ? '' : (clean($('f-name').value) || T.name);
     $('c-date').textContent = blank ? '' : dateText();
-    $('c-sign').textContent = clean($('f-sign').value) || 'The Tooth Fairy';
-    $('c-seal-text').textContent = blank || !num ? 'Official' : 'Tooth No. ' + num;
+    $('c-sign').textContent = clean($('f-sign').value) || T.sign;
+    $('c-seal-text').textContent = blank || !num ? T.sealPlain : T.seal.replace('@', num);
 
     // The page size has to be set in an @page rule, which cannot read CSS variables.
     var tag = $('page-size') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'page-size' }));
@@ -146,9 +160,14 @@
   $('btn-blank').addEventListener('click', function () {
     blank = !blank;
     this.setAttribute('aria-pressed', String(blank));
-    this.textContent = blank ? 'Back to filled-in version' : 'Blank version';
+    this.textContent = blank ? T.back : T.blank;
     $('btn-shuffle').disabled = blank;
     render(true);
+  });
+
+  // Buttons that fill in "Signed by". Only some languages have them.
+  document.querySelectorAll('[data-sign]').forEach(function (b) {
+    b.addEventListener('click', function () { $('f-sign').value = b.dataset.sign; $('f-sign').dispatchEvent(new Event('input', { bubbles: true })); });
   });
 
   $('btn-print').addEventListener('click', function () {
@@ -172,7 +191,7 @@
   if (q.get('sign')) $('f-sign').value = q.get('sign').slice(0, 30);
   if (q.has('num')) { var n = parseInt(q.get('num'), 10); $('f-num').value = n >= 1 && n <= 20 ? String(n) : ''; }
   if (/^[0-2]$/.test(q.get('v') || '')) variant = +q.get('v');
-  if (q.get('blank') === '1') { blank = true; $('btn-blank').setAttribute('aria-pressed', 'true'); $('btn-blank').textContent = 'Back to filled-in version'; $('btn-shuffle').disabled = true; }
+  if (q.get('blank') === '1') { blank = true; $('btn-blank').setAttribute('aria-pressed', 'true'); $('btn-blank').textContent = T.back; $('btn-shuffle').disabled = true; }
 
   var now = new Date();
   var iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
