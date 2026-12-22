@@ -1,0 +1,90 @@
+/* Tooth Fairy Letter Generator. Form and layout come from ../assets/site.css. */
+.sw-lav { background: #7a5bd6; } .sw-mint { background: #2f8f7b; } .sw-rose { background: #c9577a; } .sw-night { background: #27355f; }
+
+/* ---------- Letter sheet ---------- */
+
+.sheet-wrap {
+  --ar: 8.5 / 11; --pw: 8.5in; --ph: 11in;
+  container-type: inline-size;
+  width: 100%; max-width: 620px; margin: 0 auto;
+  aspect-ratio: var(--ar);
+  background: #fff; 
+}
+.sheet-wrap.paper-a4 { --ar: 210 / 297; --pw: 210mm; --ph: 297mm; }
+.sheet-wrap.size-tiny { --pw: 4.25in; --ph: 5.5in; }
+.sheet-wrap.paper-a4.size-tiny { --pw: 105mm; --ph: 148.5mm; }
+
+/* Every size inside the sheet uses cqw, so the screen preview and the printed page are the same layout at different scales. */
+.sheet {
+  --c: #7a5bd6; --c-soft: #efe9ff; --c-ink: #2b2350; --fs: 3.1;
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 9cqw 10cqw 7cqw;
+  color: var(--c-ink); background: #fff;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet.theme-mint { --c: #2f8f7b; --c-soft: #e3f5ef; --c-ink: #173f37; }
+.sheet.theme-rose { --c: #c9577a; --c-soft: #fdeaf0; --c-ink: #4a1d2c; }
+.sheet.theme-night { --c: #27355f; --c-soft: #e8ecf8; --c-ink: #1a2342; }
+
+.frame { position: absolute; inset: 3.2cqw; border: .45cqw solid var(--c); border-radius: 2.4cqw; pointer-events: none; }
+.frame::before { content: ""; position: absolute; inset: .9cqw; border: .15cqw dashed var(--c); border-radius: 1.6cqw; opacity: .7; }
+
+.star { position: absolute; color: var(--c); line-height: 1; pointer-events: none; font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif; }
+.s1 { top: 7cqw; left: 8cqw; font-size: 4.4cqw; }
+.s2 { top: 12cqw; left: 14cqw; font-size: 2.2cqw; opacity: .7; }
+.s3 { top: 8cqw; right: 9cqw; font-size: 3.6cqw; }
+.s4 { top: 14cqw; right: 15cqw; font-size: 2.4cqw; opacity: .7; }
+.s5 { bottom: 9cqw; left: 9cqw; font-size: 3.4cqw; opacity: .8; }
+
+.l-head { text-align: center; flex: none; }
+.tooth { width: 11cqw; height: 11cqw; display: block; margin: 0 auto 1cqw; }
+.tooth path { fill: var(--c-soft); stroke: var(--c); stroke-width: 2.4; stroke-linejoin: round; }
+.tooth .shine { fill: none; stroke-linecap: round; stroke-width: 2; }
+.l-from { margin: 0; font: 600 1.9cqw var(--font-ui); letter-spacing: .32em; text-transform: uppercase; color: var(--c); }
+.l-title { margin: .4cqw 0 0; font: 700 6cqw/1.15 var(--font-serif); color: var(--c-ink); overflow-wrap: anywhere; }
+.l-date { margin: 1cqw 0 0; font: 400 2.1cqw var(--font-ui); color: var(--c); min-height: 2.6cqw; }
+.l-head::after { content: ""; display: block; width: 26cqw; height: .3cqw; background: var(--c); margin: 2.2cqw auto 0; border-radius: 1cqw; opacity: .55; }
+
+.l-body {
+  flex: 1 1 auto; min-height: 0; overflow: hidden;
+  margin-top: 3cqw; padding: 0 1cqw;
+  font-size: calc(var(--fs) * 1cqw); line-height: 1.62;
+  outline: none; border-radius: 1cqw; overflow-wrap: break-word;
+}
+.l-body:focus-visible { box-shadow: 0 0 0 .4cqw var(--c-soft); }
+.font-script .l-body { font-family: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Savoye LET", "Lucida Handwriting", "Apple Chancery", cursive; }
+.font-story .l-body { font-family: var(--font-serif); font-size: calc(var(--fs) * 1.08cqw); }
+.l-body p { margin: 0 0 .75em; }
+.l-body p.sig { margin: .9em 0 0; padding-right: 17cqw; }
+.l-body p.sig b { display: block; font-size: 1.35em; font-weight: 700; color: var(--c); margin-top: .15em; }
+.l-body p.ps { font-size: .9em; opacity: .9; margin-top: .8em; padding-right: 17cqw; }
+
+.l-body .rule { height: 2.05em; border-bottom: .16cqw solid var(--c); opacity: .5; }
+.l-body.is-blank p { margin-bottom: 0; }
+.l-body.is-blank { padding-bottom: 15cqw; }
+
+.l-foot { flex: none; height: 0; position: relative; }
+.seal {
+  position: absolute; right: 0; bottom: 0;
+  width: 15cqw; height: 15cqw; border-radius: 50%;
+  display: grid; place-items: center; text-align: center;
+  border: .35cqw solid var(--c); outline: .15cqw dashed var(--c); outline-offset: -1.3cqw;
+  color: var(--c); background: var(--c-soft);
+  font: 700 1.75cqw/1.25 var(--font-ui); letter-spacing: .12em; text-transform: uppercase;
+  transform: rotate(-9deg);
+}
+
+/* ---------- Print: only the sheet, at real paper size ---------- */
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  main, .tool, .preview { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; position: static !important; }
+  .sheet-wrap {
+    width: var(--pw) !important; height: var(--ph) !important; max-width: none !important;
+    aspect-ratio: auto !important; margin: 0 !important; box-shadow: none !important;
+    break-inside: avoid; page-break-inside: avoid; overflow: hidden;
+  }
+  .sheet-wrap.size-tiny { border-right: 1px dashed #999; border-bottom: 1px dashed #999; }
+  .l-body:focus-visible { box-shadow: none; }
+}

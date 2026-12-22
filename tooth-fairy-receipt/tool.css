@@ -1,0 +1,96 @@
+/* Tooth Fairy Receipt Maker. Form and layout come from ../assets/site.css. */
+.sw-lav { background: #7a5bd6; } .sw-mint { background: #2f8f7b; } .sw-rose { background: #c9577a; } .sw-night { background: #27355f; }
+
+.sw-ink { background: #222; }
+
+/* ---------- Receipt sheet ---------- */
+.sheet-wrap {
+  --ar: 8.5 / 11; --pw: 8.5in; --ph: 11in;
+  container-type: inline-size;
+  width: 100%; max-width: 520px; margin: 0 auto;
+  aspect-ratio: var(--ar);
+  background: #fff; 
+}
+.sheet-wrap.paper-a4 { --ar: 210 / 297; --pw: 210mm; --ph: 297mm; }
+.sheet-wrap.size-tiny { --pw: 4.25in; --ph: 5.5in; }
+.sheet-wrap.paper-a4.size-tiny { --pw: 105mm; --ph: 148.5mm; }
+
+/* The sheet's font size is one container unit times a fit factor. Everything inside is sized in em,
+   so the screen preview and the printed page are the same layout at different scales. */
+.sheet {
+  --c: #222; --c-soft: #f1f1f1; --k: 1;
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 7cqw 10cqw 6cqw;
+  font-size: calc(var(--k) * 1cqw);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, "Courier New", monospace;
+  color: var(--c); background: #fff;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet.theme-lav { --c: #5b3fbf; --c-soft: #efe9ff; }
+.sheet.theme-mint { --c: #1f7362; --c-soft: #e3f5ef; }
+.sheet.theme-rose { --c: #b03f63; --c-soft: #fdeaf0; }
+
+.r-body { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.r-in { margin: auto 0; }
+.r-body p, .r-body dl, .r-body dd { margin: 0; }
+
+.r-head { text-align: center; }
+.tooth { width: 9em; height: 9em; display: block; margin: 0 auto .4em; }
+.tooth path { fill: var(--c-soft); stroke: var(--c); stroke-width: 2.6; stroke-linejoin: round; }
+.r-shop { font-size: 5.6em; font-weight: 700; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; overflow-wrap: anywhere; }
+.r-sub { font-size: 2.5em; letter-spacing: .06em; text-transform: uppercase; margin-top: .3em !important; }
+
+.r-rule { border-top: .3em dashed var(--c); margin: 2em 0 1.6em; opacity: .8; }
+
+.r-rows { font-size: 3.1em; line-height: 1.3; }
+.r-rows > div { display: flex; align-items: baseline; gap: .4em; margin: .28em 0; }
+.r-rows dt { flex: none; max-width: 62%; }
+.r-rows i { flex: 1 1 1em; min-width: 1em; border-bottom: .09em dotted var(--c); opacity: .6; transform: translateY(-.22em); }
+.r-rows dd { flex: 0 1 auto; text-align: right; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+.r-rows .r-th { text-transform: uppercase; letter-spacing: .08em; font-size: .82em; }
+.r-rows .r-th i { border: 0; }
+.r-rows .r-th dd { font-weight: 400; }
+.r-total { font-size: 4.3em; font-weight: 700; text-transform: uppercase; }
+.r-total dd.is-empty { flex: 0 0 38%; height: 1.2em; border-bottom: .07em solid var(--c); }
+.r-total div:has(dd.is-empty) i { border: 0; }
+
+.r-note { font-size: 2.9em; line-height: 1.45; text-align: center; outline: none; border-radius: .3em; overflow-wrap: break-word; }
+.r-note:focus-visible { box-shadow: 0 0 0 .2em var(--c-soft); }
+
+.r-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 3em; margin-top: 2.4em; }
+.r-sig { flex: 1 1 auto; min-width: 0; }
+.r-sig b {
+  display: block; font: 400 4.3em/1.3 "Segoe Script", "Bradley Hand", "Snell Roundhand", "Savoye LET", "Lucida Handwriting", "Apple Chancery", cursive;
+  border-bottom: .04em solid var(--c); white-space: nowrap; overflow: hidden;
+}
+.r-sig span { display: block; font-size: 2em; letter-spacing: .1em; text-transform: uppercase; margin-top: .4em; }
+.r-stamp {
+  flex: none; font-size: 4.2em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1;
+  padding: .3em .5em; margin-right: .25em; border: .12em solid var(--c); border-radius: .25em; transform: rotate(-8deg); opacity: .85;
+  font-family: var(--font-ui); text-align: center;
+}
+.r-stamp.is-small { font-size: 3em; }
+
+.r-bars {
+  height: 6em; margin: 2.6em auto 0; width: 70%;
+  background: repeating-linear-gradient(90deg,
+    var(--c) 0 .4em, transparent .4em .9em, var(--c) .9em 1.1em, transparent 1.1em 1.9em,
+    var(--c) 1.9em 2.6em, transparent 2.6em 2.9em, var(--c) 2.9em 3.1em, transparent 3.1em 3.7em,
+    var(--c) 3.7em 4em, transparent 4em 4.8em);
+}
+.r-fine { font-size: 2.1em; text-align: center; margin-top: .7em !important; letter-spacing: .03em; }
+
+/* ---------- Print: only the sheet, at real paper size ---------- */
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  main, .tool, .preview { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; position: static !important; }
+  .sheet-wrap {
+    width: var(--pw) !important; height: var(--ph) !important; max-width: none !important;
+    aspect-ratio: auto !important; margin: 0 !important; box-shadow: none !important;
+    break-inside: avoid; page-break-inside: avoid; overflow: hidden;
+  }
+  .sheet-wrap.size-tiny { border-right: 1px dashed #999; border-bottom: 1px dashed #999; }
+  .r-note:focus-visible { box-shadow: none; }
+}

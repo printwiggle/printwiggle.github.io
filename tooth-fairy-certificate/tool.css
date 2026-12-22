@@ -1,0 +1,90 @@
+/* Tooth Fairy Certificate Maker. Form and layout come from ../assets/site.css. */
+.sw-lav { background: #7a5bd6; } .sw-mint { background: #2f8f7b; } .sw-rose { background: #c9577a; } .sw-night { background: #27355f; }
+
+.sw-gold { background: #a97a1c; }
+
+/* ---------- Certificate sheet (landscape) ---------- */
+.sheet-wrap {
+  --ar: 11 / 8.5; --pw: 11in; --ph: 8.5in;
+  container-type: inline-size;
+  width: 100%; max-width: 760px; margin: 0 auto;
+  aspect-ratio: var(--ar);
+  background: #fff; 
+}
+.sheet-wrap.paper-a4 { --ar: 297 / 210; --pw: 297mm; --ph: 210mm; }
+
+/* The sheet's font size is one container unit times a fit factor. Everything inside is sized in em,
+   so the screen preview and the printed page are the same layout at different scales. */
+.sheet {
+  --c: #27355f; --c-soft: #e8ecf8; --c-ink: #1a2342; --k: 1;
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 6.4cqw 9cqw 5.6cqw;
+  font-size: calc(var(--k) * 1cqw);
+  color: var(--c-ink); background: #fff; text-align: center;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet.theme-lav { --c: #7a5bd6; --c-soft: #efe9ff; --c-ink: #2b2350; }
+.sheet.theme-mint { --c: #2f8f7b; --c-soft: #e3f5ef; --c-ink: #173f37; }
+.sheet.theme-rose { --c: #c9577a; --c-soft: #fdeaf0; --c-ink: #4a1d2c; }
+.sheet.theme-gold { --c: #a97a1c; --c-soft: #fbf2dc; --c-ink: #3d2c0a; }
+
+.frame { position: absolute; inset: 2.4cqw; border: .55cqw solid var(--c); pointer-events: none; }
+.frame::before { content: ""; position: absolute; inset: .7cqw; border: .16cqw solid var(--c); }
+.frame::after { content: ""; position: absolute; inset: 1.5cqw; border: .1cqw solid var(--c); opacity: .5; }
+.style-playful .frame { border-radius: 3cqw; }
+.style-playful .frame::before { border-style: dashed; border-radius: 2.2cqw; }
+.style-playful .frame::after { display: none; }
+
+.star { position: absolute; color: var(--c); line-height: 1; font-size: 2.6cqw; pointer-events: none; font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif; }
+.s1 { top: 5.2cqw; left: 5.6cqw; } .s2 { top: 5.2cqw; right: 5.6cqw; }
+.s3 { bottom: 5.2cqw; left: 5.6cqw; } .s4 { bottom: 5.2cqw; right: 5.6cqw; }
+.style-classic .star { font-size: 2cqw; }
+
+.c-body { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.c-in { margin: auto 0; }
+.c-body p { margin: 0; }
+.c-kicker { font: 600 1.45em var(--font-ui); letter-spacing: .34em; text-transform: uppercase; color: var(--c); }
+.c-title { font: 700 3.9em/1.15 var(--font-serif); margin-top: .12em !important; outline: none; overflow-wrap: anywhere; }
+.c-pre { font: italic 400 1.9em var(--font-serif); margin-top: .7em !important; color: var(--c); }
+.c-name {
+  --nk: 1;
+  font-size: calc(var(--nk) * 6em); line-height: 1.25; color: var(--c);
+  white-space: nowrap; overflow: hidden;
+  width: 78%; margin: .05em auto 0 !important; min-height: 1.3em;
+  border-bottom: .03em solid var(--c);
+}
+.font-script .c-name, .font-script .c-sig b { font-family: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Savoye LET", "Lucida Handwriting", "Apple Chancery", cursive; }
+.font-story .c-name { font-family: var(--font-serif); font-weight: 700; }
+.font-story .c-sig b { font-family: var(--font-serif); font-style: italic; }
+.c-text {
+  font: 400 2.05em/1.5 var(--font-serif); max-width: 36em; margin: .7em auto 0 !important;
+  outline: none; border-radius: .3em; overflow-wrap: break-word;
+}
+.c-title:focus-visible, .c-text:focus-visible { box-shadow: 0 0 0 .2em var(--c-soft); }
+
+.c-foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 3em; margin-top: 1.6em; }
+.c-line b { display: block; min-height: 1.5em; font: 400 2.1em/1.4 var(--font-serif); border-bottom: .06em solid var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.c-line.c-sig b { color: var(--c); font-size: 2.3em; line-height: 1.3; }
+.c-line span { display: block; margin-top: .35em; font: 600 1.25em var(--font-ui); letter-spacing: .26em; text-transform: uppercase; color: var(--c); }
+.c-seal {
+  width: 12.500em; height: 12.500em; border-radius: 50%;
+  display: grid; place-items: center; align-content: center; gap: .2em;
+  background: var(--c-soft); border: .4em solid var(--c); outline: .14em dashed var(--c); outline-offset: -1.1em;
+}
+.c-seal svg { width: 5em; height: 5em; display: block; }
+.c-seal path { fill: #fff; stroke: var(--c); stroke-width: 2.6; stroke-linejoin: round; }
+.c-seal span { font: 700 .95em/1.2 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+
+/* ---------- Print: only the sheet, at real paper size ---------- */
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  main, .tool, .preview { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; position: static !important; }
+  .sheet-wrap {
+    width: var(--pw) !important; height: var(--ph) !important; max-width: none !important;
+    aspect-ratio: auto !important; margin: 0 !important; box-shadow: none !important;
+    break-inside: avoid; page-break-inside: avoid; overflow: hidden;
+  }
+  .c-title:focus-visible, .c-text:focus-visible { box-shadow: none; }
+}

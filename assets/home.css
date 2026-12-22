@@ -1,0 +1,19 @@
+/* Home page of Print Wiggle. The sheets are pictures of what each tool really prints. */
+.t-letter { --t: #b9a6ff; --ti: #1d1440; }
+.t-cert { --t: #1f3690; --ti: #ffffff; }
+.t-rcpt { --t: #ffc93c; --ti: #2b1d00; }
+.t-eggs { --t: #ff9fb9; --ti: #4a0c22; }
+.hero-text { max-width: 1120px; }
+.hero h1 { font-size: clamp(2.9rem, 7.4vw, 5.8rem); }
+.tile-art { overflow: hidden; align-items: start; min-height: 0; height: 330px; }
+.tile-art img { display: block; width: min(74%, 400px); height: auto; margin-top: 34px; border-radius: 4px; box-shadow: 0 24px 50px rgb(14 33 72 / .35); rotate: -3deg; transition: rotate .5s var(--ease), translate .6s var(--ease); }
+.t-cert img { width: min(82%, 520px); rotate: 2deg; }
+.t-rcpt img { rotate: 3deg; }
+.t-eggs img { rotate: -2deg; }
+.tile:hover img { rotate: 0deg; translate: 0 -14px; }
+@media (min-width: 900px) {
+  .tiles { grid-template-columns: repeat(12, 1fr); }
+  .t-letter { grid-column: span 5; } .t-cert { grid-column: span 7; }
+  .t-rcpt { grid-column: span 7; } .t-eggs { grid-column: span 5; }
+  .tile-art { height: 390px; }
+}
