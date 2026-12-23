@@ -24,3 +24,21 @@
 .see-all { text-align: center; margin: -30px 10px 60px; }
 .see-all .btn { min-height: 58px; padding: 0 34px; font-size: 1.1rem; }
 @media (min-width: 900px) { .t-val { grid-column: span 5; } .t-kid { grid-column: span 7; } }
+
+/* First screen: where to go. */
+.hero-go { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-go .btn { min-height: 58px; padding: 0 30px; font-size: 1.12rem; }
+.hero-go .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* A picture of the same pile, for browsers that cannot draw it live (see home.js). */
+.hero .stage::before {
+  position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: url(img/pile-wide.webp) center bottom / max(100%, 1100px) auto no-repeat;
+}
+.hero .stage.is-flat::before { content: ""; animation: pile-in .35s ease-out; }
+.hero .stage.is-leaving::before { content: ""; animation: pile-out .6s ease-in forwards; }
+@keyframes pile-in { from { opacity: 0; } }
+@keyframes pile-out { to { translate: 0 340px; } }
+.hero .stage.is-flat .stage-3d { display: none; }
+@media (max-width: 599px) { .hero .stage::before { background: url(img/pile-phone.webp) center bottom / 100% auto no-repeat; } }
+@media (max-width: 359px) { .hero h1 { font-size: 2.6rem; } .hero-go .btn { min-height: 52px; } }

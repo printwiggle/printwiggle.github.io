@@ -15,5 +15,36 @@
   M.stage(stage, {
     shapes: ['tooth', 'egg', 'coin', 'star'], drift: [0, 0], max: [34, 64], size: 1.15,
     colors: { tooth: ['#ffffff', '#f3f7ff'], coin: ['#ffc62e'], star: ['#1746d1', '#ffffff'], egg: ['#ff7fa8', '#ffffff', '#7fd86b', '#b48cff', '#ff9a4d'] }
-  }, function (layer) { layer.pour.apply(null, M.middle(stage)); });
+  }, function (layer) {
+    layer.pour.apply(null, M.middle(stage));
+    /* If the picture is already up, it drops away while the live pile falls in. */
+    if (stage.classList.contains('is-flat')) {
+      flat(false);
+      stage.classList.add('is-leaving');
+      setTimeout(function () { stage.classList.remove('is-leaving'); }, 650);
+    }
+    var canvas = stage.querySelector('.stage-3d');
+    if (canvas) canvas.addEventListener('webglcontextlost', function () { flat(true); });
+    watch();
+  });
+
+  /* A still picture of the pile stands in when the live one cannot be drawn:
+     reduced motion, no WebGL, the 3D file missing or not here within a second, the graphics context lost, or under ten frames a second. */
+  function flat(on) { stage.classList.toggle('is-flat', on); }
+  if (M.reduce || !window.WebGLRenderingContext) flat(true);
+  else setTimeout(function () { if (!stage.classList.contains('has-3d')) flat(true); }, 1000);
+
+  /* Counts three seconds of frames. Time in a hidden tab or scrolled away does not count. */
+  function watch() {
+    var frames = 0, start = 0;
+    function tick(now) {
+      if (document.hidden || stage.getBoundingClientRect().bottom < 0) { start = 0; frames = 0; }
+      else if (!start) start = now;
+      else frames++;
+      if (start && now - start > 3000) { if (frames < 30) flat(true); return; }
+      requestAnimationFrame(tick);
+    }
+    document.addEventListener('visibilitychange', function () { start = 0; frames = 0; });
+    requestAnimationFrame(tick);
+  }
 })();
