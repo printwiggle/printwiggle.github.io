@@ -21,11 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ein ausgedruckter Brief von der Zahnfee">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#b9a6ff">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../tooth-fairy-letter/tool.css">
+<link rel="stylesheet" href="../../assets/studio.css">
+<link rel="stylesheet" href="../../assets/desk.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -129,17 +131,15 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#tool">Direkt zum Zahnfee-Brief</a>
+<body class="studio pw p-letter">
+<a class="skip" href="#controls">Direkt zum Zahnfee-Brief</a>
 
-<header class="site-header no-print">
-  <div class="wrap">
-    <a class="brand" href="../../">Print <span>Wiggle</span></a>
-    <nav class="site-nav" aria-label="Hauptmenü">
-      <a href="../../de/zahnfee-urkunde/">Urkunde</a>
-      <details class="lang"><summary aria-label="Sprache: Deutsch">Deutsch</summary><ul><li><a href="../../tooth-fairy-letter/" lang="en" hreflang="en">English</a></li><li><a href="../../es/carta-raton-perez/" lang="es" hreflang="es">Español</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top no-print">
+  <a class="brand" href="../../">Print <span>Wiggle</span></a>
+  <nav aria-label="Hauptmenü">
+    <a href="../../de/zahnfee-urkunde/">Urkunde</a>
+    <details class="lang"><summary aria-label="Sprache: Deutsch">Deutsch</summary><ul><li><a href="../../tooth-fairy-letter/" lang="en" hreflang="en">English</a></li><li><a href="../../es/carta-raton-perez/" lang="es" hreflang="es">Español</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
@@ -147,12 +147,12 @@
     <div class="side no-print">
       <nav class="breadcrumb" aria-label="Brotkrümelnavigation"><a href="../../" hreflang="en">Startseite (englisch)</a> / Zahnfee-Brief</nav>
       <h1>Zahnfee-Brief zum Ausdrucken</h1>
-      <p class="lede">Trag den Namen ein, wähle aus, was mit dem Zahn passiert ist, und der Brief von der Zahnfee ist fertig. Als ganze Seite fürs Erinnerungsalbum oder als winziger Zettel fürs Kopfkissen. Was du eintippst, bleibt auf deinem Gerät.</p>
+      
     </div>
 
     <section class="preview" aria-label="Vorschau des Briefs">
       <div class="sticky">
-      <div class="stage" id="stage" data-shapes="tooth,star,coin">
+      <div class="stage beside" id="stage" data-shapes="tooth,star,coin">
       <div class="sheet-wrap paper-a4" id="sheetWrap">
         <article class="sheet theme-lav font-script" id="sheet">
           <div class="frame" aria-hidden="true"></div>
@@ -186,179 +186,70 @@
     </section>
 
     <form class="controls no-print" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>Das Wichtigste</legend>
-
-        <label class="field">
-          <span>Vorname des Kindes</span>
-          <input type="text" id="f-name" maxlength="24" placeholder="z. B. Mia" inputmode="text" autocapitalize="words">
-        </label>
-
-        <div class="field">
-          <span id="lbl-occasion">Was ist passiert?</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-occasion">
-            <label><input type="radio" name="occasion" value="first" checked><b>Erster Zahn</b></label>
-            <label><input type="radio" name="occasion" value="another"><b>Noch ein Zahn</b></label>
-            <label><input type="radio" name="occasion" value="lost"><b>Zahn ist weg</b></label>
-            <label><input type="radio" name="occasion" value="late"><b>Zahnfee kommt zu spät</b></label>
-            <label><input type="radio" name="occasion" value="dentist"><b>Beim Zahnarzt gezogen</b></label>
-          </div>
-        </div>
-
-        <div class="field" id="row-care">
-          <span id="lbl-care">Wie sah der Zahn aus?</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-care">
-            <label><input type="radio" name="care" value="sparkling" checked><b>Blitzblank</b></label>
-            <label><input type="radio" name="care" value="good"><b>Ganz gut</b></label>
-            <label><input type="radio" name="care" value="needs"><b>Mehr putzen, bitte</b></label>
-          </div>
-        </div>
-
-        <label class="field">
-          <span>Was hat sie dagelassen? <i>(freiwillig)</i></span>
-          <input type="text" id="f-gift" maxlength="40" placeholder="z. B. einen goldenen Taler">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Nach deinem Geschmack</legend>
-
-        <div class="field">
-          <span id="lbl-length">Länge</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-length">
-            <label><input type="radio" name="length" value="full" checked><b>Ganzer Brief</b></label>
-            <label><input type="radio" name="length" value="short"><b>Kurze Nachricht</b></label>
-          </div>
-        </div>
-
+      <div class="write fill">
+        <label class="row"><span>Vorname des Kindes</span><input type="text" id="f-name" maxlength="24" placeholder="z. B. Mia" inputmode="text" autocapitalize="words"></label><div class="row"><span>Was ist passiert?</span><span class="pick" data-pick="Was ist passiert?"><span hidden><label><input type="radio" name="occasion" value="first" checked>Erster Zahn</label><label><input type="radio" name="occasion" value="another">Noch ein Zahn</label><label><input type="radio" name="occasion" value="lost">Zahn ist weg</label><label><input type="radio" name="occasion" value="late">Zahnfee kommt zu spät</label><label><input type="radio" name="occasion" value="dentist">Beim Zahnarzt gezogen</label></span></span></div>
+        <div id="row-care"><div class="row"><span>Wie sah der Zahn aus?</span><span class="pick" data-pick="Wie sah der Zahn aus?"><span hidden><label><input type="radio" name="care" value="sparkling" checked>Blitzblank</label><label><input type="radio" name="care" value="good">Ganz gut</label><label><input type="radio" name="care" value="needs">Mehr putzen, bitte</label></span></span></div></div>
+        <label class="row"><span>Was hat sie dagelassen?</span><input type="text" id="f-gift" maxlength="40" placeholder="z. B. einen goldenen Taler"></label><div class="row"><span>Länge</span><span class="pick" data-pick="Länge"><span hidden><label><input type="radio" name="length" value="full" checked>Ganzer Brief</label><label><input type="radio" name="length" value="short">Kurze Nachricht</label></span></span></div><div class="row"><span>Größe</span><span class="pick" data-pick="Größe"><span hidden><label><input type="radio" name="size" value="full" checked>Ganze Seite</label><label><input type="radio" name="size" value="tiny">Winziger Feenbrief</label></span></span></div><label class="row"><span>Unterschrieben von</span><input type="text" id="f-sign" maxlength="30" value="Die Zahnfee"></label>
+        <label class="row"><span>Datum</span><input type="date" id="f-date"></label>
         <label class="check"><input type="checkbox" id="f-ps"> Lustiges PS anhängen</label>
-
-        <div class="row2">
-          <label class="field">
-            <span>Datum <i>(leeren zum Ausblenden)</i></span>
-            <input type="date" id="f-date">
-          </label>
-          <label class="field">
-            <span>Unterschrieben von</span>
-            <input type="text" id="f-sign" maxlength="30" value="Die Zahnfee">
-          </label>
-        </div>
-
-        <div class="field">
-          <span id="lbl-theme">Farbe</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-theme">
-            <label><input type="radio" name="theme" value="lav" checked><span><i class="sw sw-lav"></i>Lavendel</span></label>
-            <label><input type="radio" name="theme" value="mint"><span><i class="sw sw-mint"></i>Mint</span></label>
-            <label><input type="radio" name="theme" value="rose"><span><i class="sw sw-rose"></i>Rosa</span></label>
-            <label><input type="radio" name="theme" value="night"><span><i class="sw sw-night"></i>Nachtblau</span></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <span id="lbl-font">Schrift</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-font">
-            <label><input type="radio" name="font" value="script" checked><b>Handschrift</b></label>
-            <label><input type="radio" name="font" value="story"><b>Märchenbuch</b></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Drucken</legend>
-        <div class="row2">
-        <div class="field">
-          <span id="lbl-paper">Papier</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-paper">
-            <label><input type="radio" name="paper" value="a4" checked><b>A4</b></label>
-            <label><input type="radio" name="paper" value="letter"><b>US Letter</b></label>
-          </div>
-        </div>
-        <div class="field">
-          <span id="lbl-size">Größe</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-size">
-            <label><input type="radio" name="size" value="full" checked><b>Ganze Seite</b></label>
-            <label><input type="radio" name="size" value="tiny"><b>Winziger Feenbrief</b></label>
-          </div>
-        </div>
-        </div>
         <p class="hint" id="size-hint" hidden>Der Feenbrief wird oben links in Viertelgröße gedruckt, bei A4 also so groß wie eine Postkarte. An der gestrichelten Linie ausschneiden.</p>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-print">Brief drucken</button>
-          <button type="button" class="btn" id="btn-shuffle">Anderer Text</button>
-          <button type="button" class="btn" id="btn-blank" aria-pressed="false">Leere Vorlage</button>
-        </div>
-        <p class="hint">Als PDF speichern: auf Drucken tippen und als Drucker <b>Als PDF speichern</b> wählen. Du kannst auch in den Brief tippen und jeden Satz ändern.</p>
-      </fieldset>
+      </div>
+      <div class="dock">
+        <div class="part"><div class="dyes" role="radiogroup" aria-label="Farbe"><label title="Lavendel"><input type="radio" name="theme" value="lav" checked aria-label="Lavendel"><i class="sw sw-lav"></i></label><label title="Mint"><input type="radio" name="theme" value="mint" aria-label="Mint"><i class="sw sw-mint"></i></label><label title="Rosa"><input type="radio" name="theme" value="rose" aria-label="Rosa"><i class="sw sw-rose"></i></label><label title="Nachtblau"><input type="radio" name="theme" value="night" aria-label="Nachtblau"><i class="sw sw-night"></i></label></div><span class="pick" data-pick="Schrift"><span hidden><label><input type="radio" name="font" value="script" checked>Handschrift</label><label><input type="radio" name="font" value="story">Märchenbuch</label></span></span><span class="pick" data-pick="Papier"><span hidden><label><input type="radio" name="paper" value="a4" checked>A4</label><label><input type="radio" name="paper" value="letter">US Letter</label></span></span></div>
+        <button type="button" class="play" id="btn-shuffle">Anderer Text</button><button type="button" class="play" id="btn-blank" aria-pressed=false>Leere Vorlage</button>
+        <button type="button" class="go" id="btn-print">Brief drucken</button>
+      </div>
     </form>
   </div>
 
-  <!-- Ad slot placeholder: one unit below the tool, never between the form and the print button. Leave empty until an ad account is approved. -->
+  <div class="under no-print">
+    <section class="band tries night">
+      <h2>Welcher Brief passt heute Nacht?</h2>
+      <div class="more-row">
+        <button type="button" class="more-card" data-set='{"occasion": "first"}'><span class="desk" style="background:#b9a6ff"><img src="../../assets/printables/de-first.webp" alt="" loading="lazy"></span><b>Der erste Zahn</b><span>Der allererste hat eine ganze Seite verdient. Mit <b>Erster Zahn</b> wird im Brief gefeiert, was für ein großer Tag das ist.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "lost"}'><span class="desk" style="background:#7fdcc2"><img src="../../assets/printables/de-lost.webp" alt="" loading="lazy"></span><b>Der Zahn ist verschwunden oder verschluckt</b><span>Mit dem Brötchen verschluckt, in der Schule verloren, im Abfluss gelandet: Das kommt vor. Wähle <b>Zahn ist weg</b>, dann erklärt die Zahnfee, warum er trotzdem zählt.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "late"}'><span class="desk" style="background:#ffc93c"><img src="../../assets/printables/de-late.webp" alt="" loading="lazy"></span><b>Die Zahnfee hat es vergessen</b><span>Das passiert in den besten Familien. Wähle <b>Zahnfee kommt zu spät</b>, dann gibt es eine Entschuldigung und eine gute Ausrede für den nächsten Morgen.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "dentist"}'><span class="desk" style="background:#ff9fb9"><img src="../../assets/printables/de-dentist.webp" alt="" loading="lazy"></span><b>Der Zahn wurde gezogen</b><span>Mit <b>Beim Zahnarzt gezogen</b> geht es im Brief ums Mutigsein.</span></button>
+      </div>
+    </section>
 
-  <div class="wrap read no-print">
-    <section class="tips"><div>
-    <h2>So geht’s</h2>
-    <ol>
-      <li><b>Angaben machen.</b> Der Vorname und was mit dem Zahn passiert ist, mehr braucht es nicht.</li>
-      <li><b>Brief oder kurze Nachricht wählen.</b> Farbe und Schrift kannst du ändern, und jeder Satz lässt sich direkt im Brief umschreiben.</li>
-      <li><b>Ausdrucken.</b> Als ganze Seite zum Aufheben oder als winziger Feenbrief fürs Kopfkissen.</li>
-    </ol>
-    </div><div>
-    <h2>Fünf Kleinigkeiten, die den Brief echt wirken lassen</h2>
-    <ul>
-      <li><b>Klein drucken.</b> Ein Brief im Postkartenformat sieht aus, als hätte ihn jemand mit sehr kleinen Händen geschrieben.</li>
-      <li><b>Ein echtes Detail erwähnen.</b> Wie lange der Zahn gewackelt hat oder was es gerade zu essen gab, als er herausfiel.</li>
-      <li><b>Mehrmals falten.</b> Ein winziges Päckchen aufzufalten ist viel spannender als ein glattes Blatt.</li>
-      <li><b>Nicht von Hand schreiben.</b> Kinder erkennen die Schrift ihrer Eltern früher, als man denkt.</li>
-      <li><b>Einen zweiten ausdrucken.</b> Mit Datum im Album aufgehoben, wird daraus mit der Zeit eine kleine Zahngeschichte.</li>
-    </ul>
-    </div></section>
-    <section>
-    <h2>Welcher Brief passt heute Nacht?</h2>
-    <div class="kinds is-four">
-    <div>
-    <h3>Der erste Zahn</h3>
-    <p>Der allererste hat eine ganze Seite verdient. Mit <b>Erster Zahn</b> wird im Brief gefeiert, was für ein großer Tag das ist.</p>
-    </div>
-    <div>
-    <h3>Der Zahn ist verschwunden oder verschluckt</h3>
-    <p>Mit dem Brötchen verschluckt, in der Schule verloren, im Abfluss gelandet: Das kommt vor. Wähle <b>Zahn ist weg</b>, dann erklärt die Zahnfee, warum er trotzdem zählt.</p>
-    </div>
-    <div>
-    <h3>Die Zahnfee hat es vergessen</h3>
-    <p>Das passiert in den besten Familien. Wähle <b>Zahnfee kommt zu spät</b>, dann gibt es eine Entschuldigung und eine gute Ausrede für den nächsten Morgen.</p>
-    </div>
-    <div>
-    <h3>Der Zahn wurde gezogen</h3>
-    <p>Mit <b>Beim Zahnarzt gezogen</b> geht es im Brief ums Mutigsein.</p>
-    </div>
-    </div>
+    <section class="split top-split ">
+      <div><h2 class="is-long">So geht’s</h2><p class="lead">Trag den Namen ein, wähle aus, was mit dem Zahn passiert ist, und der Brief von der Zahnfee ist fertig. Als ganze Seite fürs Erinnerungsalbum oder als winziger Zettel fürs Kopfkissen. Was du eintippst, bleibt auf deinem Gerät.</p></div>
+      <ol class="steps "><li><b>Angaben machen.</b> Der Vorname und was mit dem Zahn passiert ist, mehr braucht es nicht.</li><li><b>Brief oder kurze Nachricht wählen.</b> Farbe und Schrift kannst du ändern, und jeder Satz lässt sich direkt im Brief umschreiben.</li><li><b>Ausdrucken.</b> Als ganze Seite zum Aufheben oder als winziger Feenbrief fürs Kopfkissen.</li></ol>
     </section>
-    <section>
-    <h2>Was Eltern oft fragen</h2>
-    <details><summary>Kostet der Zahnfee-Brief etwas?</summary><p>Nein. Du kannst so viele Briefe drucken, wie du möchtest, ohne Anmeldung und ohne Wasserzeichen.</p></details>
-    <details><summary>Wird der Name meines Kindes irgendwohin geschickt?</summary><p>Nein. Alles entsteht direkt in deinem Browser. Was du eintippst, wird weder hochgeladen noch gespeichert und ist weg, sobald du die Seite schließt.</p></details>
-    <details><summary>Kommt die Zahnfee auch, wenn der Zahn verschluckt wurde?</summary><p>In unserem Brief schon. Wähle „Zahn ist weg“, dann schreibt sie, dass sie den Zahn selbst gar nicht braucht.</p></details>
-    <details><summary>Was mache ich, wenn die Zahnfee den Zahn vergessen hat?</summary><p>Wähle „Zahnfee kommt zu spät“ und leg den Brief in der nächsten Nacht hin. Er beginnt mit einer Entschuldigung und einem Grund für die Verspätung.</p></details>
-    <details><summary>Kann ich eine leere Vorlage ausdrucken und selbst schreiben?</summary><p>Ja. Tippe auf „Leere Vorlage“, dann bekommst du das Briefpapier mit Linien.</p></details>
-    <details><summary>Kann ich den Brief als PDF speichern?</summary><p>Ja. Tippe auf „Brief drucken“ und wähle im Druckfenster „Als PDF speichern“ als Drucker.</p></details>
-    <details><summary>Warum fehlen beim Drucken die Farben?</summary><p>Manche Browser lassen Hintergrundfarben weg, um Tinte zu sparen. Öffne im Druckfenster „Weitere Einstellungen“ und schalte „Hintergrundgrafiken“ ein.</p></details>
+
+    <section class="band five">
+      <h2 class="is-long">Fünf Kleinigkeiten, die den Brief echt wirken lassen</h2>
+      <ol class="steps wide"><li><b>Klein drucken.</b> Ein Brief im Postkartenformat sieht aus, als hätte ihn jemand mit sehr kleinen Händen geschrieben.</li><li><b>Ein echtes Detail erwähnen.</b> Wie lange der Zahn gewackelt hat oder was es gerade zu essen gab, als er herausfiel.</li><li><b>Mehrmals falten.</b> Ein winziges Päckchen aufzufalten ist viel spannender als ein glattes Blatt.</li><li><b>Nicht von Hand schreiben.</b> Kinder erkennen die Schrift ihrer Eltern früher, als man denkt.</li><li><b>Einen zweiten ausdrucken.</b> Mit Datum im Album aufgehoben, wird daraus mit der Zeit eine kleine Zahngeschichte.</li></ol>
     </section>
-    <section>
-    <h2>Mehr von der Zahnfee</h2>
-    <ul class="more">
-      <li><a href="../../de/zahnfee-urkunde/">Zahnfee-Urkunde</a>: die amtliche Bestätigung für jeden verlorenen Milchzahn.</li>
-      <li><a href="../../tooth-fairy-receipt/" hreflang="en">Zahnfee-Quittung (auf Englisch)</a>: ein winziger Kassenbon für einen Zahn, mit ausgezahltem Betrag.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Was Eltern oft fragen</h2>
+      <div>
+        <details><summary>Kostet der Zahnfee-Brief etwas?</summary><p>Nein. Du kannst so viele Briefe drucken, wie du möchtest, ohne Anmeldung und ohne Wasserzeichen.</p></details>
+        <details><summary>Wird der Name meines Kindes irgendwohin geschickt?</summary><p>Nein. Alles entsteht direkt in deinem Browser. Was du eintippst, wird weder hochgeladen noch gespeichert und ist weg, sobald du die Seite schließt.</p></details>
+        <details><summary>Kommt die Zahnfee auch, wenn der Zahn verschluckt wurde?</summary><p>In unserem Brief schon. Wähle „Zahn ist weg“, dann schreibt sie, dass sie den Zahn selbst gar nicht braucht.</p></details>
+        <details><summary>Was mache ich, wenn die Zahnfee den Zahn vergessen hat?</summary><p>Wähle „Zahnfee kommt zu spät“ und leg den Brief in der nächsten Nacht hin. Er beginnt mit einer Entschuldigung und einem Grund für die Verspätung.</p></details>
+        <details><summary>Kann ich eine leere Vorlage ausdrucken und selbst schreiben?</summary><p>Ja. Tippe auf „Leere Vorlage“, dann bekommst du das Briefpapier mit Linien.</p></details>
+        <details><summary>Kann ich den Brief als PDF speichern?</summary><p>Ja. Tippe auf „Brief drucken“ und wähle im Druckfenster „Als PDF speichern“ als Drucker.</p></details>
+        <details><summary>Warum fehlen beim Drucken die Farben?</summary><p>Manche Browser lassen Hintergrundfarben weg, um Tinte zu sparen. Öffne im Druckfenster „Weitere Einstellungen“ und schalte „Hintergrundgrafiken“ ein.</p></details>
+      </div>
+    </section>
+    <p class="pdf">Als PDF speichern: auf Drucken tippen und als Drucker <b>Als PDF speichern</b> wählen. Du kannst auch in den Brief tippen und jeden Satz ändern.</p>
+
+    <section class="more">
+      <h2 class="is-long">Mehr von der Zahnfee</h2>
+      <div class="more-row">
+        <a class="more-card" href="../../de/zahnfee-urkunde/"><span class="desk" style="background:#7fdcc2"><img src="../../assets/printables/de-certificate.webp" alt="" loading="lazy"></span><b>Zahnfee-Urkunde</b><span>Die amtliche Bestätigung für jeden verlorenen Milchzahn.</span></a>
+        <a class="more-card" href="../../tooth-fairy-receipt/" hreflang="en"><span class="desk" style="background:#ffc93c"><img src="../../assets/printables/tooth-fairy-receipt.webp" alt="" loading="lazy"></span><b>Zahnfee-Quittung (auf Englisch)</b><span>Ein winziger Kassenbon für einen Zahn, mit ausgezahltem Betrag.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer no-print">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Print Wiggle. Kostenlose Vorlagen für kleine große Momente.</span>
-    <span>Auf Englisch: <a href="../../printables/" hreflang="en">Alle Vorlagen</a> · <a href="../../about/" hreflang="en">Über uns</a> · <a href="../../contact/" hreflang="en">Kontakt</a> · <a href="../../privacy/" hreflang="en">Datenschutz</a></span>
-  </div>
+<footer class="bottom no-print">
+  <span>© <span id="year">2026</span> Print Wiggle. Kostenlose Vorlagen für kleine große Momente.</span>
+  <span>Auf Englisch: <a href="../../printables/" hreflang="en">Alle Vorlagen</a> · <a href="../../about/" hreflang="en">Über uns</a> · <a href="../../contact/" hreflang="en">Kontakt</a> · <a href="../../privacy/" hreflang="en">Datenschutz</a></span>
 </footer>
 
 <script>
@@ -457,5 +348,6 @@ window.CARD_TEXT = {
 <script src="../../assets/motion.js"></script>
 <script src="../../tooth-fairy-letter/tool.js"></script>
 <script src="../../assets/paper.js"></script>
+<script src="../../assets/studio.js"></script>
 </body>
 </html>

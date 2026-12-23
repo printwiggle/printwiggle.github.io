@@ -31,6 +31,7 @@
     return '<svg viewBox="0 0 100 128"><path class="r-tail" d="M31 82 20 124l14-7 9 11 9-38zM69 82l11 42-14-7-9 11-9-38z"/>' + edge + '<circle class="r-edge" cx="50" cy="50" r="42"/><circle class="r-mid" cx="50" cy="50" r="39"/><circle class="r-in" cx="50" cy="50" r="35.500"/>' + (art === 'two' ? TWO : art).replace(/class="r-line"/g, 'fill="none" stroke="var(--c)" stroke-width="3.500" stroke-linecap="round"') + '</svg>';
   }
 
+  window.AWARD_ART = function (id) { return rosette(AWARD[id][2]); };
   var $ = function (id) { return document.getElementById(id); };
   var wrap = $('sheetWrap'), sheet = $('sheet'), bodyEl = $('c-body'), nameEl = $('c-name'), textEl = $('c-text'), titleEl = $('c-title');
   var variant = 0, blank = false;

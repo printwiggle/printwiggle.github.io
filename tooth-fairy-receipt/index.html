@@ -16,11 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A tooth fairy receipt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#7fd0ff">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/desk.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,18 +66,16 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#tool">Skip to the receipt maker</a>
+<body class="studio pw p-receipt">
+<a class="skip" href="#controls">Skip to the receipt maker</a>
 
-<header class="site-header no-print">
-  <div class="wrap">
-    <a class="brand" href="../">Print <span>Wiggle</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../printables/">All printables</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch: Zahnfee-Brief</a></li><li><a href="../es/carta-raton-perez/" lang="es" hreflang="es">Español: Carta del Ratón Pérez</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top no-print">
+  <a class="brand" href="../">Print <span>Wiggle</span></a>
+  <nav aria-label="Main">
+    <a href="../printables/">All printables</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch: Zahnfee-Brief</a></li><li><a href="../es/carta-raton-perez/" lang="es" hreflang="es">Español: Carta del Ratón Pérez</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
@@ -83,12 +83,12 @@
     <div class="side no-print">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Tooth Fairy Receipt Maker</nav>
       <h1>Free Printable Tooth Fairy Receipt</h1>
-      <p class="lede">One tooth received, inspected and paid for. Fill in the details, print the receipt and leave it under the pillow with the money. Nothing you type leaves this device.</p>
+      
     </div>
 
     <section class="preview" aria-label="Receipt preview">
       <div class="sticky">
-      <div class="stage" id="stage" data-shapes="coin,tooth">
+      <div class="stage beside" id="stage" data-shapes="coin,tooth">
       <div class="sheet-wrap size-tiny" id="sheetWrap">
         <article class="sheet theme-ink" id="sheet">
           <div class="r-body" id="r-body">
@@ -145,18 +145,8 @@
     </section>
 
     <form class="controls no-print" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>The transaction</legend>
-
-        <label class="field">
-          <span>Received from <i>(child's name)</i></span>
-          <input type="text" id="f-name" maxlength="24" placeholder="e.g. Mia" inputmode="text" autocapitalize="words">
-        </label>
-
-        <div class="row2">
-          <label class="field">
-            <span>Which tooth is this?</span>
-            <select id="f-num">
+      <div class="write fill till">
+        <label class="row"><span>Received from</span><input type="text" id="f-name" maxlength="24" placeholder="e.g. Mia" inputmode="text" autocapitalize="words"></label><label class="row"><span>Which tooth is this?</span><select id="f-num">
               <option value="" selected>Don't say</option>
               <option value="1">First tooth</option>
               <option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option>
@@ -166,176 +156,71 @@
               <option value="14">14th</option><option value="15">15th</option><option value="16">16th</option>
               <option value="17">17th</option><option value="18">18th</option><option value="19">19th</option>
               <option value="20">20th</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Date <i>(clear to hide)</i></span>
-            <input type="date" id="f-date">
-          </label>
-        </div>
-
-        <div class="field">
-          <span id="lbl-care">Condition of the tooth</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-care">
-            <label><input type="radio" name="care" value="sparkling" checked><b>Sparkling</b></label>
-            <label><input type="radio" name="care" value="good"><b>Good</b></label>
-            <label><input type="radio" name="care" value="needs"><b>Needs more brushing</b></label>
-            <label><input type="radio" name="care" value="lost"><b>Not found</b></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <span id="lbl-from">Collected from</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-from">
-            <label><input type="radio" name="place" value="pillow" checked><b>Under the pillow</b></label>
-            <label><input type="radio" name="place" value="box"><b>Tooth box</b></label>
-            <label><input type="radio" name="place" value="table"><b>Bedside table</b></label>
-            <label><input type="radio" name="place" value="glass"><b>Glass of water</b></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>The payment</legend>
-
-        <div class="field">
-          <span id="lbl-cur">Currency</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-cur">
-            <label><input type="radio" name="cur" value="usd" checked><b>$</b></label>
-            <label><input type="radio" name="cur" value="gbp"><b>£</b></label>
-            <label><input type="radio" name="cur" value="eur"><b>€</b></label>
-            <label><input type="radio" name="cur" value="none"><b>None</b></label>
-          </div>
-        </div>
-
-        <div class="row2">
-          <label class="field">
-            <span>Amount paid <i>(optional)</i></span>
-            <input type="text" id="f-amount" maxlength="18" placeholder="e.g. 2.00" inputmode="decimal">
-          </label>
-          <label class="field">
-            <span>Receipt number</span>
-            <input type="text" id="f-no" maxlength="16">
-          </label>
-        </div>
-        <p class="hint">Leave the amount empty to print a blank line. You can also type words, such as <b>1 gold coin</b>.</p>
-
-        <label class="field">
-          <span>Signed by</span>
-          <input type="text" id="f-sign" maxlength="30" value="The Tooth Fairy">
-        </label>
-
-        <div class="field">
-          <span id="lbl-theme">Ink color</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-theme">
-            <label><input type="radio" name="theme" value="ink" checked><span><i class="sw sw-ink"></i>Black</span></label>
-            <label><input type="radio" name="theme" value="lav"><span><i class="sw sw-lav"></i>Lavender</span></label>
-            <label><input type="radio" name="theme" value="mint"><span><i class="sw sw-mint"></i>Mint</span></label>
-            <label><input type="radio" name="theme" value="rose"><span><i class="sw sw-rose"></i>Rose</span></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Print</legend>
-        <div class="row2">
-          <div class="field">
-            <span id="lbl-paper">Paper</span>
-            <div class="chips" role="radiogroup" aria-labelledby="lbl-paper">
-              <label><input type="radio" name="paper" value="letter" checked><b>US Letter</b></label>
-              <label><input type="radio" name="paper" value="a4"><b>A4</b></label>
-            </div>
-          </div>
-          <div class="field">
-            <span id="lbl-size">Size</span>
-            <div class="chips" role="radiogroup" aria-labelledby="lbl-size">
-              <label><input type="radio" name="size" value="tiny" checked><b>Small slip</b></label>
-              <label><input type="radio" name="size" value="full"><b>Full page</b></label>
-            </div>
-          </div>
-        </div>
+            </select></label><div class="row"><span>Condition of the tooth</span><span class="pick" data-pick="Condition of the tooth"><span hidden><label><input type="radio" name="care" value="sparkling" checked>Sparkling</label><label><input type="radio" name="care" value="good">Good</label><label><input type="radio" name="care" value="needs">Needs more brushing</label><label><input type="radio" name="care" value="lost">Not found</label></span></span></div><div class="row"><span>Collected from</span><span class="pick" data-pick="Collected from"><span hidden><label><input type="radio" name="place" value="pillow" checked>Under the pillow</label><label><input type="radio" name="place" value="box">Tooth box</label><label><input type="radio" name="place" value="table">Bedside table</label><label><input type="radio" name="place" value="glass">Glass of water</label></span></span></div>
+        <div class="row pay"><span>Amount paid</span><div><span class="pick" data-pick="Currency"><span hidden><label><input type="radio" name="cur" value="usd" checked>$</label><label><input type="radio" name="cur" value="gbp">£</label><label><input type="radio" name="cur" value="eur">€</label><label><input type="radio" name="cur" value="none">None</label></span></span><label><span class="sr">Amount paid (optional)</span><input type="text" id="f-amount" maxlength="18" inputmode="decimal" placeholder="2.00, or 1 gold coin"></label></div></div>
+        <label class="row"><span>Receipt number</span><input type="text" id="f-no" maxlength="16"></label><label class="row"><span>Date</span><input type="date" id="f-date"></label><label class="row"><span>Signed by</span><input type="text" id="f-sign" maxlength="30" value="The Tooth Fairy"></label><div class="row"><span>Size</span><span class="pick" data-pick="Size"><span hidden><label><input type="radio" name="size" value="tiny" checked>Small slip</label><label><input type="radio" name="size" value="full">Full page</label></span></span></div>
         <p class="hint" id="size-hint">Small slips print in the top corner at quarter-page size, with dotted lines to cut along.</p>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-print">Print the receipt</button>
-          <button type="button" class="btn" id="btn-shuffle">New wording</button>
-          <button type="button" class="btn" id="btn-newno">New number</button>
-        </div>
-        <p class="hint">To save a PDF, press Print and pick <b>Save as PDF</b> as the printer. You can also click the message at the bottom of the receipt and reword it.</p>
-      </fieldset>
+      </div>
+      <div class="dock">
+        <div class="part"><div class="dyes" role="radiogroup" aria-label="Ink color"><label title="Black"><input type="radio" name="theme" value="ink" checked aria-label="Black"><i class="sw sw-ink"></i></label><label title="Lavender"><input type="radio" name="theme" value="lav" aria-label="Lavender"><i class="sw sw-lav"></i></label><label title="Mint"><input type="radio" name="theme" value="mint" aria-label="Mint"><i class="sw sw-mint"></i></label><label title="Rose"><input type="radio" name="theme" value="rose" aria-label="Rose"><i class="sw sw-rose"></i></label></div><span class="pick" data-pick="Paper"><span hidden><label><input type="radio" name="paper" value="letter" checked>US Letter</label><label><input type="radio" name="paper" value="a4">A4</label></span></span></div>
+        <button type="button" class="play" id="btn-newno">New number</button><button type="button" class="play" id="btn-shuffle">New wording</button>
+        <button type="button" class="go" id="btn-print">Print the receipt</button>
+      </div>
     </form>
   </div>
 
-  <!-- Ad slot placeholder: one unit below the tool, never between the form and the print button. Leave empty until an ad account is approved. -->
+  <div class="under no-print">
+    <section class="band proof">
+      <h2>A letter is sweet. A receipt is proof.</h2>
+      <div class="split top-split"><p class="lead">Children who have started asking hard questions about the Tooth Fairy often find paperwork more convincing than a story: there is a receipt number, a date, an inspection result and a signature, all for one small tooth.</p><p class="lead">It is also quick. If the tooth came out at bedtime and you have five minutes, a receipt needs only a name and an amount.</p></div>
+    </section>
 
-  <div class="wrap read no-print">
-    <section>
-    <h2>How it works</h2>
-    <ol>
-      <li><b>Fill in the transaction.</b> Who the tooth came from, which tooth it was, and how it looked.</li>
-      <li><b>Add the payment.</b> Type the amount, or leave it empty for a blank line.</li>
-      <li><b>Print and cut.</b> The small slip is the size of a real shop receipt. Cut along the dotted lines and fold it around the money.</li>
-    </ol>
+    <section class="split top-split ">
+      <div><h2 class="is-long">How it works</h2><p class="lead">One tooth received, inspected and paid for. Fill in the details, print the receipt and leave it under the pillow with the money. Nothing you type leaves this device.</p></div>
+      <ol class="steps "><li><b>Fill in the transaction.</b> Who the tooth came from, which tooth it was, and how it looked.</li><li><b>Add the payment.</b> Type the amount, or leave it empty for a blank line.</li><li><b>Print and cut.</b> The small slip is the size of a real shop receipt. Cut along the dotted lines and fold it around the money.</li></ol>
     </section>
-    <section class="tips"><div>
-    <h2>Why a receipt works so well</h2>
-    <p>A letter is sweet. A receipt is proof. Children who have started asking hard questions about the Tooth Fairy often find paperwork more convincing than a story: there is a receipt number, a date, an inspection result and a signature, all for one small tooth.</p>
-    <p>It is also quick. If the tooth came out at bedtime and you have five minutes, a receipt needs only a name and an amount.</p>
-    </div><div>
-    <h2>What the receipt records</h2>
-    <ul>
-      <li><b>Item:</b> one baby tooth, with its number if you want to keep count.</li>
-      <li><b>Condition:</b> sparkling, good, needs more brushing, or not found.</li>
-      <li><b>Collected from:</b> under the pillow, a tooth box, the bedside table or a glass of water.</li>
-      <li><b>Amount paid:</b> in dollars, pounds, euros, or in your own words.</li>
-      <li><b>Receipt number, date and signature</b>, plus a stamp.</li>
-    </ul>
-    </div></section>
-    <section>
-    <h2>Ideas for tonight</h2>
-    <div class="kinds">
-    <div>
-    <h3>When the tooth is missing</h3>
-    <p>Choose <b>Not found</b>. The stamp and the message change to say that payment was approved anyway.</p>
-    </div>
-    <div>
-    <h3>When the amount differs between siblings</h3>
-    <p>Leave the amount empty and write it in by hand, or type something that is hard to compare, such as <b>1 gold coin</b>.</p>
-    </div>
-    <div>
-    <h3>When you want a keepsake</h3>
-    <p>Print the full page size and keep it with the <a href="../tooth-fairy-certificate/">tooth fairy certificate</a> in the baby book.</p>
-    </div>
-    </div>
+
+    <section class="band slips">
+      <h2>Ideas for tonight</h2>
+      <div class="slip-row"><div><h3>When the tooth is missing</h3><p>Choose <b>Not found</b>. The stamp and the message change to say that payment was approved anyway.</p></div><div><h3>When the amount differs between siblings</h3><p>Leave the amount empty and write it in by hand, or type something that is hard to compare, such as <b>1 gold coin</b>.</p></div><div><h3>When you want a keepsake</h3><p>Print the full page size and keep it with the <a href="../tooth-fairy-certificate/">tooth fairy certificate</a> in the baby book.</p></div></div>
     </section>
-    <section>
-    <h2>Questions parents ask</h2>
-    <details><summary>Is the tooth fairy receipt free to print?</summary><p>Yes. You can make and print as many receipts as you like. There is no account and no watermark.</p></details>
-    <details><summary>Do I have to fill in an amount?</summary><p>No. Leave the amount empty and the receipt prints a blank line, so you can write the amount by hand or leave it out.</p></details>
-    <details><summary>How small is the small receipt?</summary><p>It prints in the top corner of the sheet at a quarter of the page, about 4.25 by 5.5 inches on US Letter, with dotted lines to cut along.</p></details>
-    <details><summary>Is my child's name sent anywhere?</summary><p>No. The receipt is put together inside your browser. What you type is not uploaded or stored, and it is gone when you close the page.</p></details>
-    <details><summary>Can I change the receipt number?</summary><p>Yes. A number is made up for you. Type your own in the receipt number box, or clear the box to leave the number off.</p></details>
-    <details><summary>Can I save the receipt as a PDF?</summary><p>Yes. Press Print, then choose Save as PDF as the printer in the print window.</p></details>
+
+    <section class="split top-split">
+      <h2 class="is-long">What the receipt records</h2>
+      <ol class="steps "><li><b>Item:</b> one baby tooth, with its number if you want to keep count.</li><li><b>Condition:</b> sparkling, good, needs more brushing, or not found.</li><li><b>Collected from:</b> under the pillow, a tooth box, the bedside table or a glass of water.</li><li><b>Amount paid:</b> in dollars, pounds, euros, or in your own words.</li><li><b>Receipt number, date and signature</b>, plus a stamp.</li></ol>
     </section>
-    <section>
-    <h2>More tooth fairy printables</h2>
-    <ul class="more">
-      <li><a href="../tooth-fairy-letter/">Tooth Fairy Letter or Note</a>: a personal letter for first teeth, lost teeth and late visits.</li>
-      <li><a href="../tooth-fairy-certificate/">Tooth Fairy Certificate</a>: an official record of the lost tooth for the baby book.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Questions parents ask</h2>
+      <div>
+        <details><summary>Is the tooth fairy receipt free to print?</summary><p>Yes. You can make and print as many receipts as you like. There is no account and no watermark.</p></details>
+        <details><summary>Do I have to fill in an amount?</summary><p>No. Leave the amount empty and the receipt prints a blank line, so you can write the amount by hand or leave it out.</p></details>
+        <details><summary>How small is the small receipt?</summary><p>It prints in the top corner of the sheet at a quarter of the page, about 4.25 by 5.5 inches on US Letter, with dotted lines to cut along.</p></details>
+        <details><summary>Is my child's name sent anywhere?</summary><p>No. The receipt is put together inside your browser. What you type is not uploaded or stored, and it is gone when you close the page.</p></details>
+        <details><summary>Can I change the receipt number?</summary><p>Yes. A number is made up for you. Type your own in the receipt number box, or clear the box to leave the number off.</p></details>
+        <details><summary>Can I save the receipt as a PDF?</summary><p>Yes. Press Print, then choose Save as PDF as the printer in the print window.</p></details>
+      </div>
+    </section>
+    <p class="pdf">To save a PDF, press Print and pick <b>Save as PDF</b> as the printer. You can also click the message at the bottom of the receipt and reword it.</p>
+
+    <section class="more">
+      <h2 class="is-long">More tooth fairy printables</h2>
+      <div class="more-row">
+        <a class="more-card" href="../tooth-fairy-letter/"><span class="desk" style="background:#7fdcc2"><img src="../assets/printables/first-tooth-letter.webp" alt="" loading="lazy"></span><b>Tooth Fairy Letter or Note</b><span>A personal letter for first teeth, lost teeth and late visits.</span></a>
+        <a class="more-card" href="../tooth-fairy-certificate/"><span class="desk" style="background:#ffc93c"><img src="../assets/printables/tooth-certificate.webp" alt="" loading="lazy"></span><b>Tooth Fairy Certificate</b><span>An official record of the lost tooth for the baby book.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer no-print">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Print Wiggle. Free printables for small moments.</span>
-    <span><a href="../printables/">All printables</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+<footer class="bottom no-print">
+  <span>© <span id="year">2026</span> Print Wiggle. Free printables for small moments.</span>
+  <span><a href="../printables/">All printables</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
 
 <script src="../assets/motion.js"></script>
 <script src="tool.js"></script>
 <script src="../assets/paper.js"></script>
+<script src="../assets/studio.js"></script>
 </body>
 </html>

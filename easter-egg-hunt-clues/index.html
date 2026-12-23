@@ -16,11 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A page of egg hunt clue cards">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#7fdc9c">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/desk.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,18 +66,16 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#tool">Skip to the clue maker</a>
+<body class="studio pw p-hunt">
+<a class="skip" href="#controls">Skip to the clue maker</a>
 
-<header class="site-header no-print">
-  <div class="wrap">
-    <a class="brand" href="../">Print <span>Wiggle</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../printables/">All printables</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch: Zahnfee-Brief</a></li><li><a href="../es/carta-raton-perez/" lang="es" hreflang="es">Español: Carta del Ratón Pérez</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top no-print">
+  <a class="brand" href="../">Print <span>Wiggle</span></a>
+  <nav aria-label="Main">
+    <a href="../printables/">All printables</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch: Zahnfee-Brief</a></li><li><a href="../es/carta-raton-perez/" lang="es" hreflang="es">Español: Carta del Ratón Pérez</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
@@ -83,12 +83,12 @@
     <div class="side no-print">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Easter Egg Hunt Clues</nav>
       <h1>Printable Easter Egg Hunt Clues</h1>
-      <p class="lede">Tick up to eight hiding spots around your home. You get a page of rhyming clue cards, each one leading to the next. Switch the theme and the same cards work as treasure hunt clues for kids all year.</p>
+      
     </div>
 
     <section class="preview" aria-label="Clue cards preview">
       <div class="sticky">
-      <div class="stage" id="stage" data-shapes="egg,egg,star">
+      <div class="stage beside" id="stage" data-shapes="egg,egg,star">
       <div class="sheet-wrap" id="sheetWrap">
         <article class="sheet theme-easter" id="sheet"></article>
       </div>
@@ -98,136 +98,88 @@
     </section>
 
     <form class="controls no-print" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>The hunt</legend>
-        <div class="field">
-          <span id="lbl-theme">Theme</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-theme">
-            <label><input type="radio" name="theme" value="easter" checked><b>Easter egg hunt</b></label>
-            <label><input type="radio" name="theme" value="treasure"><b>Treasure hunt</b></label>
-            <label><input type="radio" name="theme" value="birthday"><b>Birthday present</b></label>
-            <label><input type="radio" name="theme" value="christmas"><b>Christmas present</b></label>
-          </div>
-        </div>
-        <div class="field">
-          <span id="lbl-age">Who is hunting?</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-age">
-            <label><input type="radio" name="age" value="little" checked><b>Little kids (3-5)</b></label>
-            <label><input type="radio" name="age" value="big"><b>Big kids (6-10)</b></label>
-          </div>
-        </div>
+      <div class="write">
+        <div class="who"><div class="chipset " role="radiogroup" aria-label="Theme"><label><input type="radio" name="theme" value="easter" checked><b>Easter egg hunt</b></label><label><input type="radio" name="theme" value="treasure"><b>Treasure hunt</b></label><label><input type="radio" name="theme" value="birthday"><b>Birthday present</b></label><label><input type="radio" name="theme" value="christmas"><b>Christmas present</b></label></div><div class="chipset " role="radiogroup" aria-label="Who is hunting?"><label><input type="radio" name="age" value="little" checked><b>Little kids (3-5)</b></label><label><input type="radio" name="age" value="big"><b>Big kids (6-10)</b></label></div></div>
         <p class="hint" id="age-hint"></p>
-      </fieldset>
-
-      <fieldset>
-        <legend>Hiding spots</legend>
-        <p class="hint count" id="count" aria-live="polite"></p>
-        <div class="quick">
-          <button type="button" class="btn btn-sm" data-quick="in">8 indoors</button>
-          <button type="button" class="btn btn-sm" data-quick="out">8 outdoors</button>
-          <button type="button" class="btn btn-sm" data-quick="mix">Mix</button>
-          <button type="button" class="btn btn-sm" data-quick="clear">Clear</button>
+        <div class="count-row"><p class="count" id="count" aria-live="polite"></p>
+          <p class="quick"><button type="button" data-quick="in">8 indoors</button><button type="button" data-quick="out">8 outdoors</button><button type="button" data-quick="mix">Mix</button><button type="button" data-quick="clear">Clear</button></p></div>
+        <div class="house">
+          <div class="roof" aria-hidden="true"><i></i></div>
+          <div class="rooms"><h2>Indoors</h2><div class="chips" id="spots-in" role="group" aria-label="Indoor hiding spots"></div></div>
+          <div class="garden"><h2>Outdoors</h2><div class="chips" id="spots-out" role="group" aria-label="Outdoor hiding spots"></div></div>
         </div>
-        <details class="spots" open>
-          <summary>Indoors</summary>
-          <div class="chips" id="spots-in" role="group" aria-label="Indoor hiding spots"></div>
-        </details>
-        <details class="spots">
-          <summary>Outdoors</summary>
-          <div class="chips" id="spots-out" role="group" aria-label="Outdoor hiding spots"></div>
-        </details>
-      </fieldset>
-
-      <fieldset>
-        <legend>The route</legend>
-        <ol class="route" id="route"></ol>
-        <p class="hint" id="route-hint"></p>
-        <div class="actions">
-          <button type="button" class="btn" id="btn-order">Shuffle the route</button>
-          <button type="button" class="btn" id="btn-shuffle">New wording</button>
+        <div class="trailbox">
+          <h2>The route</h2>
+          <ol class="route" id="route"></ol>
+          <p class="hint" id="route-hint"></p>
         </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Print</legend>
-        <div class="field">
-          <span id="lbl-paper">Paper</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-paper">
-            <label><input type="radio" name="paper" value="letter" checked><b>US Letter</b></label>
-            <label><input type="radio" name="paper" value="a4"><b>A4</b></label>
-          </div>
-        </div>
-        <label class="check"><input type="checkbox" id="f-hide" checked> Print where to hide each card (small print)</label>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-print">Print the clue cards</button>
-        </div>
-        <p class="hint">One page, eight cards, dotted lines to cut along. To save a PDF, press Print and pick <b>Save as PDF</b> as the printer. You can also click any card and type your own clue.</p>
-      </fieldset>
+      </div>
+      <div class="dock">
+        <div class="part"><span class="pick" data-pick="Paper"><span hidden><label><input type="radio" name="paper" value="letter" checked>US Letter</label><label><input type="radio" name="paper" value="a4">A4</label></span></span><label class="check"><input type="checkbox" id="f-hide" checked> <span>Print the hiding places</span></label></div>
+        <button type="button" class="play" id="btn-order">Shuffle route</button><button type="button" class="play" id="btn-shuffle">New wording</button>
+        <button type="button" class="go" id="btn-print">Print the cards</button>
+      </div>
     </form>
   </div>
 
-  <!-- Ad slot placeholder: one unit below the tool, never between the form and the print button. Leave empty until an ad account is approved. -->
+  <div class="under no-print">
+    <section class="band tries spring">
+      <h2>Not just for Easter</h2>
+      <div class="more-row">
+        <button type="button" class="more-card" data-set='{"theme": "easter"}'><span class="desk" style="background:#b9a6ff"><img src="../assets/printables/easter-egg-hunt.webp" alt="" loading="lazy"></span><b>Easter egg hunt</b><span>Eight rhymes, and the eggs at the end.</span></button>
+        <button type="button" class="more-card" data-set='{"theme": "treasure"}'><span class="desk" style="background:#7fdcc2"><img src="../assets/printables/treasure-hunt.webp" alt="" loading="lazy"></span><b>Treasure hunt clues for kids</b><span>A treasure map look for a rainy afternoon or a sleepover.</span></button>
+        <button type="button" class="more-card" data-set='{"theme": "birthday"}'><span class="desk" style="background:#ffc93c"><img src="../assets/printables/birthday-present-hunt.webp" alt="" loading="lazy"></span><b>Birthday present</b><span>All over the house before they find the gift.</span></button>
+        <button type="button" class="more-card" data-set='{"theme": "christmas"}'><span class="desk" style="background:#ff9fb9"><img src="../assets/printables/christmas-present-hunt.webp" alt="" loading="lazy"></span><b>Christmas present</b><span>Make them work for the big one.</span></button>
+      </div>
+    </section>
 
-  <div class="wrap read no-print">
-    <section>
-    <h2>How it works</h2>
-    <ol>
-      <li><b>Choose the spots.</b> Tick up to eight places you really have: the sofa, the fridge, the mailbox. There are 36 to choose from, indoors and outdoors.</li>
-      <li><b>Check the route.</b> The clues are chained in order. Move a stop up or down, or press the new wording button for a different rhyme.</li>
-      <li><b>Print and cut.</b> One page makes eight cards. Cut along the dotted lines.</li>
-      <li><b>Hide the cards.</b> Hand card 1 to the hunters. Hide every other card at the place named in small print at its bottom. Put the eggs, the basket or the prize at the last stop.</li>
-    </ol>
+    <section class="split top-split ">
+      <div><h2 class="is-long">How it works</h2><p class="lead">Tick up to eight hiding spots around your home. You get a page of rhyming clue cards, each one leading to the next. Switch the theme and the same cards work as treasure hunt clues for kids all year.</p></div>
+      <ol class="steps "><li><b>Choose the spots.</b> Tick up to eight places you really have: the sofa, the fridge, the mailbox. There are 36 to choose from, indoors and outdoors.</li><li><b>Check the route.</b> The clues are chained in order. Move a stop up or down, or press the new wording button for a different rhyme.</li><li><b>Print and cut.</b> One page makes eight cards. Cut along the dotted lines.</li><li><b>Hide the cards.</b> Hand card 1 to the hunters. Hide every other card at the place named in small print at its bottom. Put the eggs, the basket or the prize at the last stop.</li></ol>
     </section>
-    <section class="tips"><div>
-    <h2>Clues for little kids and riddles for big kids</h2>
-    <p><b>Little kids (about 3 to 5)</b> get short rhymes that name the place, such as the bathtub or the bookshelf. An adult or an older sibling reads the card aloud and everyone runs.</p>
-    <p><b>Big kids (about 6 to 10)</b> get riddles. The place is described but never named, so they have to work it out: something with a face and two hands that cannot clap, or something that has four legs and never walks.</p>
-    <p>If you have both ages in one hunt, print two pages with the same route, one for each age, and let the little ones go first.</p>
-    </div><div>
-    <h2>Tips for a hunt that goes smoothly</h2>
-    <ul>
-      <li><b>Hide the cards backwards.</b> Start at the last stop with the prize and work back to the first. You will not mix up the order.</li>
-      <li><b>Keep the cards visible for small children.</b> Half sticking out from under a cushion is hard enough for a three-year-old.</li>
-      <li><b>Stay away from risky spots.</b> No clues inside the oven, near the stove, up high on shelves or close to a road.</li>
-      <li><b>Zigzag the route.</b> Send hunters from one end of the home to the other between clues. It makes eight cards feel like a real expedition.</li>
-      <li><b>More than one child?</b> Take turns reading, or print a page per child on different colored paper with different routes.</li>
-      <li><b>Keep a spare copy.</b> Cards get lost or found by the dog. A second printout saves the day.</li>
-    </ul>
-    </div></section>
-    <section>
-    <h2>Not just for Easter: treasure hunt clues for kids</h2>
-    <p>The rhymes are about places, so they are not tied to Easter. Choose <b>Treasure hunt</b> and the cards change from eggs to a treasure map look, for a rainy afternoon, a sleepover or the first morning of a holiday. <b>Birthday present</b> and <b>Christmas present</b> send them all over the house before they find the gift. The last stop can hide anything: a present, a snack, a note that says where you are going today.</p>
+
+    <section class="band five">
+      <h2 class="is-long">Clues for little kids and riddles for big kids</h2>
+      <ol class="steps ages"><li><b>Little kids (about 3 to 5)</b> get short rhymes that name the place, such as the bathtub or the bookshelf. An adult or an older sibling reads the card aloud and everyone runs.</li><li><b>Big kids (about 6 to 10)</b> get riddles. The place is described but never named, so they have to work it out: something with a face and two hands that cannot clap, or something that has four legs and never walks.</li><li>If you have both ages in one hunt, print two pages with the same route, one for each age, and let the little ones go first.</li></ol>
     </section>
+
     <section>
-    <h2>Questions parents ask</h2>
-    <details><summary>How do the Easter egg hunt clues work?</summary><p>Each card is a rhyme that points to the next hiding spot. Hand the first card to the children, hide every other card at the spot named in small print at the bottom of the card, and put the eggs or the prize at the last stop.</p></details>
-    <details><summary>How many clues do I need?</summary><p>Five or six clues suit children under five. Eight clues suit older children and last about fifteen to twenty minutes. One printed page holds up to eight cards.</p></details>
-    <details><summary>Can I use these as treasure hunt clues for kids at other times of the year?</summary><p>Yes. Choose the treasure hunt theme. The rhymes are about places around the home and garden and do not mention Easter, so they work for birthdays, rainy days and sleepovers.</p></details>
-    <details><summary>What ages are the clues for?</summary><p>There are two sets. The little kids set, for about ages 3 to 5, names each place in a short rhyme an adult can read aloud. The big kids set, for about ages 6 to 10, is made of riddles that describe the place without naming it.</p></details>
-    <details><summary>Can I change a clue?</summary><p>Yes. Press the new wording button next to a stop for a different rhyme, or click the text on a card and type your own.</p></details>
-    <details><summary>Is it free, and is anything I type stored?</summary><p>It is free, with no account and no watermark. The cards are put together inside your browser and nothing is uploaded or stored.</p></details>
+      <h2 class="is-long">Tips for a hunt that goes smoothly</h2>
+      <ol class="steps wide"><li><b>Hide the cards backwards.</b> Start at the last stop with the prize and work back to the first. You will not mix up the order.</li><li><b>Keep the cards visible for small children.</b> Half sticking out from under a cushion is hard enough for a three-year-old.</li><li><b>Stay away from risky spots.</b> No clues inside the oven, near the stove, up high on shelves or close to a road.</li><li><b>Zigzag the route.</b> Send hunters from one end of the home to the other between clues. It makes eight cards feel like a real expedition.</li><li><b>More than one child?</b> Take turns reading, or print a page per child on different colored paper with different routes.</li><li><b>Keep a spare copy.</b> Cards get lost or found by the dog. A second printout saves the day.</li></ol>
     </section>
-    <section>
-    <h2>More printables</h2>
-    <ul class="more">
-      <li><a href="../tooth-fairy-letter/">Tooth Fairy Letter or Note</a>: a personal letter for first teeth, lost teeth and late visits.</li>
-      <li><a href="../tooth-fairy-certificate/">Tooth Fairy Certificate</a>: an official record of the lost tooth.</li>
-      <li><a href="../tooth-fairy-receipt/">Tooth Fairy Receipt</a>: a tiny receipt for one tooth, with the amount paid.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Questions parents ask</h2>
+      <div>
+        <details><summary>How do the Easter egg hunt clues work?</summary><p>Each card is a rhyme that points to the next hiding spot. Hand the first card to the children, hide every other card at the spot named in small print at the bottom of the card, and put the eggs or the prize at the last stop.</p></details>
+        <details><summary>How many clues do I need?</summary><p>Five or six clues suit children under five. Eight clues suit older children and last about fifteen to twenty minutes. One printed page holds up to eight cards.</p></details>
+        <details><summary>Can I use these as treasure hunt clues for kids at other times of the year?</summary><p>Yes. Choose the treasure hunt theme. The rhymes are about places around the home and garden and do not mention Easter, so they work for birthdays, rainy days and sleepovers.</p></details>
+        <details><summary>What ages are the clues for?</summary><p>There are two sets. The little kids set, for about ages 3 to 5, names each place in a short rhyme an adult can read aloud. The big kids set, for about ages 6 to 10, is made of riddles that describe the place without naming it.</p></details>
+        <details><summary>Can I change a clue?</summary><p>Yes. Press the new wording button next to a stop for a different rhyme, or click the text on a card and type your own.</p></details>
+        <details><summary>Is it free, and is anything I type stored?</summary><p>It is free, with no account and no watermark. The cards are put together inside your browser and nothing is uploaded or stored.</p></details>
+      </div>
+    </section>
+    <p class="pdf">One page, eight cards, dotted lines to cut along. To save a PDF, press Print and pick <b>Save as PDF</b> as the printer. You can also click any card and type your own clue.</p>
+
+    <section class="more">
+      <h2 class="is-long">More printables</h2>
+      <div class="more-row">
+        <a class="more-card" href="../tooth-fairy-letter/"><span class="desk" style="background:#7fdcc2"><img src="../assets/printables/first-tooth-letter.webp" alt="" loading="lazy"></span><b>Tooth Fairy Letter or Note</b><span>A personal letter for first teeth, lost teeth and late visits.</span></a>
+        <a class="more-card" href="../tooth-fairy-certificate/"><span class="desk" style="background:#ffc93c"><img src="../assets/printables/tooth-certificate.webp" alt="" loading="lazy"></span><b>Tooth Fairy Certificate</b><span>An official record of the lost tooth.</span></a>
+        <a class="more-card" href="../tooth-fairy-receipt/"><span class="desk" style="background:#ff9fb9"><img src="../assets/printables/tooth-fairy-receipt.webp" alt="" loading="lazy"></span><b>Tooth Fairy Receipt</b><span>A tiny receipt for one tooth, with the amount paid.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer no-print">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Print Wiggle. Free printables for small moments.</span>
-    <span><a href="../printables/">All printables</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+<footer class="bottom no-print">
+  <span>© <span id="year">2026</span> Print Wiggle. Free printables for small moments.</span>
+  <span><a href="../printables/">All printables</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
 
 <script src="../assets/motion.js"></script>
 <script src="tool.js"></script>
 <script src="../assets/paper.js"></script>
+<script src="../assets/studio.js"></script>
 </body>
 </html>

@@ -21,11 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Una carta impresa del Ratón Pérez">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#b9a6ff">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../tooth-fairy-letter/tool.css">
+<link rel="stylesheet" href="../../assets/studio.css">
+<link rel="stylesheet" href="../../assets/desk.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,30 +139,28 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#tool">Ir a la carta</a>
+<body class="studio pw p-letter">
+<a class="skip" href="#controls">Ir a la carta</a>
 
-<header class="site-header no-print">
-  <div class="wrap">
-    <a class="brand" href="../../">Print <span>Wiggle</span></a>
-    <nav class="site-nav" aria-label="Menú principal">
-      <a href="../../es/certificado-ratoncito-perez/">Certificado</a>
-      <details class="lang"><summary aria-label="Idioma: Español">Español</summary><ul><li><a href="../../tooth-fairy-letter/" lang="en" hreflang="en">English</a></li><li><a href="../../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top no-print">
+  <a class="brand" href="../../">Print <span>Wiggle</span></a>
+  <nav aria-label="Menú principal">
+    <a href="../../es/certificado-ratoncito-perez/">Certificado</a>
+    <details class="lang"><summary aria-label="Idioma: Español">Español</summary><ul><li><a href="../../tooth-fairy-letter/" lang="en" hreflang="en">English</a></li><li><a href="../../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
   <div class="maker" id="tool">
     <div class="side no-print">
       <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../" hreflang="en">Inicio (en inglés)</a> / Carta del Ratón Pérez</nav>
-      <h1>Carta del Ratón Pérez para imprimir</h1>
-      <p class="lede">Escribe el nombre, elige qué pasó con el diente e imprime la carta. ¿En tu casa viene el Ratoncito Pérez, el Ratón de los Dientes o el Hada de los Dientes? Cambia la firma con un toque. Lo que escribes no sale de tu dispositivo.</p>
+      <h1 class="is-long">Carta del Ratón Pérez para imprimir</h1>
+      
     </div>
 
     <section class="preview" aria-label="Vista previa de la carta">
       <div class="sticky">
-      <div class="stage" id="stage" data-shapes="tooth,star,coin">
+      <div class="stage beside" id="stage" data-shapes="tooth,star,coin">
       <div class="sheet-wrap" id="sheetWrap">
         <article class="sheet theme-lav font-script" id="sheet">
           <div class="frame" aria-hidden="true"></div>
@@ -194,186 +194,76 @@
     </section>
 
     <form class="controls no-print" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>Lo básico</legend>
-
-        <label class="field">
-          <span>Nombre</span>
-          <input type="text" id="f-name" maxlength="24" placeholder="p. ej., Mia" inputmode="text" autocapitalize="words">
-        </label>
-
-        <div class="field">
-          <span id="lbl-occasion">¿Qué pasó?</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-occasion">
-            <label><input type="radio" name="occasion" value="first" checked><b>Primer diente</b></label>
-            <label><input type="radio" name="occasion" value="another"><b>Otro diente</b></label>
-            <label><input type="radio" name="occasion" value="lost"><b>El diente se perdió</b></label>
-            <label><input type="radio" name="occasion" value="late"><b>Llegó tarde</b></label>
-            <label><input type="radio" name="occasion" value="dentist"><b>Lo sacó el dentista</b></label>
-          </div>
-        </div>
-
-        <div class="field" id="row-care">
-          <span id="lbl-care">¿Cómo estaba el diente?</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-care">
-            <label><input type="radio" name="care" value="sparkling" checked><b>Brillante</b></label>
-            <label><input type="radio" name="care" value="good"><b>Bastante bien</b></label>
-            <label><input type="radio" name="care" value="needs"><b>Le faltó cepillo</b></label>
-          </div>
-        </div>
-
-        <label class="field">
-          <span>¿Qué dejó? <i>(opcional)</i></span>
-          <input type="text" id="f-gift" maxlength="40" placeholder="p. ej., una moneda dorada">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>A tu gusto</legend>
-
-        <div class="field">
-          <span id="lbl-length">Extensión</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-length">
-            <label><input type="radio" name="length" value="full" checked><b>Carta completa</b></label>
-            <label><input type="radio" name="length" value="short"><b>Nota corta</b></label>
-          </div>
-        </div>
-
+      <div class="write fill">
+        <label class="row"><span>Nombre</span><input type="text" id="f-name" maxlength="24" placeholder="p. ej., Mia" inputmode="text" autocapitalize="words"></label><div class="row"><span>¿Qué pasó?</span><span class="pick" data-pick="¿Qué pasó?"><span hidden><label><input type="radio" name="occasion" value="first" checked>Primer diente</label><label><input type="radio" name="occasion" value="another">Otro diente</label><label><input type="radio" name="occasion" value="lost">El diente se perdió</label><label><input type="radio" name="occasion" value="late">Llegó tarde</label><label><input type="radio" name="occasion" value="dentist">Lo sacó el dentista</label></span></span></div>
+        <div id="row-care"><div class="row"><span>¿Cómo estaba el diente?</span><span class="pick" data-pick="¿Cómo estaba el diente?"><span hidden><label><input type="radio" name="care" value="sparkling" checked>Brillante</label><label><input type="radio" name="care" value="good">Bastante bien</label><label><input type="radio" name="care" value="needs">Le faltó cepillo</label></span></span></div></div>
+        <label class="row"><span>¿Qué dejó?</span><input type="text" id="f-gift" maxlength="40" placeholder="p. ej., una moneda dorada"></label><div class="row"><span>Extensión</span><span class="pick" data-pick="Extensión"><span hidden><label><input type="radio" name="length" value="full" checked>Carta completa</label><label><input type="radio" name="length" value="short">Nota corta</label></span></span></div><div class="row"><span>Tamaño</span><span class="pick" data-pick="Tamaño"><span hidden><label><input type="radio" name="size" value="full" checked>Página entera</label><label><input type="radio" name="size" value="tiny">Notita</label></span></span></div><label class="row"><span>Firma</span><input type="text" id="f-sign" maxlength="30" value="El Ratón Pérez"></label><p class="quicksign"><button type="button" data-quick="sign" data-sign="El Ratón Pérez">El Ratón Pérez</button> <button type="button" data-quick="sign" data-sign="Ratoncito Pérez">Ratoncito Pérez</button> <button type="button" data-quick="sign" data-sign="Ratón de los Dientes">Ratón de los Dientes</button> <button type="button" data-quick="sign" data-sign="Hada de los Dientes">Hada de los Dientes</button></p>
+        <label class="row"><span>Fecha</span><input type="date" id="f-date"></label>
         <label class="check"><input type="checkbox" id="f-ps"> Añadir una posdata divertida</label>
-
-        <div class="row2">
-          <label class="field">
-            <span>Fecha <i>(bórrala para ocultarla)</i></span>
-            <input type="date" id="f-date">
-          </label>
-          <label class="field">
-            <span>Firma</span>
-            <input type="text" id="f-sign" maxlength="30" value="El Ratón Pérez">
-          </label>
-        </div>
-        <div class="ideas" role="group" aria-label="Cambiar la firma"><button type="button" data-quick="sign" data-sign="El Ratón Pérez">El Ratón Pérez</button><button type="button" data-quick="sign" data-sign="Ratoncito Pérez">Ratoncito Pérez</button><button type="button" data-quick="sign" data-sign="Ratón de los Dientes">Ratón de los Dientes</button><button type="button" data-quick="sign" data-sign="Hada de los Dientes">Hada de los Dientes</button></div>
-
-        <div class="field">
-          <span id="lbl-theme">Color</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-theme">
-            <label><input type="radio" name="theme" value="lav" checked><span><i class="sw sw-lav"></i>Lavanda</span></label>
-            <label><input type="radio" name="theme" value="mint"><span><i class="sw sw-mint"></i>Menta</span></label>
-            <label><input type="radio" name="theme" value="rose"><span><i class="sw sw-rose"></i>Rosa</span></label>
-            <label><input type="radio" name="theme" value="night"><span><i class="sw sw-night"></i>Azul noche</span></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <span id="lbl-font">Letra</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-font">
-            <label><input type="radio" name="font" value="script" checked><b>Manuscrita</b></label>
-            <label><input type="radio" name="font" value="story"><b>De cuento</b></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Imprimir</legend>
-        <div class="row2">
-        <div class="field">
-          <span id="lbl-paper">Papel</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-paper">
-            <label><input type="radio" name="paper" value="letter" checked><b>Carta</b></label>
-            <label><input type="radio" name="paper" value="a4"><b>A4</b></label>
-          </div>
-        </div>
-        <div class="field">
-          <span id="lbl-size">Tamaño</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-size">
-            <label><input type="radio" name="size" value="full" checked><b>Página entera</b></label>
-            <label><input type="radio" name="size" value="tiny"><b>Notita</b></label>
-          </div>
-        </div>
-        </div>
         <p class="hint" id="size-hint" hidden>La notita se imprime en la esquina de arriba, a un cuarto de hoja, con una línea de puntos para recortarla.</p>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-print">Imprimir la carta</button>
-          <button type="button" class="btn" id="btn-shuffle">Otro texto</button>
-          <button type="button" class="btn" id="btn-blank" aria-pressed="false">Versión en blanco</button>
-        </div>
-        <p class="hint">Para guardar un PDF, toca Imprimir y elige <b>Guardar como PDF</b> como impresora. También puedes tocar la carta y cambiar cualquier frase antes de imprimir.</p>
-      </fieldset>
+      </div>
+      <div class="dock">
+        <div class="part"><div class="dyes" role="radiogroup" aria-label="Color"><label title="Lavanda"><input type="radio" name="theme" value="lav" checked aria-label="Lavanda"><i class="sw sw-lav"></i></label><label title="Menta"><input type="radio" name="theme" value="mint" aria-label="Menta"><i class="sw sw-mint"></i></label><label title="Rosa"><input type="radio" name="theme" value="rose" aria-label="Rosa"><i class="sw sw-rose"></i></label><label title="Azul noche"><input type="radio" name="theme" value="night" aria-label="Azul noche"><i class="sw sw-night"></i></label></div><span class="pick" data-pick="Letra"><span hidden><label><input type="radio" name="font" value="script" checked>Manuscrita</label><label><input type="radio" name="font" value="story">De cuento</label></span></span><span class="pick" data-pick="Papel"><span hidden><label><input type="radio" name="paper" value="letter" checked>Carta</label><label><input type="radio" name="paper" value="a4">A4</label></span></span></div>
+        <button type="button" class="play" id="btn-shuffle">Otro texto</button><button type="button" class="play" id="btn-blank" aria-pressed=false>Versión en blanco</button>
+        <button type="button" class="go" id="btn-print">Imprimir la carta</button>
+      </div>
     </form>
   </div>
 
-  <!-- Ad slot placeholder: one unit below the tool, never between the form and the print button. Leave empty until an ad account is approved. -->
-
-  <div class="wrap read no-print">
-    <section class="tips"><div>
-    <h2>Cómo se hace</h2>
-    <ol>
-      <li><b>Rellena lo básico.</b> Basta con el nombre y con lo que pasó con el diente.</li>
-      <li><b>Elige carta o nota.</b> Cambia el color, la letra y la firma, o toca el texto y escribe la frase a tu manera.</li>
-      <li><b>Imprime.</b> En página entera para guardarla de recuerdo, o en notita para dejarla debajo de la almohada.</li>
-    </ol>
-    </div><div>
-    <h2>Cinco detalles para que parezca de verdad</h2>
-    <ul>
-      <li><b>Imprímela en pequeño.</b> Una notita diminuta parece escrita por unas patitas muy pequeñas.</li>
-      <li><b>Cuenta algo que pasó de verdad.</b> Cuántos días se movió el diente o qué estaba comiendo cuando se le cayó.</li>
-      <li><b>Dóblala varias veces.</b> Abrir un papelito muy doblado emociona más que encontrar una hoja lisa.</li>
-      <li><b>No la escribas a mano.</b> Los niños reconocen la letra de su familia antes de lo que imaginas.</li>
-      <li><b>Guarda una copia.</b> Con la fecha puesta, las cartas acaban contando la historia de cada diente.</li>
-    </ul>
-    </div></section>
-    <section>
-    <h2>¿Qué carta va bien esta noche?</h2>
-    <div class="kinds is-four">
-    <div>
-    <h3>El primer diente</h3>
-    <p>El primero merece la página entera. Elige <b>Primer diente</b> y la carta lo celebra como el gran día que es.</p>
-    </div>
-    <div>
-    <h3>El diente se perdió o se lo tragó</h3>
-    <p>Se va con el desayuno, se queda en la escuela o cae por el lavabo. Elige <b>El diente se perdió</b> y la carta explica que cuenta igual.</p>
-    </div>
-    <div>
-    <h3>Esa noche no vino nadie</h3>
-    <p>Pasa en todas las casas. Elige <b>Llegó tarde</b>: la carta pide perdón, da una buena excusa y queda lista para la noche siguiente.</p>
-    </div>
-    <div>
-    <h3>Lo sacó el dentista</h3>
-    <p>Elige <b>Lo sacó el dentista</b> y la carta hablará de valentía.</p>
-    </div>
-    </div>
+  <div class="under no-print">
+    <section class="band tries night">
+      <h2>¿Qué carta va bien esta noche?</h2>
+      <div class="more-row">
+        <button type="button" class="more-card" data-set='{"occasion": "first"}'><span class="desk" style="background:#b9a6ff"><img src="../../assets/printables/es-first.webp" alt="" loading="lazy"></span><b>El primer diente</b><span>El primero merece la página entera. Elige <b>Primer diente</b> y la carta lo celebra como el gran día que es.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "lost"}'><span class="desk" style="background:#7fdcc2"><img src="../../assets/printables/es-lost.webp" alt="" loading="lazy"></span><b>El diente se perdió o se lo tragó</b><span>Se va con el desayuno, se queda en la escuela o cae por el lavabo. Elige <b>El diente se perdió</b> y la carta explica que cuenta igual.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "late"}'><span class="desk" style="background:#ffc93c"><img src="../../assets/printables/es-late.webp" alt="" loading="lazy"></span><b>Esa noche no vino nadie</b><span>Pasa en todas las casas. Elige <b>Llegó tarde</b>: la carta pide perdón, da una buena excusa y queda lista para la noche siguiente.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "dentist"}'><span class="desk" style="background:#ff9fb9"><img src="../../assets/printables/es-dentist.webp" alt="" loading="lazy"></span><b>Lo sacó el dentista</b><span>Elige <b>Lo sacó el dentista</b> y la carta hablará de valentía.</span></button>
+      </div>
     </section>
-    <section>
-    <h2>¿Ratón Pérez, Ratón de los Dientes o Hada de los Dientes?</h2>
+
+    <section class="split top-split ">
+      <div><h2 class="is-long">Cómo se hace</h2><p class="lead">Escribe el nombre, elige qué pasó con el diente e imprime la carta. ¿En tu casa viene el Ratoncito Pérez, el Ratón de los Dientes o el Hada de los Dientes? Cambia la firma con un toque. Lo que escribes no sale de tu dispositivo.</p></div>
+      <ol class="steps "><li><b>Rellena lo básico.</b> Basta con el nombre y con lo que pasó con el diente.</li><li><b>Elige carta o nota.</b> Cambia el color, la letra y la firma, o toca el texto y escribe la frase a tu manera.</li><li><b>Imprime.</b> En página entera para guardarla de recuerdo, o en notita para dejarla debajo de la almohada.</li></ol>
+    </section>
+
+    <section class="band five">
+      <h2 class="is-long">Cinco detalles para que parezca de verdad</h2>
+      <ol class="steps wide"><li><b>Imprímela en pequeño.</b> Una notita diminuta parece escrita por unas patitas muy pequeñas.</li><li><b>Cuenta algo que pasó de verdad.</b> Cuántos días se movió el diente o qué estaba comiendo cuando se le cayó.</li><li><b>Dóblala varias veces.</b> Abrir un papelito muy doblado emociona más que encontrar una hoja lisa.</li><li><b>No la escribas a mano.</b> Los niños reconocen la letra de su familia antes de lo que imaginas.</li><li><b>Guarda una copia.</b> Con la fecha puesta, las cartas acaban contando la historia de cada diente.</li></ol>
+    </section>
+
+    <section class="split top-split"><h2 class="is-long">¿Ratón Pérez, Ratón de los Dientes o Hada de los Dientes?</h2><div class="textcol">
     <p>Depende de cada casa. En España suele ser el Ratoncito Pérez y en muchos países de América Latina, el Ratón Pérez. En México mucha gente lo llama Ratón de los Dientes, y a algunas familias las visita el Hada de los Dientes.</p>
     <p>Los botones que están debajo de la firma cambian el nombre. Si eliges el Hada de los Dientes, la carta habla de alas y nubes en lugar de patitas y túneles.</p>
+    </div></section>
+
+    <section class="faq ">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿La carta del Ratón Pérez es gratis?</summary><p>Sí. Puedes hacer e imprimir todas las que quieras, sin crear una cuenta y sin marcas de agua.</p></details>
+        <details><summary>¿El nombre que escribo se envía a algún sitio?</summary><p>No. Todo se arma dentro de tu navegador. Lo que escribes no se sube ni se guarda, y desaparece cuando cierras la página.</p></details>
+        <details><summary>¿Y si el diente se perdió o se lo tragó?</summary><p>Elige «El diente se perdió». La carta explica que no hace falta el diente para que cuente.</p></details>
+        <details><summary>¿Qué hago si el Ratón Pérez olvidó venir?</summary><p>Elige «Llegó tarde» y deja la carta la noche siguiente. Empieza con una disculpa y explica el retraso.</p></details>
+        <details><summary>¿Puedo imprimirla en blanco y escribirla yo?</summary><p>Sí. Toca «Versión en blanco» y tendrás la hoja decorada con renglones.</p></details>
+        <details><summary>¿Sirve para hoja tamaño carta y para A4?</summary><p>Sí. Elige «Carta» o «A4» en la sección Imprimir. La carta se ajusta para caber en una sola hoja.</p></details>
+        <details><summary>¿Puedo guardarla en PDF?</summary><p>Sí. Toca «Imprimir la carta» y, en la ventana de impresión, elige «Guardar como PDF».</p></details>
+        <details><summary>¿Por qué no salen los colores al imprimir?</summary><p>Algunos navegadores quitan los fondos para ahorrar tinta. Abre las opciones avanzadas de la ventana de impresión y activa «Gráficos de fondo».</p></details>
+      </div>
     </section>
-    <section>
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿La carta del Ratón Pérez es gratis?</summary><p>Sí. Puedes hacer e imprimir todas las que quieras, sin crear una cuenta y sin marcas de agua.</p></details>
-    <details><summary>¿El nombre que escribo se envía a algún sitio?</summary><p>No. Todo se arma dentro de tu navegador. Lo que escribes no se sube ni se guarda, y desaparece cuando cierras la página.</p></details>
-    <details><summary>¿Y si el diente se perdió o se lo tragó?</summary><p>Elige «El diente se perdió». La carta explica que no hace falta el diente para que cuente.</p></details>
-    <details><summary>¿Qué hago si el Ratón Pérez olvidó venir?</summary><p>Elige «Llegó tarde» y deja la carta la noche siguiente. Empieza con una disculpa y explica el retraso.</p></details>
-    <details><summary>¿Puedo imprimirla en blanco y escribirla yo?</summary><p>Sí. Toca «Versión en blanco» y tendrás la hoja decorada con renglones.</p></details>
-    <details><summary>¿Sirve para hoja tamaño carta y para A4?</summary><p>Sí. Elige «Carta» o «A4» en la sección Imprimir. La carta se ajusta para caber en una sola hoja.</p></details>
-    <details><summary>¿Puedo guardarla en PDF?</summary><p>Sí. Toca «Imprimir la carta» y, en la ventana de impresión, elige «Guardar como PDF».</p></details>
-    <details><summary>¿Por qué no salen los colores al imprimir?</summary><p>Algunos navegadores quitan los fondos para ahorrar tinta. Abre las opciones avanzadas de la ventana de impresión y activa «Gráficos de fondo».</p></details>
-    </section>
-    <section>
-    <h2>Más imprimibles para dientes de leche</h2>
-    <ul class="more">
-      <li><a href="../../es/certificado-ratoncito-perez/">Certificado del Ratoncito Pérez</a>: un diploma oficial por cada diente que se cae.</li>
-      <li><a href="../../tooth-fairy-receipt/" hreflang="en">Recibo del diente (en inglés)</a>: un ticket diminuto con el importe pagado por un diente.</li>
-    </ul>
+    <p class="pdf">Para guardar un PDF, toca Imprimir y elige <b>Guardar como PDF</b> como impresora. También puedes tocar la carta y cambiar cualquier frase antes de imprimir.</p>
+
+    <section class="more">
+      <h2 class="is-long">Más imprimibles para dientes de leche</h2>
+      <div class="more-row">
+        <a class="more-card" href="../../es/certificado-ratoncito-perez/"><span class="desk" style="background:#7fdcc2"><img src="../../assets/printables/es-certificate.webp" alt="" loading="lazy"></span><b>Certificado del Ratoncito Pérez</b><span>Un diploma oficial por cada diente que se cae.</span></a>
+        <a class="more-card" href="../../tooth-fairy-receipt/" hreflang="en"><span class="desk" style="background:#ffc93c"><img src="../../assets/printables/tooth-fairy-receipt.webp" alt="" loading="lazy"></span><b>Recibo del diente (en inglés)</b><span>Un ticket diminuto con el importe pagado por un diente.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer no-print">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Print Wiggle. Imprimibles gratis para momentos pequeños.</span>
-    <span>En inglés: <a href="../../printables/" hreflang="en">Todos los imprimibles</a> · <a href="../../about/" hreflang="en">Quiénes somos</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
-  </div>
+<footer class="bottom no-print">
+  <span>© <span id="year">2026</span> Print Wiggle. Imprimibles gratis para momentos pequeños.</span>
+  <span>En inglés: <a href="../../printables/" hreflang="en">Todos los imprimibles</a> · <a href="../../about/" hreflang="en">Quiénes somos</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
 </footer>
 
 <script>
@@ -479,5 +369,6 @@ try {
 <script src="../../assets/motion.js"></script>
 <script src="../../tooth-fairy-letter/tool.js"></script>
 <script src="../../assets/paper.js"></script>
+<script src="../../assets/studio.js"></script>
 </body>
 </html>

@@ -20,11 +20,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A printed letter from the Tooth Fairy">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#b9a6ff">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/desk.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,31 +68,29 @@
 </script>
 <script src="../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#tool">Skip to the letter maker</a>
+<body class="studio pw p-letter">
+<a class="skip" href="#controls">Skip to the letter maker</a>
 
-<header class="site-header no-print">
-  <div class="wrap">
-    <a class="brand" href="../">Print <span>Wiggle</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="../printables/">All printables</a>
-      <a href="../about/">About</a>
-      <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/carta-raton-perez/" lang="es" hreflang="es">Español</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top no-print">
+  <a class="brand" href="../">Print <span>Wiggle</span></a>
+  <nav aria-label="Main">
+    <a href="../printables/">All printables</a>
+    <a href="../about/">About</a>
+    <details class="lang"><summary aria-label="Language: English">English</summary><ul><li><a href="../de/zahnfee-brief/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../es/carta-raton-perez/" lang="es" hreflang="es">Español</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
   <div class="maker" id="tool">
     <div class="side no-print">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / Tooth Fairy Letter Generator</nav>
-      <h1>Free Printable Tooth Fairy Letter or Note</h1>
-      <p class="lede">Write a full tooth fairy letter for the baby book, or a tiny tooth fairy note to tuck under the pillow. Type a name, pick what happened to the tooth, and print. Nothing you type leaves this device.</p>
+      <h1 class="is-long">Free Printable Tooth Fairy Letter or Note</h1>
+      
     </div>
 
     <section class="preview" aria-label="Letter preview">
       <div class="sticky">
-      <div class="stage" id="stage" data-shapes="tooth,star,coin">
+      <div class="stage beside" id="stage" data-shapes="tooth,star,coin">
       <div class="sheet-wrap" id="sheetWrap">
         <article class="sheet theme-lav font-script" id="sheet">
           <div class="frame" aria-hidden="true"></div>
@@ -124,183 +124,75 @@
     </section>
 
     <form class="controls no-print" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>The basics</legend>
-
-        <label class="field">
-          <span>Child's first name</span>
-          <input type="text" id="f-name" maxlength="24" placeholder="e.g. Mia" inputmode="text" autocapitalize="words">
-        </label>
-
-        <div class="field">
-          <span id="lbl-occasion">What happened?</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-occasion">
-            <label><input type="radio" name="occasion" value="first" checked><b>First tooth</b></label>
-            <label><input type="radio" name="occasion" value="another"><b>Another tooth</b></label>
-            <label><input type="radio" name="occasion" value="lost"><b>Tooth went missing</b></label>
-            <label><input type="radio" name="occasion" value="late"><b>Fairy is running late</b></label>
-            <label><input type="radio" name="occasion" value="dentist"><b>Pulled at the dentist</b></label>
-          </div>
-        </div>
-
-        <div class="field" id="row-care">
-          <span id="lbl-care">How did the tooth look?</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-care">
-            <label><input type="radio" name="care" value="sparkling" checked><b>Sparkling</b></label>
-            <label><input type="radio" name="care" value="good"><b>Pretty good</b></label>
-            <label><input type="radio" name="care" value="needs"><b>Needs more brushing</b></label>
-          </div>
-        </div>
-
-        <label class="field">
-          <span>What did she leave? <i>(optional)</i></span>
-          <input type="text" id="f-gift" maxlength="40" placeholder="e.g. a shiny gold coin">
-        </label>
-      </fieldset>
-
-      <fieldset>
-        <legend>Make it yours</legend>
-
-        <div class="field">
-          <span id="lbl-length">Length</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-length">
-            <label><input type="radio" name="length" value="full" checked><b>Full letter</b></label>
-            <label><input type="radio" name="length" value="short"><b>Short note</b></label>
-          </div>
-        </div>
-
+      <div class="write fill">
+        <label class="row"><span>Child's first name</span><input type="text" id="f-name" maxlength="24" placeholder="e.g. Mia" inputmode="text" autocapitalize="words"></label><div class="row"><span>What happened?</span><span class="pick" data-pick="What happened?"><span hidden><label><input type="radio" name="occasion" value="first" checked>First tooth</label><label><input type="radio" name="occasion" value="another">Another tooth</label><label><input type="radio" name="occasion" value="lost">Tooth went missing</label><label><input type="radio" name="occasion" value="late">Fairy is running late</label><label><input type="radio" name="occasion" value="dentist">Pulled at the dentist</label></span></span></div>
+        <div id="row-care"><div class="row"><span>How did the tooth look?</span><span class="pick" data-pick="How did the tooth look?"><span hidden><label><input type="radio" name="care" value="sparkling" checked>Sparkling</label><label><input type="radio" name="care" value="good">Pretty good</label><label><input type="radio" name="care" value="needs">Needs more brushing</label></span></span></div></div>
+        <label class="row"><span>What did she leave?</span><input type="text" id="f-gift" maxlength="40" placeholder="e.g. a shiny gold coin"></label><div class="row"><span>Length</span><span class="pick" data-pick="Length"><span hidden><label><input type="radio" name="length" value="full" checked>Full letter</label><label><input type="radio" name="length" value="short">Short note</label></span></span></div><div class="row"><span>Size</span><span class="pick" data-pick="Size"><span hidden><label><input type="radio" name="size" value="full" checked>Full page</label><label><input type="radio" name="size" value="tiny">Tiny fairy note</label></span></span></div><label class="row"><span>Signed by</span><input type="text" id="f-sign" maxlength="30" value="The Tooth Fairy"></label>
+        <label class="row"><span>Date</span><input type="date" id="f-date"></label>
         <label class="check"><input type="checkbox" id="f-ps"> Add a funny P.S.</label>
-
-        <div class="row2">
-          <label class="field">
-            <span>Signed by</span>
-            <input type="text" id="f-sign" maxlength="30" value="The Tooth Fairy">
-          </label>
-          <label class="field">
-            <span>Date <i>(clear to hide)</i></span>
-            <input type="date" id="f-date">
-          </label>
-        </div>
-
-        <div class="field">
-          <span id="lbl-theme">Color</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-theme">
-            <label><input type="radio" name="theme" value="lav" checked><span><i class="sw sw-lav"></i>Lavender</span></label>
-            <label><input type="radio" name="theme" value="mint"><span><i class="sw sw-mint"></i>Mint</span></label>
-            <label><input type="radio" name="theme" value="rose"><span><i class="sw sw-rose"></i>Rose</span></label>
-            <label><input type="radio" name="theme" value="night"><span><i class="sw sw-night"></i>Midnight</span></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <span id="lbl-font">Lettering</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-font">
-            <label><input type="radio" name="font" value="script" checked><b>Handwritten</b></label>
-            <label><input type="radio" name="font" value="story"><b>Storybook</b></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Print</legend>
-        <div class="row2">
-          <div class="field">
-            <span id="lbl-paper">Paper</span>
-            <div class="chips" role="radiogroup" aria-labelledby="lbl-paper">
-              <label><input type="radio" name="paper" value="letter" checked><b>US Letter</b></label>
-              <label><input type="radio" name="paper" value="a4"><b>A4</b></label>
-            </div>
-          </div>
-          <div class="field">
-            <span id="lbl-size">Size</span>
-            <div class="chips" role="radiogroup" aria-labelledby="lbl-size">
-              <label><input type="radio" name="size" value="full" checked><b>Full page</b></label>
-              <label><input type="radio" name="size" value="tiny"><b>Tiny fairy note</b></label>
-            </div>
-          </div>
-        </div>
         <p class="hint" id="size-hint" hidden>Tiny notes print in the top corner at quarter-page size, with a dotted line to cut along.</p>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-print">Print the letter</button>
-          <button type="button" class="btn" id="btn-shuffle">New wording</button>
-          <button type="button" class="btn" id="btn-blank" aria-pressed="false">Blank version</button>
-        </div>
-        <p class="hint">To save a PDF, press Print and pick <b>Save as PDF</b> as the printer. You can also click into the letter and edit any sentence before printing.</p>
-      </fieldset>
+      </div>
+      <div class="dock">
+        <div class="part"><div class="dyes" role="radiogroup" aria-label="Color"><label title="Lavender"><input type="radio" name="theme" value="lav" checked aria-label="Lavender"><i class="sw sw-lav"></i></label><label title="Mint"><input type="radio" name="theme" value="mint" aria-label="Mint"><i class="sw sw-mint"></i></label><label title="Rose"><input type="radio" name="theme" value="rose" aria-label="Rose"><i class="sw sw-rose"></i></label><label title="Midnight"><input type="radio" name="theme" value="night" aria-label="Midnight"><i class="sw sw-night"></i></label></div><span class="pick" data-pick="Lettering"><span hidden><label><input type="radio" name="font" value="script" checked>Handwritten</label><label><input type="radio" name="font" value="story">Storybook</label></span></span><span class="pick" data-pick="Paper"><span hidden><label><input type="radio" name="paper" value="letter" checked>US Letter</label><label><input type="radio" name="paper" value="a4">A4</label></span></span></div>
+        <button type="button" class="play" id="btn-shuffle">New wording</button><button type="button" class="play" id="btn-blank" aria-pressed=false>Blank version</button>
+        <button type="button" class="go" id="btn-print">Print the letter</button>
+      </div>
     </form>
   </div>
 
-  <!-- Ad slot placeholder: one unit below the tool, never between the form and the print button. Leave empty until an ad account is approved. -->
+  <div class="under no-print">
+    <section class="band tries night">
+      <h2>Which letter fits tonight?</h2>
+      <div class="more-row">
+        <button type="button" class="more-card" data-set='{"occasion": "first"}'><span class="desk" style="background:#b9a6ff"><img src="../assets/printables/first-tooth-letter.webp" alt="" loading="lazy"></span><b>The first tooth</b><span>The first one deserves the full page. Pick <b>First tooth</b> and the letter treats it as the big event it is.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "lost"}'><span class="desk" style="background:#7fdcc2"><img src="../assets/printables/missing-tooth-letter.webp" alt="" loading="lazy"></span><b>The tooth that went missing</b><span>Teeth get swallowed with breakfast, dropped at school and lost down the sink. Pick <b>Tooth went missing</b> and the letter explains that the Tooth Fairy does not need the tooth itself.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "late"}'><span class="desk" style="background:#ffc93c"><img src="../assets/printables/fairy-running-late.webp" alt="" loading="lazy"></span><b>The night she did not come</b><span>It happens in every house at least once. Pick <b>Fairy is running late</b> for an apology and a good excuse, then leave the letter for the next morning.</span></button>
+        <button type="button" class="more-card" data-set='{"occasion": "dentist"}'><span class="desk" style="background:#ff9fb9"><img src="../assets/printables/en-dentist.webp" alt="" loading="lazy"></span><b>The tooth the dentist took out</b><span>Pick <b>Pulled at the dentist</b> for a letter about being brave.</span></button>
+      </div>
+    </section>
 
-  <div class="wrap read no-print">
-    <section class="tips"><div>
-    <h2>How it works</h2>
-    <ol>
-      <li><b>Fill in the basics.</b> A first name and what happened to the tooth are enough.</li>
-      <li><b>Choose a letter or a note.</b> Pick the full letter or the short note, change the color and lettering, or click into the text and reword any line.</li>
-      <li><b>Print.</b> Use a full page for a keepsake, or the tiny fairy note to tuck under a pillow.</li>
-    </ol>
-    </div><div>
-    <h2>Five small touches that make the letter feel real</h2>
-    <ul>
-      <li><b>Print it small.</b> A note the size of a playing card looks like it was written by someone with very small hands.</li>
-      <li><b>Mention one true detail.</b> How long the tooth wiggled, who pulled it, or what your child ate when it fell out.</li>
-      <li><b>Fold it more than once.</b> A letter folded into a tiny square is more exciting to open than a flat sheet.</li>
-      <li><b>Keep the handwriting out of it.</b> Children recognize a parent's writing sooner than you expect. A printed letter avoids the problem.</li>
-      <li><b>Save a copy.</b> Print two and put one in the baby book. A row of dated letters makes a nice record of every lost tooth.</li>
-    </ul>
-    </div></section>
-    <section>
-    <h2>Which letter fits tonight?</h2>
-    <div class="kinds is-four">
-    <div>
-    <h3>The first tooth</h3>
-    <p>The first one deserves the full page. Pick <b>First tooth</b> and the letter treats it as the big event it is.</p>
-    </div>
-    <div>
-    <h3>The tooth that went missing</h3>
-    <p>Teeth get swallowed with breakfast, dropped at school and lost down the sink. Pick <b>Tooth went missing</b> and the letter explains that the Tooth Fairy does not need the tooth itself.</p>
-    </div>
-    <div>
-    <h3>The night she did not come</h3>
-    <p>It happens in every house at least once. Pick <b>Fairy is running late</b> for an apology and a good excuse, then leave the letter for the next morning.</p>
-    </div>
-    <div>
-    <h3>The tooth the dentist took out</h3>
-    <p>Pick <b>Pulled at the dentist</b> for a letter about being brave.</p>
-    </div>
-    </div>
+    <section class="split top-split ">
+      <div><h2 class="is-long">How it works</h2><p class="lead">Write a full tooth fairy letter for the baby book, or a tiny tooth fairy note to tuck under the pillow. Type a name, pick what happened to the tooth, and print. Nothing you type leaves this device.</p></div>
+      <ol class="steps "><li><b>Fill in the basics.</b> A first name and what happened to the tooth are enough.</li><li><b>Choose a letter or a note.</b> Pick the full letter or the short note, change the color and lettering, or click into the text and reword any line.</li><li><b>Print.</b> Use a full page for a keepsake, or the tiny fairy note to tuck under a pillow.</li></ol>
     </section>
-    <section>
-    <h2>Questions parents ask</h2>
-    <details><summary>Is the tooth fairy letter generator free?</summary><p>Yes. You can make and print as many letters as you like. There is no account and no watermark.</p></details>
-    <details><summary>Is my child's name sent anywhere?</summary><p>No. The letter is put together inside your browser. What you type is not uploaded or stored, and it is gone when you close the page.</p></details>
-    <details><summary>What if the tooth was lost or swallowed?</summary><p>Choose the option for a tooth that went missing. The letter explains that the Tooth Fairy does not need the tooth itself to count it.</p></details>
-    <details><summary>What if the Tooth Fairy forgot to come?</summary><p>Choose the running late option. The letter opens with an apology and a reason for the delay.</p></details>
-    <details><summary>Can I save the letter as a PDF?</summary><p>Yes. Press Print, then choose Save as PDF as the printer in the print window.</p></details>
-    <details><summary>Why does the color not print?</summary><p>Some browsers skip background colors to save ink. In the print window, open More settings and switch on Background graphics.</p></details>
+
+    <section class="band five">
+      <h2 class="is-long">Five small touches that make the letter feel real</h2>
+      <ol class="steps wide"><li><b>Print it small.</b> A note the size of a playing card looks like it was written by someone with very small hands.</li><li><b>Mention one true detail.</b> How long the tooth wiggled, who pulled it, or what your child ate when it fell out.</li><li><b>Fold it more than once.</b> A letter folded into a tiny square is more exciting to open than a flat sheet.</li><li><b>Keep the handwriting out of it.</b> Children recognize a parent's writing sooner than you expect. A printed letter avoids the problem.</li><li><b>Save a copy.</b> Print two and put one in the baby book. A row of dated letters makes a nice record of every lost tooth.</li></ol>
     </section>
-    <section>
-    <h2>More tooth fairy printables</h2>
-    <ul class="more">
-      <li><a href="../tooth-fairy-certificate/">Tooth Fairy Certificate</a>: an official record of the lost tooth for the baby book.</li>
-      <li><a href="../tooth-fairy-receipt/">Tooth Fairy Receipt</a>: a tiny receipt for one tooth, with the amount paid.</li>
-      <li><a href="../certificates-for-kids/">Certificates for Kids</a>: for bravery, kindness and big kid milestones.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Questions parents ask</h2>
+      <div>
+        <details><summary>Is the tooth fairy letter generator free?</summary><p>Yes. You can make and print as many letters as you like. There is no account and no watermark.</p></details>
+        <details><summary>Is my child's name sent anywhere?</summary><p>No. The letter is put together inside your browser. What you type is not uploaded or stored, and it is gone when you close the page.</p></details>
+        <details><summary>What if the tooth was lost or swallowed?</summary><p>Choose the option for a tooth that went missing. The letter explains that the Tooth Fairy does not need the tooth itself to count it.</p></details>
+        <details><summary>What if the Tooth Fairy forgot to come?</summary><p>Choose the running late option. The letter opens with an apology and a reason for the delay.</p></details>
+        <details><summary>Can I save the letter as a PDF?</summary><p>Yes. Press Print, then choose Save as PDF as the printer in the print window.</p></details>
+        <details><summary>Why does the color not print?</summary><p>Some browsers skip background colors to save ink. In the print window, open More settings and switch on Background graphics.</p></details>
+      </div>
+    </section>
+    <p class="pdf">To save a PDF, press Print and pick <b>Save as PDF</b> as the printer. You can also click into the letter and edit any sentence before printing.</p>
+
+    <section class="more">
+      <h2 class="is-long">More tooth fairy printables</h2>
+      <div class="more-row">
+        <a class="more-card" href="../tooth-fairy-certificate/"><span class="desk" style="background:#7fdcc2"><img src="../assets/printables/tooth-certificate.webp" alt="" loading="lazy"></span><b>Tooth Fairy Certificate</b><span>An official record of the lost tooth for the baby book.</span></a>
+        <a class="more-card" href="../tooth-fairy-receipt/"><span class="desk" style="background:#ffc93c"><img src="../assets/printables/tooth-fairy-receipt.webp" alt="" loading="lazy"></span><b>Tooth Fairy Receipt</b><span>A tiny receipt for one tooth, with the amount paid.</span></a>
+        <a class="more-card" href="../certificates-for-kids/"><span class="desk" style="background:#ff9fb9"><img src="../assets/printables/bravery-certificate.webp" alt="" loading="lazy"></span><b>Certificates for Kids</b><span>For bravery, kindness and big kid milestones.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer no-print">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Print Wiggle. Free printables for small moments.</span>
-    <span><a href="../printables/">All printables</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
-  </div>
+<footer class="bottom no-print">
+  <span>© <span id="year">2026</span> Print Wiggle. Free printables for small moments.</span>
+  <span><a href="../printables/">All printables</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a></span>
 </footer>
 
 <script src="../assets/motion.js"></script>
 <script src="tool.js"></script>
 <script src="../assets/paper.js"></script>
+<script src="../assets/studio.js"></script>
 </body>
 </html>

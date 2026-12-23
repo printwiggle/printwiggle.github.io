@@ -21,11 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un certificado de diente de leche">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#8fb0ff">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../tooth-fairy-certificate/tool.css">
+<link rel="stylesheet" href="../../assets/studio.css">
+<link rel="stylesheet" href="../../assets/desk.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -129,30 +131,28 @@
 </script>
 <script src="../../assets/stats.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#tool">Ir al certificado</a>
+<body class="studio pw p-cert">
+<a class="skip" href="#controls">Ir al certificado</a>
 
-<header class="site-header no-print">
-  <div class="wrap">
-    <a class="brand" href="../../">Print <span>Wiggle</span></a>
-    <nav class="site-nav" aria-label="Menú principal">
-      <a href="../../es/carta-raton-perez/">Carta</a>
-      <details class="lang"><summary aria-label="Idioma: Español">Español</summary><ul><li><a href="../../tooth-fairy-certificate/" lang="en" hreflang="en">English</a></li><li><a href="../../de/zahnfee-urkunde/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
-    </nav>
-  </div>
+<header class="top no-print">
+  <a class="brand" href="../../">Print <span>Wiggle</span></a>
+  <nav aria-label="Menú principal">
+    <a href="../../es/carta-raton-perez/">Carta</a>
+    <details class="lang"><summary aria-label="Idioma: Español">Español</summary><ul><li><a href="../../tooth-fairy-certificate/" lang="en" hreflang="en">English</a></li><li><a href="../../de/zahnfee-urkunde/" lang="de" hreflang="de">Deutsch</a></li></ul></details>
+  </nav>
 </header>
 
 <main>
   <div class="maker" id="tool">
     <div class="side no-print">
       <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="../../" hreflang="en">Inicio (en inglés)</a> / Certificado del Ratoncito Pérez</nav>
-      <h1>Certificado del Ratoncito Pérez para imprimir</h1>
-      <p class="lede">Pon el nombre, el número de diente y la fecha, y tendrás un diploma oficial del diente que se cayó. El certificado cambia mientras escribes, y nada de lo que escribes sale de tu dispositivo.</p>
+      <h1 class="is-long">Certificado del Ratoncito Pérez para imprimir</h1>
+      
     </div>
 
     <section class="preview" aria-label="Vista previa del certificado">
       <div class="sticky">
-      <div class="stage" id="stage" data-shapes="tooth,star">
+      <div class="stage beside" id="stage" data-shapes="tooth,star">
       <div class="sheet-wrap" id="sheetWrap">
         <article class="sheet theme-night style-classic font-script" id="sheet">
           <div class="frame" aria-hidden="true"></div>
@@ -195,18 +195,9 @@
     </section>
 
     <form class="controls no-print" id="controls" autocomplete="off" onsubmit="return false">
-      <fieldset>
-        <legend>El diente</legend>
-
-        <label class="field">
-          <span>Nombre</span>
-          <input type="text" id="f-name" maxlength="28" placeholder="p. ej., Mia Torres" inputmode="text" autocapitalize="words">
-        </label>
-
-        <div class="row2">
-          <label class="field">
-            <span>¿Qué número de diente es?</span>
-            <select id="f-num">
+      <div class="write fill">
+        <div class="teeth" id="teeth" role="group" aria-label="¿Qué número de diente es?"></div>
+        <label class="row"><span>Nombre</span><input type="text" id="f-name" maxlength="28" placeholder="p. ej., Mia Torres" inputmode="text" autocapitalize="words"></label><label class="row"><span>¿Qué número de diente es?</span><select id="f-num">
               <option value="">Sin número</option>
               <option value="1" selected>Primer diente</option>
               <option value="2">Segundo diente</option>
@@ -228,158 +219,64 @@
               <option value="18">Decimoctavo diente</option>
               <option value="19">Decimonoveno diente</option>
               <option value="20">Vigésimo diente</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>Fecha <i>(bórrala para ocultarla)</i></span>
-            <input type="date" id="f-date">
-          </label>
-        </div>
-
-        <div class="field">
-          <span id="lbl-care">Estado del diente</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-care">
-            <label><input type="radio" name="care" value="sparkling" checked><b>Brillante</b></label>
-            <label><input type="radio" name="care" value="good"><b>Bastante bien</b></label>
-            <label><input type="radio" name="care" value="needs"><b>Le faltó cepillo</b></label>
-            <label><input type="radio" name="care" value="lost"><b>Perdido o tragado</b></label>
-          </div>
-        </div>
-
-        <label class="field">
-          <span>Firma</span>
-          <input type="text" id="f-sign" maxlength="30" value="Ratoncito Pérez">
-        </label>
-        <div class="ideas" role="group" aria-label="Cambiar la firma"><button type="button" data-quick="sign" data-sign="Ratoncito Pérez">Ratoncito Pérez</button><button type="button" data-quick="sign" data-sign="El Ratón Pérez">El Ratón Pérez</button><button type="button" data-quick="sign" data-sign="Ratón de los Dientes">Ratón de los Dientes</button><button type="button" data-quick="sign" data-sign="Hada de los Dientes">Hada de los Dientes</button></div>
-      </fieldset>
-
-      <fieldset>
-        <legend>El diseño</legend>
-
-        <div class="field">
-          <span id="lbl-theme">Color</span>
-          <div class="swatches" role="radiogroup" aria-labelledby="lbl-theme">
-            <label><input type="radio" name="theme" value="night" checked><span><i class="sw sw-night"></i>Azul real</span></label>
-            <label><input type="radio" name="theme" value="lav"><span><i class="sw sw-lav"></i>Lavanda</span></label>
-            <label><input type="radio" name="theme" value="mint"><span><i class="sw sw-mint"></i>Menta</span></label>
-            <label><input type="radio" name="theme" value="rose"><span><i class="sw sw-rose"></i>Rosa</span></label>
-            <label><input type="radio" name="theme" value="gold"><span><i class="sw sw-gold"></i>Dorado</span></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <span id="lbl-style">Marco</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-style">
-            <label><input type="radio" name="style" value="classic" checked><b>Clásico</b></label>
-            <label><input type="radio" name="style" value="playful"><b>Divertido</b></label>
-          </div>
-        </div>
-
-        <div class="field">
-          <span id="lbl-font">Letra del nombre</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-font">
-            <label><input type="radio" name="font" value="script" checked><b>Manuscrita</b></label>
-            <label><input type="radio" name="font" value="story"><b>De cuento</b></label>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Imprimir</legend>
-        <div class="field">
-          <span id="lbl-paper">Papel</span>
-          <div class="chips" role="radiogroup" aria-labelledby="lbl-paper">
-            <label><input type="radio" name="paper" value="letter" checked><b>Carta</b></label>
-            <label><input type="radio" name="paper" value="a4"><b>A4</b></label>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btn-print">Imprimir el certificado</button>
-          <button type="button" class="btn" id="btn-shuffle">Otro texto</button>
-          <button type="button" class="btn" id="btn-blank" aria-pressed="false">Versión en blanco</button>
-        </div>
-        <p class="hint">El certificado se imprime en horizontal, en una sola hoja. Para guardar un PDF, toca Imprimir y elige <b>Guardar como PDF</b> como impresora. También puedes tocar el título o el texto del certificado y cambiarlos.</p>
-      </fieldset>
+            </select></label><div class="row"><span>Estado del diente</span><span class="pick" data-pick="Estado del diente"><span hidden><label><input type="radio" name="care" value="sparkling" checked>Brillante</label><label><input type="radio" name="care" value="good">Bastante bien</label><label><input type="radio" name="care" value="needs">Le faltó cepillo</label><label><input type="radio" name="care" value="lost">Perdido o tragado</label></span></span></div><label class="row"><span>Fecha</span><input type="date" id="f-date"></label><label class="row"><span>Firma</span><input type="text" id="f-sign" maxlength="30" value="Ratoncito Pérez"></label><p class="quicksign"><button type="button" data-quick="sign" data-sign="Ratoncito Pérez">Ratoncito Pérez</button> <button type="button" data-quick="sign" data-sign="El Ratón Pérez">El Ratón Pérez</button> <button type="button" data-quick="sign" data-sign="Ratón de los Dientes">Ratón de los Dientes</button> <button type="button" data-quick="sign" data-sign="Hada de los Dientes">Hada de los Dientes</button></p>
+      </div>
+      <div class="dock">
+        <div class="part"><div class="dyes" role="radiogroup" aria-label="Color"><label title="Azul real"><input type="radio" name="theme" value="night" checked aria-label="Azul real"><i class="sw sw-night"></i></label><label title="Lavanda"><input type="radio" name="theme" value="lav" aria-label="Lavanda"><i class="sw sw-lav"></i></label><label title="Menta"><input type="radio" name="theme" value="mint" aria-label="Menta"><i class="sw sw-mint"></i></label><label title="Rosa"><input type="radio" name="theme" value="rose" aria-label="Rosa"><i class="sw sw-rose"></i></label><label title="Dorado"><input type="radio" name="theme" value="gold" aria-label="Dorado"><i class="sw sw-gold"></i></label></div><span class="pick" data-pick="Marco"><span hidden><label><input type="radio" name="style" value="classic" checked>Clásico</label><label><input type="radio" name="style" value="playful">Divertido</label></span></span><span class="pick" data-pick="Letra del nombre"><span hidden><label><input type="radio" name="font" value="script" checked>Manuscrita</label><label><input type="radio" name="font" value="story">De cuento</label></span></span><span class="pick" data-pick="Papel"><span hidden><label><input type="radio" name="paper" value="letter" checked>Carta</label><label><input type="radio" name="paper" value="a4">A4</label></span></span></div>
+        <button type="button" class="play" id="btn-shuffle">Otro texto</button><button type="button" class="play" id="btn-blank" aria-pressed=false>Versión en blanco</button>
+        <button type="button" class="go" id="btn-print">Imprimir el certificado</button>
+      </div>
     </form>
   </div>
 
-  <!-- Ad slot placeholder: one unit below the tool, never between the form and the print button. Leave empty until an ad account is approved. -->
+  <div class="under no-print">
+    <section class="split top-split ">
+      <div><h2 class="is-long">Cómo se hace</h2><p class="lead">Pon el nombre, el número de diente y la fecha, y tendrás un diploma oficial del diente que se cayó. El certificado cambia mientras escribes, y nada de lo que escribes sale de tu dispositivo.</p></div>
+      <ol class="steps "><li><b>Describe el diente.</b> Escribe el nombre, elige qué número de diente es y cómo estaba.</li><li><b>Elige el diseño.</b> Cinco colores y dos marcos, del más serio al más divertido.</li><li><b>Imprime.</b> Una hoja en horizontal, tamaño carta o A4, sin marcas de agua.</li></ol>
+    </section>
 
-  <div class="wrap read no-print">
-    <section class="tips"><div>
-    <h2>Cómo se hace</h2>
-    <ol>
-      <li><b>Describe el diente.</b> Escribe el nombre, elige qué número de diente es y cómo estaba.</li>
-      <li><b>Elige el diseño.</b> Cinco colores y dos marcos, del más serio al más divertido.</li>
-      <li><b>Imprime.</b> Una hoja en horizontal, tamaño carta o A4, sin marcas de agua.</li>
-    </ol>
-    </div><div>
-    <h2>Qué lleva un certificado del Ratoncito Pérez</h2>
-    <p>Cuanto más oficial parece, más gracia les hace a los mayores y más ilusión a los pequeños. Este deja constancia de cinco cosas:</p>
-    <ul>
-      <li><b>El nombre</b>, bien grande en el centro.</li>
-      <li><b>El número de diente.</b> Los dientes de leche son 20, así que puedes elegir del primero al vigésimo.</li>
-      <li><b>La fecha</b> en que se cayó o se recogió.</li>
-      <li><b>El resultado de la revisión.</b> Brillante, bastante bien o con una petición amable de más cepillo.</li>
-      <li><b>Una firma y un sello</b>, porque sin ellos nada es oficial.</li>
-    </ul>
-    </div></section>
-    <section>
-    <h2>Ideas para usarlo</h2>
-    <div class="kinds is-four">
-    <div>
-    <h3>Para el primer diente</h3>
-    <p>Es el que toda la familia recuerda. Imprime el diploma en papel grueso, déjalo junto a la almohada y guárdalo después en el álbum.</p>
-    </div>
-    <div>
-    <h3>Para cada diente</h3>
-    <p>Cambia solo el número y la fecha. Con veinte certificados en una carpeta sabrás cuándo se cayó cada uno.</p>
-    </div>
-    <div>
-    <h3>Cuando el diente no aparece</h3>
-    <p>Elige <b>Perdido o tragado</b>. El certificado dice que el diente cuenta igual, y así todos duermen más tranquilos.</p>
-    </div>
-    <div>
-    <h3>Para animar a cepillarse</h3>
-    <p>Elige <b>Le faltó cepillo</b>. El diente se acepta, con un recordatorio amistoso de cepillarse dos minutos.</p>
-    </div>
-    </div>
+    <section class="band official">
+      <h2 class="is-long">Qué lleva un certificado del Ratoncito Pérez</h2>
+      <p class="lead">Cuanto más oficial parece, más gracia les hace a los mayores y más ilusión a los pequeños. Este deja constancia de cinco cosas:</p>
+      <ol class="steps wide num"><li><b>El nombre</b> Bien grande en el centro.</li><li><b>El número de diente.</b> Los dientes de leche son 20, así que puedes elegir del primero al vigésimo.</li><li><b>La fecha</b> En que se cayó o se recogió.</li><li><b>El resultado de la revisión.</b> Brillante, bastante bien o con una petición amable de más cepillo.</li><li><b>Una firma y un sello</b> Porque sin ellos nada es oficial.</li></ol>
     </section>
+
     <section>
-    <h2>Consejos para imprimir</h2>
-    <ul>
-      <li>Si no sale el marco de color, abre las opciones avanzadas de la ventana de impresión y activa <b>Gráficos de fondo</b>.</li>
-      <li>En los márgenes, elige <b>Ninguno</b> o <b>Predeterminado</b>. El marco queda lejos del borde de la hoja.</li>
-      <li>En cartulina o en papel color crema parece más antiguo y más importante.</li>
-      <li>Enróllalo y átalo con una cinta para que parezca un pergamino.</li>
-    </ul>
+      <h2 class="is-long">Ideas para usarlo</h2>
+      <ol class="steps wide"><li><b>Para el primer diente</b>Es el que toda la familia recuerda. Imprime el diploma en papel grueso, déjalo junto a la almohada y guárdalo después en el álbum.</li><li><b>Para cada diente</b>Cambia solo el número y la fecha. Con veinte certificados en una carpeta sabrás cuándo se cayó cada uno.</li><li><b>Cuando el diente no aparece</b>Elige <b>Perdido o tragado</b>. El certificado dice que el diente cuenta igual, y así todos duermen más tranquilos.</li><li><b>Para animar a cepillarse</b>Elige <b>Le faltó cepillo</b>. El diente se acepta, con un recordatorio amistoso de cepillarse dos minutos.</li></ol>
     </section>
-    <section>
-    <h2>Preguntas frecuentes</h2>
-    <details><summary>¿El certificado del Ratoncito Pérez es gratis?</summary><p>Sí. Puedes hacer e imprimir todos los que quieras, sin crear una cuenta y sin marcas de agua.</p></details>
-    <details><summary>¿El nombre que escribo se envía a algún sitio?</summary><p>No. Todo se arma dentro de tu navegador. Lo que escribes no se sube ni se guarda, y desaparece cuando cierras la página.</p></details>
-    <details><summary>¿Qué papel conviene usar?</summary><p>Sirve el papel normal de impresora. Con uno más grueso o con cartulina parece más oficial. Cabe en una hoja tamaño carta o A4, en horizontal.</p></details>
-    <details><summary>¿Puedo hacer un diploma si el diente se perdió o se lo tragó?</summary><p>Sí. Elige «Perdido o tragado» y el certificado dirá que el diente cuenta igual.</p></details>
-    <details><summary>¿Puede firmarlo el Ratón de los Dientes o el Hada de los Dientes?</summary><p>Sí. Usa los botones que están debajo de la firma o escribe el nombre que prefieras.</p></details>
-    <details><summary>¿Puedo imprimirlo en blanco y rellenarlo a mano?</summary><p>Sí. Toca «Versión en blanco» y saldrán líneas para el nombre, el número de diente y la fecha.</p></details>
-    <details><summary>¿Puedo guardarlo en PDF?</summary><p>Sí. Toca «Imprimir el certificado» y, en la ventana de impresión, elige «Guardar como PDF».</p></details>
+
+    <section class="band five split top-split">
+      <h2 class="is-long">Consejos para imprimir</h2>
+      <ol class="steps "><li>Si no sale el marco de color, abre las opciones avanzadas de la ventana de impresión y activa <b>Gráficos de fondo</b>.</li><li>En los márgenes, elige <b>Ninguno</b> o <b>Predeterminado</b>. El marco queda lejos del borde de la hoja.</li><li>En cartulina o en papel color crema parece más antiguo y más importante.</li><li>Enróllalo y átalo con una cinta para que parezca un pergamino.</li></ol>
     </section>
-    <section>
-    <h2>Más imprimibles para dientes de leche</h2>
-    <ul class="more">
-      <li><a href="../../es/carta-raton-perez/">Carta del Ratón Pérez</a>: una carta con su nombre para el primer diente, los dientes perdidos y las visitas con retraso.</li>
-      <li><a href="../../tooth-fairy-receipt/" hreflang="en">Recibo del diente (en inglés)</a>: un ticket diminuto con el importe pagado por un diente.</li>
-    </ul>
+
+    <section class="faq ">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+        <details><summary>¿El certificado del Ratoncito Pérez es gratis?</summary><p>Sí. Puedes hacer e imprimir todos los que quieras, sin crear una cuenta y sin marcas de agua.</p></details>
+        <details><summary>¿El nombre que escribo se envía a algún sitio?</summary><p>No. Todo se arma dentro de tu navegador. Lo que escribes no se sube ni se guarda, y desaparece cuando cierras la página.</p></details>
+        <details><summary>¿Qué papel conviene usar?</summary><p>Sirve el papel normal de impresora. Con uno más grueso o con cartulina parece más oficial. Cabe en una hoja tamaño carta o A4, en horizontal.</p></details>
+        <details><summary>¿Puedo hacer un diploma si el diente se perdió o se lo tragó?</summary><p>Sí. Elige «Perdido o tragado» y el certificado dirá que el diente cuenta igual.</p></details>
+        <details><summary>¿Puede firmarlo el Ratón de los Dientes o el Hada de los Dientes?</summary><p>Sí. Usa los botones que están debajo de la firma o escribe el nombre que prefieras.</p></details>
+        <details><summary>¿Puedo imprimirlo en blanco y rellenarlo a mano?</summary><p>Sí. Toca «Versión en blanco» y saldrán líneas para el nombre, el número de diente y la fecha.</p></details>
+        <details><summary>¿Puedo guardarlo en PDF?</summary><p>Sí. Toca «Imprimir el certificado» y, en la ventana de impresión, elige «Guardar como PDF».</p></details>
+      </div>
+    </section>
+
+    <section class="more">
+      <h2 class="is-long">Más imprimibles para dientes de leche</h2>
+      <div class="more-row">
+        <a class="more-card" href="../../es/carta-raton-perez/"><span class="desk" style="background:#7fdcc2"><img src="../../assets/printables/es-first.webp" alt="" loading="lazy"></span><b>Carta del Ratón Pérez</b><span>Una carta con su nombre para el primer diente, los dientes perdidos y las visitas con retraso.</span></a>
+        <a class="more-card" href="../../tooth-fairy-receipt/" hreflang="en"><span class="desk" style="background:#ffc93c"><img src="../../assets/printables/tooth-fairy-receipt.webp" alt="" loading="lazy"></span><b>Recibo del diente (en inglés)</b><span>Un ticket diminuto con el importe pagado por un diente.</span></a>
+      </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer no-print">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Print Wiggle. Imprimibles gratis para momentos pequeños.</span>
-    <span>En inglés: <a href="../../printables/" hreflang="en">Todos los imprimibles</a> · <a href="../../about/" hreflang="en">Quiénes somos</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
-  </div>
+<footer class="bottom no-print">
+  <span>© <span id="year">2026</span> Print Wiggle. Imprimibles gratis para momentos pequeños.</span>
+  <span>En inglés: <a href="../../printables/" hreflang="en">Todos los imprimibles</a> · <a href="../../about/" hreflang="en">Quiénes somos</a> · <a href="../../contact/" hreflang="en">Contacto</a> · <a href="../../privacy/" hreflang="en">Privacidad</a></span>
 </footer>
 
 <script>
@@ -424,5 +321,7 @@ try {
 <script src="../../assets/motion.js"></script>
 <script src="../../tooth-fairy-certificate/tool.js"></script>
 <script src="../../assets/paper.js"></script>
+<script src="../../assets/studio.js"></script>
+<script src="../../assets/teeth.js"></script>
 </body>
 </html>
