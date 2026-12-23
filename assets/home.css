@@ -42,3 +42,6 @@
 .hero .stage.is-flat .stage-3d { display: none; }
 @media (max-width: 599px) { .hero .stage::before { background: url(img/pile-phone.webp) center bottom / 100% auto no-repeat; } }
 @media (max-width: 359px) { .hero h1 { font-size: 2.6rem; } .hero-go .btn { min-height: 52px; } }
+
+/* Line the header up with the words on the first screen. */
+.site-header, .site-footer { --side: calc(10px + clamp(28px, 5vw, 72px)); }
