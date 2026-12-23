@@ -8,8 +8,17 @@
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-  /* "1. Ava" and "- Ava" come out as Ava. */
-  function names() { return $('f-names').value.split(/[\n,;]+/).map(function (s) { return clean(s).replace(/^(\d+[.)]|[-*•])\s*/, '').slice(0, 24); }).filter(Boolean); }
+  /* "1. Ava" and "- Ava" come out as Ava. On a list with one child per line, "Smith, Tom" comes out as Tom Smith. A single line, or a line with several commas, is split at the commas. */
+  var flipped = '';
+  function names() {
+    var rows = $('f-names').value.split(/\n/).map(function (s) { return clean(s).replace(/^(\d+[.)]|[-*•])\s*/, '').replace(/[\s,;]+$/, ''); }).filter(Boolean), out = [];
+    flipped = '';
+    rows.forEach(function (s) {
+      var p = s.split(/\s*[,;]\s*/).filter(Boolean);
+      if (rows.length > 1 && p.length === 2 && s.indexOf(',') > 0) { flipped = flipped || s; out.push(p[1] + ' ' + p[0]); } else out = out.concat(p);
+    });
+    return out.map(function (s) { return s.slice(0, 24).trim(); }).filter(Boolean);
+  }
   function picked() { return Array.prototype.map.call(document.querySelectorAll('input[name="art"]:checked'), function (i) { return i.value; }); }
 
   function card(id, to, from) {
@@ -39,7 +48,7 @@
     $('row-pages').hidden = list.length > 0;
     var spare = pages * PER - list.length;
     $('count').textContent = !list.length ? 'No list yet, so the cards have a line to write on.'
-      : list.length + (list.length === 1 ? ' name, ' : ' names, ') + pages + (pages === 1 ? ' page' : ' pages') + (spare ? ', with ' + spare + ' blank to spare.' : '.') + (over ? ' Only the first ' + MAX + ' names fit. Print the rest separately.' : '');
+      : list.length + (list.length === 1 ? ' name, ' : ' names, ') + pages + (pages === 1 ? ' page' : ' pages') + (spare ? ', with ' + spare + ' blank to spare.' : '.') + (over ? ' Only the first ' + MAX + ' names fit. Print the rest separately.' : '') + (flipped ? ' “' + flipped + '” is read as last name, first name. Two children? Put each on a separate line.' : '');
     wrap.classList.toggle('paper-a4', val('paper') === 'a4');
     wrap.textContent = '';
     for (var p = 0; p < pages; p++) {

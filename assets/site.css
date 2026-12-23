@@ -249,3 +249,6 @@ details.lang li a[aria-current]::after { content: ""; width: 6px; height: 11px; 
 
 /* Header and footer share the edges of the full-width page between them. */
 .site-header .wrap, .site-footer .wrap { max-width: none; padding-left: var(--side, clamp(14px, 3vw, 44px)); padding-right: var(--side, clamp(14px, 3vw, 44px)); }
+
+/* Chrome now centers a plain block with justify-items too, which moved the small notes away from the corner and the cut lines. */
+@media print { .stage, .studio .preview .stage { justify-items: start !important; align-items: start !important; } }

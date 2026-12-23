@@ -32,9 +32,9 @@
        "Laces, buckles, muddy soles, we carry you all day.\nSearch the spot where we are parked when you come in from play."]],
     ['washer', 'Washing machine', 'the washing machine', 'in',
       ["Swish and swoosh, the clothes get clean.\nLook by the washing machine!",
-       "Dirty socks go in to spin.\nFind the washer, peek and grin!"],
-      ["I have a round glass window, but I'm no ship at sea.\nI spin your socks through soapy storms, so come and look at me.",
-       "Feed me shirts all streaked with mud, I'll tumble them about.\nI rumble, shake and sing a beep when it's time to take them out."]],
+       "Dirty socks go round and spin.\nLook beside the washer and grin!"],
+      ["I have a round glass window, but I'm no ship at sea.\nI spin your socks through soapy storms. Look on top of me.",
+       "Feed me shirts all streaked with mud, I'll spin them till they're new.\nLook on top or by my side, and you will find your clue."]],
     ['table', 'Kitchen table', 'the kitchen table', 'in',
       ["Breakfast, lunch and dinner too.\nUnder the table hides a clue!",
        "Forks and spoons and plates to share.\nLook at the table, a clue is there!"],
@@ -59,7 +59,7 @@
       ["Up, up, up and down again.\nLook on the stairs and count to ten!",
        "One step, two steps, three steps, four.\nThe stairs are hiding something more!"],
       ["I go up and I go down, yet I never move at all.\nCount my steps as you search, and hold the rail so you don't fall.",
-       "Every day you climb on me to reach the rooms up high.\nOne of my steps is holding a clue. Start low, and climb, and spy."]],
+       "Every day you climb on me to reach the rooms up high.\nSomewhere beside my steps is a clue. Start low, and climb, and spy."]],
     ['door', 'Front door', 'the front door', 'in',
       ["Knock, knock, knock, who is there?\nLook by the front door, if you dare!",
        "Ding dong, ding dong, who can it be?\nRun to the front door, quick, and see!"],
@@ -68,8 +68,8 @@
     ['closet', 'Closet', 'the closet', 'in',
       ["Shirts and dresses, coats and more.\nLook behind the closet door!",
        "Where do your clothes hang in a row?\nThe closet is the place to go!"],
-      ["Open my doors and you will find sleeves without an arm.\nPast the hangers, in the dark, a clue is safe from harm.",
-       "I hide your clothes behind my doors and never wear a thing.\nSome say I lead to magic lands. Look in, see what I bring."]],
+      ["Open my doors and you will find sleeves without an arm.\nLook down low beside the door. The clue is safe from harm.",
+       "I hide your clothes behind my doors and never wear a thing.\nOpen up and look down low to see what I can bring."]],
     ['toybox', 'Toy box', 'the toy box', 'in',
       ["Blocks and dolls and cars and bears.\nLook in the toy box, a clue is there!",
        "Where do your toys all go to sleep?\nOpen the toy box, take a peep!"],
@@ -99,7 +99,7 @@
       ["Click! The light is shining bright.\nLook by the lamp, left and right!",
        "When it's dark I help you see.\nFind the lamp and look by me!"],
       ["I wear a hat but have no head, I glow but I'm no sun.\nFlip my switch when it gets dark. Look under me, you've nearly won.",
-       "By day I stand here doing nothing, by night I'm reading's friend.\nFollow my cord back from the wall and look at the other end."]],
+       "By day I stand here doing nothing, by night I'm reading's friend.\nLook around my base, and you are closer to the end."]],
     ['toothbrush', 'Toothbrush', 'the toothbrushes', 'in',
       ["Brush, brush, brush until they shine.\nBy your toothbrush is the next sign!",
        "Up and down and round and round.\nNear the toothpaste, look around!"],
@@ -113,7 +113,7 @@
 
     ['mailbox', 'Mailbox', 'the mailbox', 'out',
       ["Letters, cards, a parcel too.\nThe mailbox has a note for you!",
-       "Where does the mail carrier stop?\nRun to the mailbox, hop, hop, hop!"],
+       "Where does the mail carrier stop?\nLook by the mailbox, hop, hop, hop!"],
       ["I'm fed with letters every day but never chew a bite.\nI wait outside on just one leg, in sunshine and at night.",
        "Postcards, parcels, birthday cards: they all get dropped in me.\nPull my little door and look. Special delivery!"]],
     ['hose', 'Garden hose', 'the garden hose', 'out',
@@ -124,7 +124,7 @@
     ['tree', 'Tree', 'the tree', 'out',
       ["Tall, tall trunk and leaves up high.\nLook by the tree that touches the sky!",
        "Birds sing in it all day long.\nLook by the tree, you can't go wrong!"],
-      ["I have a trunk but pack no clothes, a bark but not a bite.\nBirds build houses in my arms, way up out of sight.",
+      ["I have a trunk but pack no clothes, a bark but not a bite.\nBirds build houses in my arms. Look near my roots, left and right.",
        "I started as a tiny seed and now I'm taller than you.\nMy leaves give shade on sunny days. Around my foot is a clue."]],
     ['swing', 'Swing', 'the swing', 'out',
       ["Back and forth, up to the sky!\nLook by the swing, go on, try!",
@@ -145,7 +145,7 @@
       ["Beep, beep, vroom, let's take a ride!\nLook by the car, on the outside!",
        "Four round wheels go round and round.\nBy the car, a clue is found!"],
       ["I have four wheels and a horn that honks, and lights I flash at night.\nI drink at the station, not the tap. Check my mirrors, left and right.",
-       "I sleep in the driveway or garage and take you to the shops.\nBuckle up inside of me. Look where the windshield wiper stops."]],
+       "I sleep in the driveway or garage and take you to the shops.\nStay outside and look for me where the windshield wiper stops."]],
     ['bike', 'Bicycle', 'the bicycle', 'out',
       ["Ring, ring, ring, pedal away!\nYour bike has a clue for you today!",
        "Two wheels spinning, off we go.\nLook by the bike, nice and slow!"],
@@ -165,7 +165,7 @@
       ["Yucky, stinky, hold your nose!\nBy the trash can is where it goes!",
        "Where does all the rubbish go?\nBy the bin! Now don't be slow."],
       ["I eat what no one wants to keep and never brush my teeth.\nA truck comes by to empty me. Look behind me, not beneath.",
-       "I have a lid and wheels, and I roll to the curb each week.\nI'm smelly, so be quick! Around my back is what you seek."]],
+       "I have a lid and a hungry mouth, and I'm full by the end of the week.\nI'm smelly, so be quick! Around my back is what you seek."]],
     ['bench', 'Garden bench', 'the garden bench', 'out',
       ["Sit and rest your little feet.\nLook by the bench, a garden seat!",
        "A seat outside for two or three.\nThe garden bench, come look with me!"],
@@ -177,10 +177,10 @@
       ["I have a long nose full of holes and make it rain on cue.\nFlowers love it when I tip. Inside me waits a clue.",
        "I carry water but I'm no cloud, I have a handle and spout.\nThe garden's thirsty plants know me. Look in before you pour out."]],
     ['gate', 'Garden gate', 'the garden gate', 'out',
-      ["Creak, creak, open wide.\nBy the gate, a clue can hide!",
+      ["Creak, creak, swing and glide.\nBy the gate, a clue can hide!",
        "Open, shut, and click the latch.\nThe garden gate has a clue to catch!"],
-      ["I'm part of the fence, but I can swing; I'm a door without a house.\nLift my latch to pass on through, as quiet as a mouse.",
-       "I creak hello and click goodbye and keep the dog inside.\nI'm where the path leaves the yard. Check my post, each side."]],
+      ["I'm part of the fence, but I can swing; I'm a door without a house.\nStay in the yard and check my post, as quiet as a mouse.",
+       "I creak hello and click goodbye and keep the dog inside.\nKeep me shut and stay in the yard. Check my post, each side."]],
     ['sandbox', 'Sandbox', 'the sandbox', 'out',
       ["Dig, dig, dig with a pail and spade.\nThe sandbox is where a clue was laid!",
        "Castles, buckets, sand in your shoes.\nLook in the sandbox for more clues!"],
@@ -205,6 +205,14 @@
   /* Someone who came for a birthday, Christmas or Valentine hunt should not read "Easter" first. */
   var HEAD = { treasure: 'Printable Treasure Hunt Clues', birthday: 'Printable Birthday Treasure Hunt Clues', christmas: 'Printable Christmas Treasure Hunt Clues', valentine: 'Printable Valentine’s Day Scavenger Hunt Clues' };
   var MAX = 8;
+  /* Shown to the parent next to the route when one of these spots is picked. */
+  var SAFE = {
+    mailbox: 'Mailbox: only if yours is away from the road.', washer: 'Washing machine: put the card on top or beside it, never inside.', car: 'Car: parked off the street and locked, with the card on the outside.',
+    gate: 'Garden gate: only if it stays shut and does not open onto a road.', bathtub: 'Bathtub: only when it is empty.', fridge: 'Fridge: stick the card on the door or just inside it.', toybox: 'Toy box: if the lid is heavy, put the card on top.',
+    shed: 'Garden shed: keep it locked and put the card outside.', stairs: 'Stairs: tape the card to the wall or the rail so nobody slips on it.', bin: 'Trash can: only where it stands in the yard, not at the curb.', closet: 'Closet: put the card by the door, where nobody has to climb in.'
+  };
+  /* Not picked by the "8 outdoors" and "Mix" buttons, because in many homes they are close to a road. */
+  var BY_ROAD = ['mailbox', 'car', 'gate'];
 
   var BY_ID = {};
   SPOTS.forEach(function (s) { BY_ID[s[0]] = { id: s[0], label: s[1], at: s[2], where: s[3], little: s[4], big: s[5] }; });
@@ -274,7 +282,7 @@
     routeEl.textContent = '';
     if (!route.length) {
       routeEl.appendChild(el('li', 'empty', 'No spots picked yet. Tick some places above.'));
-      $('route-hint').textContent = '';
+      $('route-hint').textContent = ''; $('safe-note').hidden = true;
       return;
     }
     route.forEach(function (id, i) {
@@ -289,6 +297,8 @@
       li.appendChild(btns);
       routeEl.appendChild(li);
     });
+    $('safe-note').textContent = route.map(function (id) { return SAFE[id]; }).filter(Boolean).join('\n');
+    $('safe-note').hidden = !$('safe-note').textContent;
     var prize = { easter: 'the eggs or the basket', treasure: 'the treasure', valentine: 'the valentine or the treat' }[val('theme')] || 'the present';
     $('route-hint').textContent = 'Hand card 1 to the hunters. Card 2 goes at stop 1, card 3 at stop 2, and so on. Put ' + prize + ' at the last stop: ' + BY_ID[route[route.length - 1]].at + '.';
   }
@@ -392,7 +402,7 @@
     if (!q) return;
     var kind = q.dataset.quick;
     var ins = SPOTS.filter(function (s) { return s[3] === 'in'; }).map(function (s) { return s[0]; });
-    var outs = SPOTS.filter(function (s) { return s[3] === 'out'; }).map(function (s) { return s[0]; });
+    var outs = SPOTS.filter(function (s) { return s[3] === 'out' && BY_ROAD.indexOf(s[0]) < 0; }).map(function (s) { return s[0]; });
     if (kind === 'in') route = shuffled(ins).slice(0, MAX);
     else if (kind === 'out') route = shuffled(outs).slice(0, MAX);
     else if (kind === 'mix') route = shuffled(shuffled(ins).slice(0, 4).concat(shuffled(outs).slice(0, 4)));
@@ -452,7 +462,7 @@
   // ---------- Start-up ----------
   buildPicker();
 
-  // Optional presets from the address bar, e.g. ?spots=sofa,fridge,mailbox&age=big&theme=treasure&paper=a4
+  // Optional presets from the address bar, e.g. ?spots=sofa,fridge,doormat&age=big&theme=treasure&paper=a4
   var q = new URLSearchParams(location.search);
   ['theme', 'age', 'paper'].forEach(function (n) {
     var v = q.get(n);

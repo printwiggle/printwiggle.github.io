@@ -45,3 +45,5 @@
 }
 @media (max-height: 560px) { .filters { position: static; } }
 @media (prefers-reduced-motion: reduce) { .paper { transition: none; } .feed .paper { animation: none; } }
+/* Phones cannot point at a sheet, so the one line about it is always there. */
+@media (max-width: 760px) { .what { display: block; font-size: .9rem; line-height: 1.3; } .hover-only { display: none; } }

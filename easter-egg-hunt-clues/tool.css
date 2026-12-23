@@ -108,3 +108,5 @@
   }
   .k-text:focus-visible { box-shadow: none; }
 }
+/* Where to put a card at spots that need some care. */
+.trailbox .hint.safe { white-space: pre-line; margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #fff1c2; color: #3a2600 !important; font-weight: 600; }
