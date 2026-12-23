@@ -73,7 +73,7 @@
 
   /* ---------- Wiring ---------- */
   IDS.forEach(function (id) {
-    var l = el('label'), i = el('input'); i.type = 'checkbox'; i.name = 'art'; i.value = id; i.checked = true;
+    var l = el('label'), i = el('input'); i.type = 'checkbox'; i.name = 'art'; i.value = id; i.checked = !ART[id].extra;
     l.appendChild(i); l.appendChild(el('b', '', ART[id].label)); $('arts').appendChild(l);
   });
   $('controls').addEventListener('input', render);

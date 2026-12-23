@@ -68,6 +68,11 @@
 .theme-birthday .k-text, .theme-christmas .k-text { font: 600 calc(var(--fs) * .84cqw)/1.45 var(--font-ui); letter-spacing: -.01em; }
 .theme-christmas .k-head { background: var(--c); color: #fff; margin: -2.2cqw -3cqw 0; padding: 1cqw 3cqw; }
 .theme-christmas .k-head::after { background: #fff; opacity: .5; }
+/* Valentine: pale cards with a heart in each bottom corner. */
+.theme-valentine .clue { --c: #c81e55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C2 19 3 6 11 6c3 0 5 2 5 4 0-2 2-4 5-4 8 0 9 13-5 22z' fill='%23ffb6c9'/%3E%3C/svg%3E") no-repeat 1.6cqw calc(100% - 1.4cqw) / 6.4cqw, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C2 19 3 6 11 6c3 0 5 2 5 4 0-2 2-4 5-4 8 0 9 13-5 22z' fill='%23ffd3df'/%3E%3C/svg%3E") no-repeat calc(100% - 1.8cqw) calc(100% - 1.6cqw) / 3.6cqw, #fff3f6; }
+.theme-valentine .clue:nth-child(4n+2), .theme-valentine .clue:nth-child(4n+3) { --c: #7a3fc4; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C2 19 3 6 11 6c3 0 5 2 5 4 0-2 2-4 5-4 8 0 9 13-5 22z' fill='%23d9c2f7'/%3E%3C/svg%3E") no-repeat calc(100% - 1.6cqw) calc(100% - 1.4cqw) / 6.4cqw, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C2 19 3 6 11 6c3 0 5 2 5 4 0-2 2-4 5-4 8 0 9 13-5 22z' fill='%23ead9ff'/%3E%3C/svg%3E") no-repeat 1.8cqw calc(100% - 1.6cqw) / 3.6cqw, #faf5ff; }
+.theme-valentine .k-text { font: 600 calc(var(--fs) * .84cqw)/1.45 var(--font-ui); letter-spacing: -.01em; }
+.p-hunt .stage[data-theme="valentine"] { --stage: #ff9fb9; --on-stage: #4a0c22; }
 .stage[data-theme="birthday"] { --stage: #7fd0ff; }
 .stage[data-theme="christmas"] { --stage: #d8353f; --on-stage: #fff; }
 

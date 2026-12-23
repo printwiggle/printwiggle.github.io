@@ -35,3 +35,5 @@
   .sheet + .sheet { break-before: page; }
   .v-say:focus-visible { box-shadow: none; }
 }
+/* A long name must not make its sticker wider than the others. */
+.p-class .stickers label { min-width: 0; }
