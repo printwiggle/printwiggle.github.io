@@ -1,0 +1,37 @@
+/* Classroom valentines. Form and layout come from ../assets/site.css. */
+.stage { --stage: #ff9fb9; --on-stage: #4a0c22; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 10px 0 0; font-weight: 600; }
+.pager .btn { min-height: 44px; min-width: 52px; padding: 0 14px; }
+.chips input:disabled { cursor: not-allowed; }
+
+.sheet-wrap { --ar: 8.5 / 11; --pw: 8.5in; --ph: 11in; container-type: inline-size; width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: var(--ar); background: #fff; }
+.sheet-wrap.paper-a4 { --ar: 210 / 297; --pw: 210mm; --ph: 297mm; }
+
+/* Sizes use cqw, so the screen preview and the printed page are the same layout at two scales. */
+.sheet { width: 100%; height: 100%; overflow: hidden; background: #fff; padding: 4cqw; display: none; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet.is-on { display: grid; }
+.v { min-width: 0; min-height: 0; padding: 1.1cqw; border-right: .16cqw dashed #9a9a9a; border-bottom: .16cqw dashed #9a9a9a; }
+.v:nth-child(odd) { border-left: .16cqw dashed #9a9a9a; }
+.v:nth-child(-n+2) { border-top: .16cqw dashed #9a9a9a; }
+.v-in { width: 100%; height: 100%; display: grid; grid-template-columns: 17.5cqw minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; border-radius: 1.8cqw; overflow: hidden; background: var(--v); color: var(--vi); }
+.v-art { display: grid; place-items: center; padding: 1.4cqw 0 .6cqw 1.6cqw; }
+.v-art svg { width: 100%; height: auto; display: block; }
+.v-mid { min-height: 0; overflow: hidden; display: flex; padding: 1.4cqw 1.8cqw .6cqw 1.6cqw; }
+.v-say { --fs: 3.7; margin: auto 0; width: 100%; font: 800 calc(var(--fs) * 1cqw)/1.04 var(--font-ui); letter-spacing: -.03em; outline: none; overflow-wrap: break-word; text-wrap: balance; border-radius: .8cqw; }
+.v-say:focus-visible { box-shadow: 0 0 0 .5cqw rgb(255 255 255 / .55); }
+.v-who { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin: 0 1.1cqw 1.1cqw; padding: 1cqw 1.5cqw 1.1cqw; border-radius: 1.1cqw; background: #fff; color: #23162b; font: 600 1.75cqw/1.35 var(--font-ui); }
+.v-who span { display: flex; gap: .6cqw; min-width: 0; align-items: baseline; }
+.v-who b { flex: 1; min-width: 0; font-weight: 800; font-size: calc(var(--nk, 1) * 2.2cqw); line-height: 1.2; white-space: nowrap; overflow: hidden; }
+.v-who b:empty { border-bottom: .16cqw solid #9d93a6; height: 2.2cqw; }
+.ink-save .v-in { background: #fff; color: #23162b; box-shadow: inset 0 0 0 .35cqw var(--v); }
+.ink-save .v-who { padding-top: 0; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  main, .preview { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; position: static !important; }
+  .sheet-wrap { width: var(--pw) !important; height: auto !important; max-width: none !important; aspect-ratio: auto !important; margin: 0 !important; box-shadow: none !important; overflow: visible; }
+  .sheet { display: grid !important; height: var(--ph) !important; break-inside: avoid; }
+  .sheet + .sheet { break-before: page; }
+  .v-say:focus-visible { box-shadow: none; }
+}

@@ -59,6 +59,17 @@
 .clue:nth-child(5n+5) { --c: #2f7fb8; }
 .theme-treasure .clue { --c: #8a5a2b; }
 .theme-treasure .clue:nth-child(even) { --c: #a3402f; }
+.theme-christmas .clue { --c: #b3262f; }
+.theme-christmas .clue:nth-child(4n+2), .theme-christmas .clue:nth-child(4n+3) { --c: #1d7a4c; }
+/* Birthday: soft confetti cards. Christmas: a solid ribbon across the top. */
+.theme-birthday .clue { background-image: radial-gradient(circle at 9% 84%, var(--c) 0 .9cqw, transparent .95cqw), radial-gradient(circle at 17% 93%, #ffc62e 0 .7cqw, transparent .75cqw), radial-gradient(circle at 91% 80%, #ffc62e 0 .9cqw, transparent .95cqw), radial-gradient(circle at 84% 92%, var(--c) 0 .7cqw, transparent .75cqw), radial-gradient(circle at 95% 95%, #4fc3f7 0 .6cqw, transparent .65cqw), radial-gradient(circle at 4% 96%, #7fd86b 0 .6cqw, transparent .65cqw), linear-gradient(color-mix(in srgb, var(--c) 11%, #fff), color-mix(in srgb, var(--c) 11%, #fff)); background-clip: border-box; }
+.theme-birthday .k-head svg { width: 6cqw; height: 6cqw; margin: -.6cqw 0; }
+.theme-birthday .k-head svg path { fill: color-mix(in srgb, var(--c) 45%, #fff); }
+.theme-birthday .k-text, .theme-christmas .k-text { font: 600 calc(var(--fs) * .84cqw)/1.45 var(--font-ui); letter-spacing: -.01em; }
+.theme-christmas .k-head { background: var(--c); color: #fff; margin: -2.2cqw -3cqw 0; padding: 1cqw 3cqw; }
+.theme-christmas .k-head::after { background: #fff; opacity: .5; }
+.stage[data-theme="birthday"] { --stage: #7fd0ff; }
+.stage[data-theme="christmas"] { --stage: #d8353f; --on-stage: #fff; }
 
 .k-head { flex: none; display: flex; align-items: center; gap: 1.2cqw; color: var(--c); font: 700 2cqw/1 var(--font-ui); letter-spacing: .16em; text-transform: uppercase; }
 .k-head svg { width: 4.2cqw; height: 4.2cqw; flex: none; }

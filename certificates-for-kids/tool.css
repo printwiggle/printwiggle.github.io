@@ -1,0 +1,47 @@
+/* Certificates for kids. Form and layout come from ../assets/site.css. */
+.stage[data-theme="night"] { --stage: #7fd0ff; --on-stage: #0e2148; }
+.stage[data-theme="gold"] { --stage: #ffd84a; }
+
+.sheet-wrap { --ar: 11 / 8.5; --pw: 11in; --ph: 8.5in; container-type: inline-size; width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: var(--ar); background: #fff; }
+.sheet-wrap.paper-a4 { --ar: 297 / 210; --pw: 297mm; --ph: 210mm; }
+
+/* Font size is one container unit times a fit factor, so screen and paper are the same layout at two scales. */
+.sheet {
+  --c: #ffb800; --d: #7a4a00; --dot: #ffd566; --k: 1;
+  position: relative; isolation: isolate; width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column;
+  padding: 7cqw 10cqw 6.4cqw; font-size: calc(var(--k) * 1cqw); color: #1d1a2b; text-align: center;
+  background: radial-gradient(circle, var(--dot) 0 .62cqw, transparent .66cqw) 0 0 / 3.2cqw 3.2cqw, var(--c);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.theme-mint { --c: #1f9d84; --d: #0d6350; --dot: #5cc7b1; }
+.theme-rose { --c: #e0446f; --d: #a81f49; --dot: #f58aa8; }
+.theme-lav { --c: #7a5bd6; --d: #4d33a3; --dot: #a68df0; }
+.theme-night { --c: #1746d1; --d: #1036a8; --dot: #5f85f2; }
+.panel { position: absolute; z-index: -1; inset: 4.2cqw; background: #fff; border-radius: 3.4cqw; }
+
+.c-body { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.c-in { margin: auto 0; }
+.c-body p { margin: 0; }
+.rosette { height: 15.5em; }
+.rosette svg { height: 100%; display: block; margin: 0 auto; }
+.rosette .r-edge, .rosette .r-tail { fill: var(--c); }
+.rosette .r-mid { fill: #fff; }
+.rosette .r-in { fill: var(--c); }
+.c-title { font: 800 5.6em/1.05 var(--font-ui); letter-spacing: -.035em; margin-top: .1em !important; color: var(--d); outline: none; overflow-wrap: anywhere; }
+.c-pre { font: 500 1.75em var(--font-ui); margin-top: .5em !important; color: #5b566e; }
+.c-name { --nk: 1; font-size: calc(var(--nk) * 6.6em); line-height: 1.25; color: #1d1a2b; white-space: nowrap; overflow: hidden; width: 84%; margin: 0 auto !important; min-height: 1.3em; border-bottom: .045em solid var(--c); }
+.font-script .c-name { font-family: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Savoye LET", "Lucida Handwriting", "Apple Chancery", cursive; }
+.font-bold .c-name { font-family: var(--font-ui); font-weight: 800; letter-spacing: -.03em; }
+.c-text { font: 500 2.25em/1.42 var(--font-ui); max-width: 32em; margin: .7em auto 0 !important; outline: none; border-radius: .3em; overflow-wrap: break-word; text-wrap: balance; }
+.c-title:focus-visible, .c-text:focus-visible { box-shadow: 0 0 0 .15em var(--dot); }
+.c-foot { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 8em; margin-top: 2.2em; padding: 0 4em; }
+.c-line b { display: block; min-height: 1.5em; font: 600 2em/1.4 var(--font-ui); border-bottom: .08em solid #b9b4c9; white-space: nowrap; overflow: hidden; }
+.c-line span { display: block; margin-top: .4em; font: 500 1.4em var(--font-ui); color: #5b566e; }
+
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  main, .preview { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; position: static !important; }
+  .sheet-wrap { width: var(--pw) !important; height: var(--ph) !important; max-width: none !important; aspect-ratio: auto !important; margin: 0 !important; box-shadow: none !important; break-inside: avoid; overflow: hidden; }
+  .c-title:focus-visible, .c-text:focus-visible { box-shadow: none; }
+}

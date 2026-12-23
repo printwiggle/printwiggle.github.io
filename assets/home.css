@@ -17,3 +17,10 @@
   .t-rcpt { grid-column: span 7; } .t-eggs { grid-column: span 5; }
   .tile-art { height: 390px; }
 }
+
+.t-val { --t: #c92f5c; --ti: #ffffff; }
+.t-kid { --t: #0b7a66; --ti: #ffffff; }
+.t-kid img { width: min(82%, 520px); rotate: -2deg; }
+.see-all { text-align: center; margin: -30px 10px 60px; }
+.see-all .btn { min-height: 58px; padding: 0 34px; font-size: 1.1rem; }
+@media (min-width: 900px) { .t-val { grid-column: span 5; } .t-kid { grid-column: span 7; } }

@@ -1,0 +1,47 @@
+/* The printable wall: real sheets side by side. Pointing at one brings it close enough to read. */
+.head, .filters, .grid { padding-left: clamp(14px, 3vw, 44px); padding-right: clamp(14px, 3vw, 44px); }
+.head { padding-top: clamp(14px, 3vh, 34px); }
+.head h1 { font-size: clamp(2.5rem, 6.4vw, 5.6rem); line-height: .94; letter-spacing: -.05em; margin: 0 0 .26em; }
+.head p { color: var(--ink-soft); font-size: 1.12rem; line-height: 1.45; max-width: 56ch; margin: 0; }
+.hover-only { display: none; }
+@media (hover: hover) and (pointer: fine) { .hover-only { display: inline; } }
+
+.filters { position: sticky; z-index: 5; top: 0; padding-top: 18px; padding-bottom: 14px; background: var(--bg); }
+.filters fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.filters b { white-space: nowrap; }
+.filters label:hover b { border-color: var(--ink); }
+
+.grid { list-style: none; margin: 0; padding-top: 8px; padding-bottom: 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 44vw), 1fr)); gap: 32px 18px; align-items: start; }
+.item { min-width: 0; }
+.item a { display: block; color: var(--ink); text-decoration: none; border-radius: var(--radius); }
+.show { display: grid; place-items: center; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius); background: var(--bg-tile); }
+.paper { display: block; width: 62%; aspect-ratio: 8.5 / 11; background: #fff; box-shadow: 0 16px 34px rgb(14 33 72 / .3); rotate: -2deg; transition: transform .7s var(--ease, cubic-bezier(.16, 1, .3, 1)), rotate .7s var(--ease, cubic-bezier(.16, 1, .3, 1)); }
+.item:nth-child(even) .paper { rotate: 1.6deg; }
+.wide .paper { width: 80%; aspect-ratio: 11 / 8.5; }
+.paper img { display: block; width: 100%; height: 100%; }
+.name { display: block; margin: 12px 2px 0; font-size: 1.22rem; font-weight: 800; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.what { display: block; margin: 5px 2px 0; font-size: .98rem; line-height: 1.38; color: var(--ink-soft); }
+.item a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Bring the point (x, y) of the sheet to the middle of the tile, then enlarge around it. */
+.near .paper { rotate: 0deg; transform: scale(var(--z)) translate(calc((50 - var(--x)) * 1%), calc((50 - var(--y)) * 1%)); }
+.item:nth-child(even).near .paper { rotate: 0deg; }
+
+/* New sheets come out in short pulls, like from a printer. */
+.feed .paper { animation: feed .95s both; animation-delay: calc(var(--n, 0) * 70ms); }
+@keyframes feed {
+  0% { translate: 0 -150%; } 18% { translate: 0 -122%; } 24% { translate: 0 -122%; } 42% { translate: 0 -78%; } 49% { translate: 0 -78%; }
+  68% { translate: 0 -34%; } 75% { translate: 0 -34%; } 100% { translate: 0 0; }
+}
+
+@media (max-width: 760px) {
+  .filters { padding-top: 12px; padding-bottom: 8px; }
+  .filters .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * clamp(14px, 3vw, 44px)); padding: 3px clamp(14px, 3vw, 44px); }
+  .filters label { flex: none; }
+  .grid { gap: 22px 12px; }
+  .name { font-size: 1.04rem; margin-top: 9px; }
+  .what { display: none; }
+  .paper { width: 66%; } .wide .paper { width: 86%; }
+}
+@media (max-height: 560px) { .filters { position: static; } }
+@media (prefers-reduced-motion: reduce) { .paper { transition: none; } .feed .paper { animation: none; } }

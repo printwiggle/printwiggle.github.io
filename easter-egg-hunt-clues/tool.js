@@ -190,12 +190,18 @@
 
   var FINISH = {
     easter: "You cracked it!\nYour Easter surprise is here!",
-    treasure: "X marks the spot!\nYou found the treasure."
+    treasure: "X marks the spot!\nYou found the treasure.",
+    birthday: "You did it!\nHappy birthday, this one is yours!",
+    christmas: "The hunt is done!\nMerry Christmas, open it up!"
   };
   var ICON = {
     easter: '<svg viewBox="0 0 32 34" aria-hidden="true"><path d="M16 3C10 3 5 13 5 20a11 11 0 0 0 22 0C27 13 22 3 16 3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6.500 18l3.200 3 3.200-3 3.100 3 3.100-3 3.200 3 3.200-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>',
-    treasure: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 3"/><path d="M10 10l12 12M22 10L10 22" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/></svg>'
+    treasure: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 3"/><path d="M10 10l12 12M22 10L10 22" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/></svg>',
+    birthday: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c-5.500 0-9 4-9 9s4 10 9 10 9-5 9-10-3.500-9-9-9zM16 22l-2.500 3h5zM16 25c-3 3 3 3 0 6" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    christmas: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l7 9h-3.500l5.500 7h-4l5 7H6l5-7H7l5.500-7H9zM16 26v4" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linejoin="round" stroke-linecap="round"/></svg>'
   };
+  /* Someone who came for a birthday or Christmas hunt should not read "Easter" first. */
+  var HEAD = { treasure: 'Printable Treasure Hunt Clues', birthday: 'Printable Birthday Treasure Hunt Clues', christmas: 'Printable Christmas Treasure Hunt Clues' };
   var MAX = 8;
 
   var BY_ID = {};
@@ -281,7 +287,7 @@
       li.appendChild(btns);
       routeEl.appendChild(li);
     });
-    var prize = val('theme') === 'easter' ? 'the eggs or the basket' : 'the treasure';
+    var prize = { easter: 'the eggs or the basket', treasure: 'the treasure' }[val('theme')] || 'the present';
     $('route-hint').textContent = 'Hand card 1 to the hunters. Card 2 goes at stop 1, card 3 at stop 2, and so on. Put ' + prize + ' at the last stop: ' + BY_ID[route[route.length - 1]].at + '.';
   }
 
@@ -452,6 +458,7 @@
     var input = document.querySelector('input[name="' + n + '"][value="' + v.replace(/[^a-z0-9]/gi, '') + '"]');
     if (input) input.checked = true;
   });
+  if (q.has('theme') && HEAD[val('theme')]) { document.querySelector('h1').textContent = HEAD[val('theme')]; $('stage').dataset.shapes = 'star,coin'; }
   if (q.get('hide') === '0') $('f-hide').checked = false;
   if (q.has('spots')) {
     q.get('spots').split(',').forEach(function (id) {
