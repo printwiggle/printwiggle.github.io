@@ -33,7 +33,7 @@
   function apply(quiet) {
     var shown = tiles.filter(function (t) { t.hidden = !fits(t, when); if (t.hidden) away(t); return !t.hidden; });
     form.querySelectorAll('input').forEach(function (i) { i.checked = i.value === when; });
-    found.textContent = shown.length + (shown.length === 1 ? ' printable' : ' printables');
+    found.textContent = shown.length + ' ' + (shown.length === 1 ? found.dataset.one || 'printable' : found.dataset.many || 'printables');
     if (!quiet) {
       /* Far down the wall: go back up to where the results start. */
       var start = grid.getBoundingClientRect().top + scrollY - form.offsetHeight;

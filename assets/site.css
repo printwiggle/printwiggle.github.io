@@ -252,3 +252,7 @@ details.lang li a[aria-current]::after { content: ""; width: 6px; height: 11px; 
 
 /* Chrome now centers a plain block with justify-items too, which moved the small notes away from the corner and the cut lines. */
 @media print { .stage, .studio .preview .stage { justify-items: start !important; align-items: start !important; } }
+
+/* The home and collection pages have a language menu too: keep the header on one line on small phones. */
+.site-nav:has(.lang) > a { white-space: nowrap; }
+@media (max-width: 359px) { .site-header:has(.lang) .wrap { gap: 8px; } .site-nav:has(.lang) { gap: 8px; } .site-nav:has(.lang), .site-nav .lang { font-size: .82rem; } .site-nav details.lang summary::before { font-size: .84rem; } }
