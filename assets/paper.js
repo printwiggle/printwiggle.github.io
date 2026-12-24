@@ -12,7 +12,8 @@
 
   var STARS = {
     lav: ['#7a5bd6', '#ffffff'], mint: ['#1f8f78', '#ffffff'], rose: ['#d9446f', '#ffffff'], night: ['#ffd23f', '#8fb0ff'],
-    gold: ['#ffffff', '#e08a00'], ink: ['#1746d1', '#ffffff'], easter: ['#ff7fa8', '#ffffff'], treasure: ['#ff8a5c', '#ffffff']
+    gold: ['#ffffff', '#e08a00'], ink: ['#1746d1', '#ffffff'], easter: ['#ff7fa8', '#ffffff'], treasure: ['#ff8a5c', '#ffffff'],
+    candy: ['#ffffff', '#12824f'], trees: ['#d8232f', '#ffffff'], deer: ['#e2202c', '#ffffff'], snow: ['#ffffff', '#e0483e'], party: ['#ff5c8a', '#ffd84a'], heart: ['#e23d68', '#ffffff'], color: ['#ffffff', '#ff7a45']
   };
   var EGGS = ['#ff7fa8', '#4fc3f7', '#ffffff', '#7fd86b', '#b48cff', '#ff9a4d'];
   var layer = null;

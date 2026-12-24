@@ -1,0 +1,63 @@
+/* Printable Gift Box Maker. Form and layout come from ../assets/. */
+.p-box .stage[data-theme] { --stage: #ff8f8f; --on-stage: #0e2148; } .p-box .stage[data-theme="night"] { --stage: #3451b8; --on-stage: #fff; } .p-box .stage[data-theme="trees"] { --stage: #8ed3a6; } .p-box .stage[data-theme="deer"] { --stage: #ffc27a; }
+.p-box .stage[data-theme="snow"] { --stage: #8cc4f5; } .p-box .stage[data-theme="party"] { --stage: #ffa06b; } .p-box .stage[data-theme="heart"] { --stage: #ff9fb9; } .p-box .stage[data-theme="color"] { --stage: #ffd84a; }
+.sw-candy { background: repeating-linear-gradient(45deg, #d8232f 0 5px, #fff 5px 10px); } .sw-night { background: radial-gradient(circle at 60% 40%, #f1c453 0 22%, #14235f 24%); } .sw-trees { background: linear-gradient(#12563a 0 60%, #d8232f 60%); } .sw-deer { background: radial-gradient(circle at 50% 62%, #e2202c 0 24%, #a8693b 26%); }
+.sw-snow { background: radial-gradient(circle at 50% 55%, #ff8a2b 0 20%, #eaf4ff 22%); } .sw-party { background: conic-gradient(#ff5c8a 0 25%, #ffd84a 0 50%, #2f7de1 0 75%, #17a673 0); } .sw-heart { background: linear-gradient(135deg, #ffd3dd 50%, #e23d68 50%); } .sw-color { background: #fff; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px #222; }
+
+/* ---------- The sheet and the box share one place on the stage ---------- */
+.both { position: relative; width: 100%; display: grid; place-items: center; }
+.both > * { grid-area: 1 / 1; }
+.sheet-wrap { --ar: 8.5 / 11; --pw: 8.5in; --ph: 11in; width: 100%; max-width: 520px; margin: 0 auto; aspect-ratio: var(--ar); background: #fff; }
+.sheet-wrap.paper-a4 { --ar: 210 / 297; --pw: 210mm; --ph: 297mm; }
+.sheet, .sheet svg { display: block; width: 100%; height: 100%; }
+.sheet { background: #fff; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.both:not(.is-flat) .sheet-wrap, .both.is-flat .scene { visibility: hidden; }
+.pw .hint.box-hint { margin: 12px 0 0; }
+
+.scene { position: relative; width: 100%; height: 100%; display: grid; place-items: center; perspective: 1500px; pointer-events: none; }
+.sway, #box3d, #box3d div { transform-style: preserve-3d; }
+.sway { animation: sway 7s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotateY(-12deg); } to { transform: rotateY(12deg); } }
+#box3d { --u: 1; --w: 240; --l: 240; --h: 240; --px: calc(var(--u) * 1px); position: relative; width: calc(var(--w) * var(--px)); height: calc(var(--l) * var(--px)); transform: scale(var(--open, .6)); transition: transform 2.2s cubic-bezier(.45, 0, .15, 1); }
+#box3d.is-shut { transform: rotateX(-24deg) rotateY(147deg) rotateX(-90deg) translateZ(calc(var(--h) * var(--px) / 2)); }
+#box3d div { position: absolute; transition: transform .9s cubic-bezier(.5, 0, .2, 1); }
+#box3d svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#box3d .face { inset: 0; }
+#h-back, #h-front { left: 0; width: 100%; height: calc(var(--h) * var(--px)); }
+#h-back { bottom: 100%; transform-origin: 50% 100%; }
+#h-front { top: 100%; transform-origin: 50% 0; }
+#h-left, #h-right { top: 0; height: 100%; width: calc(var(--h) * var(--px)); }
+#h-left { right: 100%; transform-origin: 100% 50%; }
+#h-right { left: 100%; transform-origin: 0 50%; }
+#h-lid { left: 0; bottom: 100%; width: 100%; height: calc(var(--l) * var(--px)); transform-origin: 50% 100%; }
+#box3d .face::after { content: ""; position: absolute; inset: 0; background: #0b1533; opacity: 0; transition: opacity 1.2s .8s; }
+#box3d.is-shut #h-left { transform: rotateY(-90deg); transition-delay: .25s; }
+#box3d.is-shut #h-right { transform: rotateY(90deg); transition-delay: .4s; }
+#box3d.is-shut #h-back { transform: rotateX(90deg); transition-delay: .6s; }
+#box3d.is-shut #h-front { transform: rotateX(-90deg); transition-delay: .75s; }
+#box3d.is-shut #h-lid { transform: rotateX(90deg); transition-delay: 1.4s; }
+#box3d.is-shut #p-left::after, #box3d.is-shut #p-right::after { opacity: .2; }
+.floor { position: absolute; left: 50%; bottom: 9%; width: 56%; height: 13%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(10 20 60 / .32), transparent); }
+@media (prefers-reduced-motion: reduce) { #box3d, #box3d div, #box3d .face::after { transition: none !important; } .sway { animation: none; } }
+
+@media (min-width: 901px) {
+  .p-box .both { height: calc(100svh - 190px); min-height: 420px; }
+  .pw.p-box .stage.beside .sheet-wrap { height: 100%; width: auto; max-width: 100%; }
+}
+@media (max-width: 900px) { .p-box .both { height: 440px; } .p-box .sheet-wrap { height: 100%; width: auto; } }
+@media (max-width: 430px) {
+  .p-box .dock .part { min-width: 0; }
+  .p-box .dock .dyes { display: grid; grid-template-columns: repeat(4, 44px); justify-content: center; }
+  .p-box .both { grid-template-columns: minmax(0, 1fr); }
+  .p-box .sheet-wrap { height: auto; width: 100%; max-width: 340px; }
+}
+
+.fold-steps { background: #0e2148; color: #fff; --soft: #c9d5f5; --strong: #ffd84a; }
+
+/* ---------- Print: only the sheet, at real paper size ---------- */
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print, .scene { display: none !important; }
+  main, .preview, .p-box .both { display: block !important; position: static !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .sheet-wrap, .pw.p-box .stage.beside .sheet-wrap { visibility: visible !important; width: var(--pw) !important; height: calc(var(--ph) - 1px) !important; max-width: none !important; aspect-ratio: auto !important; margin: 0 !important; box-shadow: none !important; overflow: hidden; break-inside: avoid; }
+}

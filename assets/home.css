@@ -45,3 +45,5 @@
 
 /* Line the header up with the words on the first screen. */
 .site-header, .site-footer { --side: calc(10px + clamp(28px, 5vw, 72px)); }
+.t-box { --t: #12824f; --ti: #ffffff; grid-column: 1 / -1; }
+.tiles .t-box .tile-art img { width: min(74%, 305px); margin-top: 14px; box-shadow: none; background: none; rotate: none; }
