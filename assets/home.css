@@ -47,3 +47,39 @@
 .site-header, .site-footer { --side: calc(10px + clamp(28px, 5vw, 72px)); }
 .t-box { --t: #12824f; --ti: #ffffff; grid-column: 1 / -1; }
 .tiles .t-box .tile-art img { width: min(74%, 305px); margin-top: 14px; box-shadow: none; background: none; rotate: none; }
+
+/* The gift box: a rattle for the picture, and the live box that opens into its sheet (box-tile.js). */
+.tiles .t-box:hover .tile-art img { translate: none; animation: bx-rattle .52s linear; }
+@keyframes bx-rattle { 0%, 100% { transform: none; } 14% { transform: translate(-5px, -3px) rotate(-5deg); } 32% { transform: translate(5px, -7px) rotate(5deg); } 50% { transform: translate(-4px, -3px) rotate(-4deg); } 68% { transform: translate(4px, -5px) rotate(3deg); } 84% { transform: translate(-2px, 0) rotate(-2deg); } }
+.t-box.has-bx .tile-art > img { visibility: hidden; }
+.t-box .bits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.t-box .tile-text { position: relative; z-index: 1; align-self: flex-start; }
+.bx { --s: calc(var(--u) * 1px); position: absolute; left: 50%; top: var(--y); width: 0; height: 0; perspective: 900px; pointer-events: none; transition: translate .75s cubic-bezier(.45, 0, .15, 1); }
+.bx-tilt, .bx-shake, .bx-box, .bx-box div { transform-style: preserve-3d; }
+.bx-tilt, .bx-shake { position: absolute; width: 0; height: 0; }
+.bx-tilt { transition: transform .45s ease-out; }
+.bx-box { position: absolute; width: calc(240 * var(--s)); height: calc(240 * var(--s)); left: calc(-120 * var(--s)); top: calc(-120 * var(--s)); transform: scale(1) rotateX(-24deg) rotateY(147deg) rotateX(-90deg) translateZ(calc(120 * var(--s))); transition: transform 1.05s cubic-bezier(.45, 0, .15, 1); }
+.bx-box div { position: absolute; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.45, 0, .2, 1); }
+.bx-side svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; backface-visibility: hidden; }
+.bx-side::before { content: ""; position: absolute; inset: 0; background: #eef1f6; transform: rotateY(180deg); backface-visibility: hidden; }
+.bx-side i { position: absolute; inset: 0; background: #0b1533; opacity: 0; backface-visibility: hidden; transform: translateZ(.3px); transition: opacity .7s; }
+.bx-box .bx-left { right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+.bx-box .bx-right { left: 100%; transform-origin: 0 50%; transform: rotateY(90deg); }
+.bx-box .bx-front { top: 100%; transform-origin: 50% 0; transform: rotateX(-90deg); transition-delay: .12s; }
+.bx-box .bx-back { bottom: 100%; transform-origin: 50% 100%; transform: rotateX(90deg); transition-delay: .12s; }
+.bx-box .bx-lid { left: 0; bottom: 100%; transform-origin: 50% 100%; transform: rotateX(90deg); transition-delay: .5s; }
+.bx-left i, .bx-right i { opacity: .2; }
+.bx-sheet { position: absolute; left: calc(-305 * var(--s)); top: calc(-575 * var(--s)); width: calc(850 * var(--s)); height: calc(1100 * var(--s)); max-width: none; opacity: 0; transform: translateZ(1px); backface-visibility: hidden; box-shadow: 0 -20px 46px rgb(3 40 22 / .4); transition: opacity .16s; }
+.bx-floor { position: absolute; width: 170px; height: 42px; left: -85px; top: 78px; border-radius: 50%; background: radial-gradient(closest-side, rgb(3 34 20 / .5), transparent); transition: opacity .4s .5s; }
+.is-awake .bx-shake { animation: bx-rattle .52s linear; }
+/* Opening: the lid goes first, then the sides, and the whole thing lies down. */
+.is-open .bx { translate: var(--dx) var(--dy); }
+.is-open .bx-box { transform: scale(var(--k)) rotateX(0deg) rotateY(180deg) rotateX(-180deg) translateZ(0); transition-delay: .2s; }
+.is-open .bx-box :is(.bx-left, .bx-right, .bx-front, .bx-back, .bx-lid) { transform: none; }
+.is-open .bx-box .bx-lid { transition-delay: 0s; }
+.is-open .bx-box :is(.bx-front, .bx-back) { transition-delay: .22s; }
+.is-open .bx-box :is(.bx-left, .bx-right) { transition-delay: .36s; }
+.is-open .bx-side i { opacity: 0; }
+.is-open .bx-sheet { opacity: 1; transition: opacity .4s 1.15s; }
+.is-open .bx-floor { opacity: 0; transition: opacity .2s; }
+@media (prefers-reduced-motion: reduce) { .tiles .t-box:hover .tile-art img { animation: none; } }
