@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Print Wiggle//Reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:christmas-en-2027@printwiggle.com
+DTSTAMP:20261224T000000Z
+DTSTART:20271218T100000
+DTEND:20271218T101500
+SUMMARY:Christmas is in a week: print a gift box or a present hunt
+DESCRIPTION:https://printwiggle.com/printables/?utm_source=calendar&utm_me
+ dium=reminder
+URL:https://printwiggle.com/printables/?utm_source=calendar&utm_medium=rem
+ inder
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Christmas is in a week: print a gift box or a present hunt
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -73,3 +73,18 @@
   }, { threshold: .4 });
   each('video[data-src]', function (v) { clips.observe(v); });
 })();
+
+/* After the first print, after.js asks whether it was easy and offers a holiday reminder. */
+(function () {
+  'use strict';
+  var base = document.currentScript.src.replace(/[^\/]*$/, ''), done = false;
+  function after() {
+    if (done) return;
+    done = true;
+    var c = document.createElement('link'), s = document.createElement('script');
+    c.rel = 'stylesheet'; c.href = base + 'after.css';
+    c.onload = function () { s.src = base + 'after.js'; document.body.appendChild(s); };
+    document.head.appendChild(c);
+  }
+  if (document.getElementById('btn-print')) window.addEventListener('afterprint', after);
+})();

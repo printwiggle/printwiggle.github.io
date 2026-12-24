@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Print Wiggle//Reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:easter-en-2028@printwiggle.com
+DTSTAMP:20261224T000000Z
+DTSTART:20280409T100000
+DTEND:20280409T101500
+SUMMARY:Easter is in a week: print the egg hunt clues
+DESCRIPTION:https://printwiggle.com/easter-egg-hunt-clues/?utm_source=cale
+ ndar&utm_medium=reminder
+URL:https://printwiggle.com/easter-egg-hunt-clues/?utm_source=calendar&utm
+ _medium=reminder
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Easter is in a week: print the egg hunt clues
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

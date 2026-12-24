@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Print Wiggle//Reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:valentines-en-2028@printwiggle.com
+DTSTAMP:20261224T000000Z
+DTSTART:20280207T100000
+DTEND:20280207T101500
+SUMMARY:Valentine’s Day is in a week: print the class valentines
+DESCRIPTION:https://printwiggle.com/classroom-valentines/?utm_source=calen
+ dar&utm_medium=reminder
+URL:https://printwiggle.com/classroom-valentines/?utm_source=calendar&utm_
+ medium=reminder
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Valentine’s Day is in a week: print the class valentines
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
