@@ -11,6 +11,7 @@
 .filters b { white-space: nowrap; }
 .filters label:hover b { border-color: var(--ink); }
 
+.head + .grid { padding-top: 26px; }
 .grid { list-style: none; margin: 0; padding-top: 8px; padding-bottom: 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 44vw), 1fr)); gap: 32px 18px; align-items: start; }
 .item { min-width: 0; }
 .item a { display: block; color: var(--ink); text-decoration: none; border-radius: var(--radius); }

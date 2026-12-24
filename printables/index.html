@@ -75,15 +75,43 @@
     <p><span class="hover-only">Point at one to read it. </span>Pick one, put a name on it and print it at home.</p>
   </div>
   <form class="filters" id="filters" hidden onsubmit="return false">
-    <fieldset><legend class="sr">What it is for</legend><div class="chips"><label><input type="radio" name="when" value="" checked><b>Everything</b></label><label><input type="radio" name="when" value="tooth"><b>Lost tooth</b></label><label><input type="radio" name="when" value="welldone"><b>Well done</b></label><label><input type="radio" name="when" value="birthday"><b>Birthday</b></label><label><input type="radio" name="when" value="valentine"><b>Valentine’s Day</b></label><label><input type="radio" name="when" value="easter"><b>Easter</b></label><label><input type="radio" name="when" value="christmas"><b>Christmas</b></label><label><input type="radio" name="when" value="rainy"><b>Rainy day</b></label></div></fieldset>
+    <fieldset><legend class="sr">What it is for</legend><div class="chips"><label><input type="radio" name="when" value="" checked><b>Everything</b></label><label><input type="radio" name="when" value="valentine"><b>Valentine’s Day</b></label><label><input type="radio" name="when" value="tooth"><b>Lost tooth</b></label><label><input type="radio" name="when" value="welldone"><b>Well done</b></label><label><input type="radio" name="when" value="birthday"><b>Birthday</b></label><label><input type="radio" name="when" value="easter"><b>Easter</b></label><label><input type="radio" name="when" value="rainy"><b>Rainy day</b></label><label><input type="radio" name="when" value="christmas"><b>Christmas</b></label></div></fieldset>
   </form>
   <p class="sr" id="found" role="status"></p>
   <ul class="grid" id="all">
-    <li class="item" data-when="tooth">
-      <a href="../tooth-fairy-letter/?occasion=first">
-        <span class="show" style="--bg-tile:#b9a6ff;--x:50;--y:48;--z:1.75"><span class="paper"><img src="../assets/printables/first-tooth-letter.webp" width="850" height="1100" alt=""></span></span>
-        <span class="name">First tooth letter</span>
-        <span class="what">The full page, for the baby book.</span>
+    <li class="item" data-when="valentine">
+      <a href="../classroom-valentines/">
+        <span class="show" style="--bg-tile:#ff9fb9;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/classroom-valentines.webp" width="850" height="1100" alt=""></span></span>
+        <span class="name">Classroom valentines</span>
+        <span class="what">Paste the class list. Every card gets a name.</span>
+      </a>
+    </li>
+    <li class="item" data-when="valentine">
+      <a href="../classroom-valentines/?art=dino,trike,longneck,stego,hatch">
+        <span class="show" style="--bg-tile:#7fdcc2;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/dinosaur-valentines.webp" width="850" height="1100" alt=""></span></span>
+        <span class="name">Dinosaur valentines</span>
+        <span class="what">For the kid who knows all their names.</span>
+      </a>
+    </li>
+    <li class="item" data-when="valentine">
+      <a href="../classroom-valentines/?art=rocket,dino,robot,octopus&amp;ink=save">
+        <span class="show" style="--bg-tile:#b9a6ff;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/valentines-save-ink.webp" width="850" height="1100" alt=""></span></span>
+        <span class="name">Valentines that save ink</span>
+        <span class="what">Rockets, robots and dinosaurs on white cards.</span>
+      </a>
+    </li>
+    <li class="item" data-when="valentine">
+      <a href="../classroom-valentines/?art=cat,bee,octopus,snail">
+        <span class="show" style="--bg-tile:#ffc93c;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/animal-valentines.webp" width="850" height="1100" alt=""></span></span>
+        <span class="name">Animal valentines</span>
+        <span class="what">A cat, a bee, an octopus and a snail in no hurry.</span>
+      </a>
+    </li>
+    <li class="item" data-when="valentine rainy">
+      <a href="../easter-egg-hunt-clues/?theme=valentine&amp;spots=mirror,shoes,fridge,bookshelf,bathtub,sofa,bed">
+        <span class="show" style="--bg-tile:#ff9fb9;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/valentine-hunt.webp" width="850" height="1100" alt=""></span></span>
+        <span class="name">Valentine scavenger hunt</span>
+        <span class="what">Seven clues around the house, then a treat.</span>
       </a>
     </li>
     <li class="item" data-when="christmas birthday valentine">
@@ -93,18 +121,11 @@
         <span class="what">One sheet of paper. A name on the lid.</span>
       </a>
     </li>
-    <li class="item" data-when="christmas">
-      <a href="../printable-gift-box/?theme=deer">
-        <span class="show" style="--bg-tile:#ffc27a;--x:50;--y:50;--z:1.35"><span class="paper"><img src="../assets/printables/reindeer-box.webp" width="850" height="1100" alt=""></span></span>
-        <span class="name">Reindeer gift box</span>
-        <span class="what">The nose goes on the front. The present goes inside.</span>
-      </a>
-    </li>
-    <li class="item" data-when="valentine">
-      <a href="../classroom-valentines/">
-        <span class="show" style="--bg-tile:#ff9fb9;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/classroom-valentines.webp" width="850" height="1100" alt=""></span></span>
-        <span class="name">Classroom valentines</span>
-        <span class="what">Paste the class list. Every card gets a name.</span>
+    <li class="item" data-when="tooth">
+      <a href="../tooth-fairy-letter/?occasion=first">
+        <span class="show" style="--bg-tile:#b9a6ff;--x:50;--y:48;--z:1.75"><span class="paper"><img src="../assets/printables/first-tooth-letter.webp" width="850" height="1100" alt=""></span></span>
+        <span class="name">First tooth letter</span>
+        <span class="what">The full page, for the baby book.</span>
       </a>
     </li>
     <li class="item wide" data-when="welldone">
@@ -116,21 +137,14 @@
     </li>
     <li class="item" data-when="birthday">
       <a href="../easter-egg-hunt-clues/?theme=birthday&amp;spots=door,shoes,sofa,clock,bathtub,washer,closet">
-        <span class="show" style="--bg-tile:#7fd0ff;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/birthday-present-hunt.webp" width="850" height="1100" alt=""></span></span>
+        <span class="show" style="--bg-tile:#7fd0ff;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/birthday-present-hunt.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
         <span class="name">Birthday present hunt</span>
         <span class="what">Rhyming clues that end at the present.</span>
       </a>
     </li>
-    <li class="item" data-when="valentine">
-      <a href="../classroom-valentines/?art=dino,trike,longneck,stego,hatch">
-        <span class="show" style="--bg-tile:#7fdcc2;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/dinosaur-valentines.webp" width="850" height="1100" alt=""></span></span>
-        <span class="name">Dinosaur valentines</span>
-        <span class="what">For the kid who knows all their names.</span>
-      </a>
-    </li>
     <li class="item" data-when="tooth">
       <a href="../tooth-fairy-letter/?occasion=late&amp;theme=night&amp;font=story">
-        <span class="show" style="--bg-tile:#2b4199;--x:50;--y:48;--z:1.75"><span class="paper"><img src="../assets/printables/fairy-running-late.webp" width="850" height="1100" alt=""></span></span>
+        <span class="show" style="--bg-tile:#2b4199;--x:50;--y:48;--z:1.75"><span class="paper"><img src="../assets/printables/fairy-running-late.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
         <span class="name">The fairy forgot to come</span>
         <span class="what">An apology and an excuse, for the morning after.</span>
       </a>
@@ -156,13 +170,6 @@
         <span class="what">Eight short rhymes, one hiding spot each.</span>
       </a>
     </li>
-    <li class="item" data-when="valentine rainy">
-      <a href="../easter-egg-hunt-clues/?theme=valentine&amp;spots=mirror,shoes,fridge,bookshelf,bathtub,sofa,bed">
-        <span class="show" style="--bg-tile:#ff9fb9;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/valentine-hunt.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
-        <span class="name">Valentine scavenger hunt</span>
-        <span class="what">Seven clues around the house, then a treat.</span>
-      </a>
-    </li>
     <li class="item wide" data-when="welldone">
       <a href="../certificates-for-kids/?award=bigsis&amp;theme=rose">
         <span class="show" style="--bg-tile:#ff9fb9;--x:50;--y:48;--z:1.6"><span class="paper"><img src="../assets/printables/big-sister-certificate.webp" width="1000" height="773" alt="" loading="lazy"></span></span>
@@ -184,32 +191,11 @@
         <span class="what">For ages 6 to 10. The clue never names the place.</span>
       </a>
     </li>
-    <li class="item" data-when="valentine">
-      <a href="../classroom-valentines/?art=rocket,dino,robot,octopus&amp;ink=save">
-        <span class="show" style="--bg-tile:#b9a6ff;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/valentines-save-ink.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
-        <span class="name">Valentines that save ink</span>
-        <span class="what">Rockets, robots and dinosaurs on white cards.</span>
-      </a>
-    </li>
     <li class="item" data-when="tooth">
       <a href="../tooth-fairy-letter/?occasion=another&amp;length=short&amp;size=tiny&amp;theme=rose">
         <span class="show" style="--bg-tile:#ff9fb9;--x:50;--y:48;--z:1.75"><span class="paper"><img src="../assets/printables/tiny-fairy-note.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
         <span class="name">Tiny Tooth Fairy note</span>
         <span class="what">Prints small enough to hide under a pillow.</span>
-      </a>
-    </li>
-    <li class="item" data-when="valentine">
-      <a href="../classroom-valentines/?art=cat,bee,octopus,snail">
-        <span class="show" style="--bg-tile:#ffc93c;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/animal-valentines.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
-        <span class="name">Animal valentines</span>
-        <span class="what">A cat, a bee, an octopus and a snail in no hurry.</span>
-      </a>
-    </li>
-    <li class="item" data-when="christmas">
-      <a href="../easter-egg-hunt-clues/?theme=christmas&amp;spots=stairs,bed,plant,toothbrush,fridge,laundry,tv">
-        <span class="show" style="--bg-tile:#d8353f;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/christmas-present-hunt.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
-        <span class="name">Christmas present hunt</span>
-        <span class="what">Make them work for the big one.</span>
       </a>
     </li>
     <li class="item wide" data-when="tooth">
@@ -224,6 +210,20 @@
         <span class="show" style="--bg-tile:#7fd0ff;--x:50;--y:48;--z:1.6"><span class="paper"><img src="../assets/printables/bike-certificate.webp" width="1000" height="773" alt="" loading="lazy"></span></span>
         <span class="name">Bike rider certificate</span>
         <span class="what">No training wheels, no holding on.</span>
+      </a>
+    </li>
+    <li class="item" data-when="christmas">
+      <a href="../printable-gift-box/?theme=deer">
+        <span class="show" style="--bg-tile:#ffc27a;--x:50;--y:50;--z:1.35"><span class="paper"><img src="../assets/printables/reindeer-box.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
+        <span class="name">Reindeer gift box</span>
+        <span class="what">The nose goes on the front. The present goes inside.</span>
+      </a>
+    </li>
+    <li class="item" data-when="christmas">
+      <a href="../easter-egg-hunt-clues/?theme=christmas&amp;spots=stairs,bed,plant,toothbrush,fridge,laundry,tv">
+        <span class="show" style="--bg-tile:#d8353f;--x:28;--y:17;--z:2"><span class="paper"><img src="../assets/printables/christmas-present-hunt.webp" width="850" height="1100" alt="" loading="lazy"></span></span>
+        <span class="name">Christmas present hunt</span>
+        <span class="what">Make them work for the big one.</span>
       </a>
     </li>
   </ul>
