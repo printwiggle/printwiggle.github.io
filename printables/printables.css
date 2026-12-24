@@ -48,3 +48,8 @@
 @media (prefers-reduced-motion: reduce) { .paper { transition: none; } .feed .paper { animation: none; } }
 /* Phones cannot point at a sheet, so the one line about it is always there. */
 @media (max-width: 760px) { .what { display: block; font-size: .9rem; line-height: 1.3; } .hover-only { display: none; } }
+/* The marbled sheets: water.js lays wet paint over the picture, and the labels and cut lines over the paint. */
+.water .paper { position: relative; }
+.paper .wet { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .5s; }
+.paper .wet.is-off { opacity: 0; }
+@media print { .wet { display: none; } }

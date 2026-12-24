@@ -1,0 +1,38 @@
+/* Marbled bookmarks. Form and layout come from ../assets/. */
+.p-marble .stage[data-theme] { --stage: #d9b36c; --on-stage: #0e2148; } .p-marble .stage[data-theme="candy"] { --stage: #ffb3c7; } .p-marble .stage[data-theme="ocean"] { --stage: #8fd3d6; } .p-marble .stage[data-theme="sunset"] { --stage: #ffb27a; }
+.p-marble .stage[data-theme="forest"] { --stage: #b5cc8e; } .p-marble .stage[data-theme="holly"] { --stage: #e88f86; } .p-marble .stage[data-theme="night"] { --stage: #33429a; --on-stage: #fff; } .p-marble .stage[data-theme="save"] { --stage: #cfd8e6; }
+.p-marble .dyes i { background: conic-gradient(from 40deg, var(--a) 0 25%, var(--b) 0 50%, var(--c) 0 75%, var(--d) 0); }
+
+/* The tray is exactly the shape of the sheet, so what floats is what prints. */
+.p-marble .sheet-wrap { --ar: 8.5 / 11; --pw: 8.5in; --ph: 11in; position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: var(--ar); border-radius: 3px; background: #f1e6cf; }
+.p-marble .sheet-wrap::before { content: ""; position: absolute; inset: -13px; border-radius: 14px; background: linear-gradient(145deg, #fbfcff, #c4ccda 55%, #e9edf5); box-shadow: 0 30px 60px rgb(10 20 60 / .3), inset 0 0 0 1.5px rgb(255 255 255 / .8), inset 0 0 14px rgb(14 33 72 / .28); }
+.p-marble .sheet-wrap.paper-a4 { --ar: 210 / 297; --pw: 210mm; --ph: 297mm; }
+.p-marble .sheet { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.p-marble .sheet > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tray { cursor: crosshair; touch-action: none; } #tray:focus-visible { outline-offset: -6px; }
+#ink { visibility: hidden; } #over { pointer-events: none; } #over svg { display: block; width: 100%; height: 100%; }
+.is-plain #ink, .is-dry #ink { visibility: visible; } .is-plain #tray { visibility: hidden; }
+/* While you paint, the cut-out shapes are only a hint; on paper they are solid. */
+#over { opacity: .86; transition: opacity .3s; } .is-dry #over { opacity: 1; } #tray:active ~ #over { opacity: .18; }
+.p-marble .lay { background: linear-gradient(100deg, #fff, #f4f1e8 60%, #fffef9); transform: translateY(-104%) rotate(-3deg); visibility: hidden; box-shadow: 0 10px 30px rgb(14 33 72 / .4); }
+.is-laid .lay { visibility: visible; transform: none; transition: transform .62s cubic-bezier(.3, 0, .2, 1); }
+.is-dry .lay { visibility: visible; transform: translateY(-106%) rotate(2deg); transition: transform .85s cubic-bezier(.6, 0, .3, 1); }
+.tip { position: absolute; z-index: 3; left: 50%; top: 46%; translate: -50% -50%; width: max-content; max-width: 86%; margin: 0; padding: 12px 20px; border-radius: 999px; background: #0e2148; color: #fff; font-weight: 700; font-size: 1.05rem; line-height: 1.25; text-align: center; pointer-events: none; animation: tip 2.4s ease-in-out infinite; }
+.tip[hidden] { display: none; }
+@keyframes tip { 50% { transform: translateY(-7px); } }
+.pw .hint.mk-hint { margin: 12px 0 0; }
+.p-marble .dock .play:disabled { opacity: .45; cursor: default; }
+@media (min-width: 901px) { .pw.p-marble .stage.beside { padding-top: 84px; padding-bottom: 116px; } .pw.p-marble .stage.beside .sheet-wrap { max-width: min(100%, calc((100svh - 236px) * 8.5 / 11)); } }
+@media (max-width: 900px) { .p-marble .sheet-wrap { width: calc(100% - 44px); max-width: 420px; } .studio.p-marble:not(.is-recipient) .preview .stage.beside { padding: 24px 14px 34px; min-height: 0; } }
+@media (max-width: 480px) { .p-marble .dock .dyes { display: grid; grid-template-columns: repeat(4, 46px); justify-content: center; } .p-marble .dock .play { flex: 1 1 28%; } .p-marble .dock .go { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } .lay, #over { transition: none !important; } }
+.cuts { background: #0e2148; color: #fff; --soft: #c9d5f5; --strong: #ffd84a; }
+
+/* ---------- Print: only the sheet, at real paper size ---------- */
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print, .p-marble .sheet-wrap::before, .lay, .tip { display: none !important; }
+  main, .preview, .stage { display: block !important; position: static !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .p-marble .sheet-wrap, .pw.p-marble .stage.beside .sheet-wrap { width: var(--pw) !important; height: calc(var(--ph) - 1px) !important; max-width: none !important; aspect-ratio: auto !important; margin: 0 !important; box-shadow: none !important; overflow: hidden; break-inside: avoid; transform: none !important; }
+  #tray { display: none !important; } #ink { visibility: visible !important; } #over { opacity: 1 !important; }
+}
