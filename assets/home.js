@@ -12,7 +12,18 @@
     dust.emit(x, y, { count: 2, colors: ['#ffffff', '#fff3b0', '#ffd23f'], speed: 46, size: 9, gravity: 70, life: .95, spark: true });
   }, { passive: true });
 
-  M.stage(stage, {
+  /* A browser that draws 3D without a graphics card says so here. It keeps the picture and skips the 3D file. */
+  function weak() {
+    var g = null;
+    try { g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch (e) {}
+    var i = g && g.getExtension('WEBGL_debug_renderer_info'), soft = i && /swiftshader|llvmpipe|softpipe|basic render/i.test(g.getParameter(i.UNMASKED_RENDERER_WEBGL));
+    var x = g && g.getExtension('WEBGL_lose_context');
+    if (x) x.loseContext();
+    return !g || !!soft;
+  }
+  var plain = M.reduce || !window.WebGLRenderingContext || weak();
+
+  if (!plain) M.stage(stage, {
     shapes: ['tooth', 'egg', 'coin', 'star'], drift: [0, 0], max: [34, 64], size: 1.15,
     colors: { tooth: ['#ffffff', '#f3f7ff'], coin: ['#ffc62e'], star: ['#1746d1', '#ffffff'], egg: ['#ff7fa8', '#ffffff', '#7fd86b', '#b48cff', '#ff9a4d'] }
   }, function (layer) {
@@ -29,9 +40,9 @@
   });
 
   /* A still picture of the pile stands in when the live one cannot be drawn:
-     reduced motion, no WebGL, the 3D file missing or not here within a second, the graphics context lost, or under ten frames a second. */
+     reduced motion, no graphics card, the 3D file missing or not here within a second, the graphics context lost, or under ten frames a second. */
   function flat(on) { stage.classList.toggle('is-flat', on); }
-  if (M.reduce || !window.WebGLRenderingContext) flat(true);
+  if (plain) flat(true);
   else setTimeout(function () { if (!stage.classList.contains('has-3d')) flat(true); }, 1000);
 
   /* Counts three seconds of frames. Time in a hidden tab or scrolled away does not count. */
