@@ -1,7 +1,6 @@
 /* Print Wiggle tool pages: fill in the blanks on a colored desk, the sheet lies next to them. Loaded after studio.css. */
 .pw { --deep: #fff; --pop: #1746d1; --pop-ink: #fff; --soft: #46567a; --strong: #0e2148; --on: #0e2148; color: #0e2148; }
 .pw :focus-visible { outline-color: #1746d1; }
-.pw .top .brand span { color: inherit; }
 .pw .dock { --bar: #0e2148; background: #0e2148; }
 .pw .dock .go { background: #ffd84a; color: #0e2148; }
 .pw .dock .go:hover { background: #fff; }
@@ -81,7 +80,7 @@ button.more-card b { font-size: 1.45rem; margin-bottom: 4px; } .more-card span b
 .slip-row h3 { font: 700 1.3rem/1.2 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: -.04em; padding-bottom: 14px; border-bottom: 2px dashed #0e2148; } .slip-row p { margin: 0; font-size: .98rem; line-height: 1.55; }
 
 /* Hunt: tick the rooms of a house and its garden */
-.p-hunt .stage { --stage: #9be3b0; overflow: clip; } .p-hunt .stage[data-theme="treasure"] { --stage: #f2c27a; --on-stage: #3a2208; }
+.p-hunt .stage { --stage: #9be3b0; overflow: clip; } .p-hunt .stage[data-theme="christmas"] { --stage: #d8353f; --on-stage: #fff; } .p-hunt:has(.stage[data-theme="christmas"]) .chipset { background: #a81f2b; } .p-hunt .stage[data-theme="treasure"] { --stage: #f2c27a; --on-stage: #3a2208; }
 .p-hunt .stage.beside { align-items: start; } .p-hunt .stage.beside .sheet-wrap { position: sticky; top: 74px; }
 .p-hunt .write { max-width: 570px; }
 .who { display: flex; flex-wrap: wrap; gap: 10px; }
