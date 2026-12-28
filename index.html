@@ -26,10 +26,25 @@
 <link rel="icon" href="./assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/icon-180.png?v=2">
 <link rel="preload" href="./assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="./assets/img/pile-phone.webp" as="image" type="image/webp" media="(max-width: 599px)" fetchpriority="high">
-<link rel="preload" href="./assets/img/pile-wide.webp" as="image" type="image/webp" media="(min-width: 600px)" fetchpriority="high">
+<script>
+/* Picks the season of the home page by the visitor's date, before the first paint. home.css and home.js read it, and only the picture of that season is fetched early.
+   valentine: December 26 to February 14. easter: from then to Easter Sunday. plain: the rest of the year. */
+(function () {
+  'use strict';
+  var now = new Date(), y = now.getFullYear(), day = new Date(y, now.getMonth(), now.getDate());
+  /* Easter Sunday, Gregorian calendar. */
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  var h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  var easter = new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+  var season = day >= new Date(y, 11, 26) || day <= new Date(y, 1, 14) ? 'valentine' : day <= easter ? 'easter' : 'plain';
+  document.documentElement.setAttribute('data-season', season);
+  var pic = document.createElement('link'); pic.rel = 'preload'; pic.as = 'image'; pic.type = 'image/webp'; pic.fetchPriority = 'high';
+  pic.href = './assets/img/pile-' + season + (matchMedia('(max-width: 599px)').matches ? '-phone' : '') + '.webp'; document.head.appendChild(pic);
+})();
+</script>
 <link rel="stylesheet" href="./assets/site.css?v=2">
-<link rel="stylesheet" href="./assets/home.css">
+<link rel="stylesheet" href="./assets/home.css?v=2">
 <noscript><style>.hero .stage::before { content: ""; }</style></noscript>
 <script src="./assets/stats.js" defer></script>
 <script src="./assets/lang.js" defer></script>
@@ -89,18 +104,23 @@
         <p>Personalize it in a minute and print it at home. No account, no watermark, and nothing you type leaves your device.</p>
         <div class="hero-go">
           <a class="btn btn-primary" href="printables/">Choose a printable</a>
-          <a class="btn" href="classroom-valentines/">Classroom valentines</a>
+          <a class="btn on-plain" href="tooth-fairy-letter/">Tooth fairy letter</a>
+          <a class="btn on-valentine" href="classroom-valentines/">Classroom valentines</a>
+          <a class="btn on-easter" href="easter-egg-hunt-clues/">Easter egg hunt clues</a>
         </div>
       </div>
+      <a class="hero-sheet on-plain" href="tooth-fairy-letter/" tabindex="-1" aria-hidden="true"><img src="assets/img/tooth-fairy-letter.webp" width="680" height="880" alt="" loading="lazy"></a>
+      <a class="hero-sheet on-valentine" href="classroom-valentines/" tabindex="-1" aria-hidden="true"><img src="assets/printables/classroom-valentines.webp" width="850" height="1100" alt="" loading="lazy"></a>
+      <a class="hero-sheet on-easter" href="easter-egg-hunt-clues/" tabindex="-1" aria-hidden="true"><img src="assets/img/easter-egg-hunt-clues.webp" width="680" height="880" alt="" loading="lazy"></a>
     </div>
   </section>
   <ul class="tiles">
     <li class="tile t-box">
-      <div class="tile-art"><img src="assets/printables/gift-box-folded.webp" srcset="assets/printables/gift-box-folded-560.webp 560w, assets/printables/gift-box-folded.webp 900w" sizes="(max-width: 540px) calc(74vw - 14px), 305px" width="900" height="900" alt="A striped paper gift box with a bow and a name on the lid" loading="lazy"></div>
+      <div class="tile-art"><img src="assets/printables/party-box-folded.webp" srcset="assets/printables/party-box-folded-560.webp 560w, assets/printables/party-box-folded.webp 900w" sizes="(max-width: 540px) calc(74vw - 14px), 305px" width="900" height="900" alt="A paper gift box with birthday confetti and a name on the lid" loading="lazy"></div>
       <div class="tile-text">
-        <h2><a href="printable-gift-box/">Fold-up Gift Box</a></h2>
-        <p>Type a name, print one sheet, then cut and fold it into a small box. Christmas, birthday and color-in designs.</p>
-        <a class="btn" href="printable-gift-box/">Make a gift box</a>
+        <h2><a href="printable-gift-box/?theme=party">Fold-up Gift Box</a></h2>
+        <p>Type a name, print one sheet, then cut and fold it into a small box. Birthday, heart, Christmas and color-in designs.</p>
+        <a class="btn" href="printable-gift-box/?theme=party">Make a gift box</a>
       </div>
     </li>
     <li class="tile t-letter">
@@ -161,7 +181,7 @@
   </div>
 </footer>
 <script src="./assets/motion.js"></script>
-<script src="./assets/home.js"></script>
-<script src="./assets/box-tile.js"></script>
+<script src="./assets/home.js?v=2"></script>
+<script src="./assets/box-tile.js?v=2"></script>
 </body>
 </html>

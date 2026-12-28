@@ -1,4 +1,4 @@
-/* Home page: teeth, coins, eggs and stars to push around. */
+/* Home page: things to push around. The English page changes them with the season (data-season). */
 (function () {
   'use strict';
   var M = window.Motion, stage = document.getElementById('stage'), title = document.querySelector('.hero h1'), run = M.sequence();
@@ -23,10 +23,15 @@
   }
   var plain = M.reduce || !window.WebGLRenderingContext || weak();
 
-  if (!plain) M.stage(stage, {
-    shapes: ['tooth', 'egg', 'coin', 'star'], drift: [0, 0], max: [34, 64], size: 1.15,
+  var PILE = {
+    valentine: { shapes: ['heart', 'heart', 'star'], colors: { heart: ['#e3123f', '#ffffff', '#ff4f7d', '#a90f3c'], star: ['#ffc62e'] } },
+    easter: { shapes: ['egg', 'egg', 'star'], colors: { egg: ['#ff7fa8', '#ffffff', '#7fd86b', '#b48cff', '#ff9a4d'], star: ['#1746d1', '#ffffff'] } },
+    plain: { shapes: ['tooth', 'coin', 'star'], colors: { tooth: ['#ffffff', '#f3f7ff'], coin: ['#ffc62e'], star: ['#1746d1', '#ffffff'] } }
+  }[document.documentElement.getAttribute('data-season')] || {
+    shapes: ['tooth', 'egg', 'coin', 'star'],
     colors: { tooth: ['#ffffff', '#f3f7ff'], coin: ['#ffc62e'], star: ['#1746d1', '#ffffff'], egg: ['#ff7fa8', '#ffffff', '#7fd86b', '#b48cff', '#ff9a4d'] }
-  }, function (layer) {
+  };
+  if (!plain) M.stage(stage, { shapes: PILE.shapes, drift: [0, 0], max: [34, 64], size: 1.15, colors: PILE.colors }, function (layer) {
     layer.pour.apply(null, M.middle(stage));
     /* If the picture is already up, it drops away while the live pile falls in. */
     if (stage.classList.contains('is-flat')) {

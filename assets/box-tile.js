@@ -5,14 +5,14 @@
   var tile = document.querySelector('.t-box'), wide = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
   if (!tile || window.Motion.reduce || !window.IntersectionObserver) return;
   var here = document.currentScript.src.replace(/[^/]*$/, ''), art = tile.querySelector('.tile-art');
-  var U = .644, WHO = { shape: 'cube', look: 'candy', paper: 'letter', name: 'Mia', from: 'Dad', words: 'Do not shake' };
+  var U = .644, WHO = { shape: 'cube', look: 'party', paper: 'letter', name: 'Mia', from: 'Dad', words: 'Do not shake' };
   var fold, tilt, dust, wait = 0, pop = 0, asked = false;
 
   function near() {
     if (asked || !wide.matches) return;
     asked = true; seen.disconnect();
     var s = document.createElement('script'), sheet = new Image();
-    sheet.src = here + 'printables/gift-box.webp';
+    sheet.src = here + 'printables/party-box.webp';
     s.src = here + '../printable-gift-box/tool.js';
     s.onload = function () { Promise.all([document.fonts.load('800 40px "Bricolage Grotesque"'), sheet.decode()]).then(build, function () {}); };
     document.head.appendChild(s);
@@ -29,7 +29,7 @@
     fold.innerHTML = '<span class="bx-floor"></span><div class="bx-tilt"><div class="bx-shake"><div class="bx-box">' + side('bottom') +
       '<div class="bx-left">' + side('left') + '</div><div class="bx-right">' + side('right') + '</div><div class="bx-front">' + side('front') + '</div>' +
       '<div class="bx-back">' + side('back') + '<div class="bx-lid">' + side('lid') + '</div></div>' +
-      '<img class="bx-sheet" src="' + here + 'printables/gift-box.webp" alt=""></div></div></div>';
+      '<img class="bx-sheet" src="' + here + 'printables/party-box.webp" alt=""></div></div></div>';
     tile.appendChild(fold);
     tilt = fold.querySelector('.bx-tilt');
     dust = window.Motion.bits(tile);
@@ -62,7 +62,7 @@
       tile.classList.add('is-open');
       pop = setTimeout(function () {
         var b = fold.getBoundingClientRect();
-        dust.emit(b.left, b.top - 60, { count: 34, colors: ['#ffffff', '#ffd23f', '#ff8f8f', '#8ed3a6'], speed: 330, up: 170, size: 12, gravity: 520, life: 1.3, spark: true });
+        dust.emit(b.left, b.top - 60, { count: 34, colors: ['#ffffff', '#ffd23f', '#ff8fb4', '#7fd0ff'], speed: 330, up: 170, size: 12, gravity: 520, life: 1.3, spark: true });
       }, 180);
     }, 520);
   }

@@ -67,7 +67,7 @@
 .bx-box .bx-right { left: 100%; transform-origin: 0 50%; transform: rotateY(90deg); }
 .bx-box .bx-front { top: 100%; transform-origin: 50% 0; transform: rotateX(-90deg); transition-delay: .12s; }
 .bx-box .bx-back { bottom: 100%; transform-origin: 50% 100%; transform: rotateX(90deg); transition-delay: .12s; }
-.bx-box .bx-lid { left: 0; bottom: 100%; transform-origin: 50% 100%; transform: rotateX(90deg); transition-delay: .5s; }
+.bx-box .bx-lid { left: 0; bottom: 100%; transform-origin: 50% 100%; transform: rotateX(90deg); transition-delay: .12s; }
 .bx-left i, .bx-right i { opacity: .2; }
 .bx-sheet { position: absolute; left: calc(-305 * var(--s)); top: calc(-575 * var(--s)); width: calc(850 * var(--s)); height: calc(1100 * var(--s)); max-width: none; opacity: 0; transform: translateZ(1px); backface-visibility: hidden; box-shadow: 0 -20px 46px rgb(3 40 22 / .4); transition: opacity .16s; }
 .bx-floor { position: absolute; width: 170px; height: 42px; left: -85px; top: 78px; border-radius: 50%; background: radial-gradient(closest-side, rgb(3 34 20 / .5), transparent); transition: opacity .4s .5s; }
@@ -83,3 +83,31 @@
 .is-open .bx-sheet { opacity: 1; transition: opacity .4s 1.15s; }
 .is-open .bx-floor { opacity: 0; transition: opacity .2s; }
 @media (prefers-reduced-motion: reduce) { .tiles .t-box:hover .tile-art img { animation: none; } }
+
+/* The season of the first screen: a script in the head sets data-season on the English page. Without scripts the plain one shows. */
+html[data-season="valentine"] .hero .stage { --stage: #ffb0c6; }
+html[data-season="easter"] .hero .stage { --stage: #ffd84a; }
+html:not([data-season="valentine"]) .on-valentine, html:not([data-season="easter"]) .on-easter,
+html[data-season="valentine"] .on-plain, html[data-season="easter"] .on-plain { display: none; }
+html[data-season="valentine"] .hero .stage::before { background-image: url(img/pile-valentine.webp); }
+html[data-season="easter"] .hero .stage::before { background-image: url(img/pile-easter.webp); }
+html[data-season="plain"] .hero .stage::before { background-image: url(img/pile-plain.webp); }
+@media (max-width: 599px) {
+  html[data-season="valentine"] .hero .stage::before { background-image: url(img/pile-valentine-phone.webp); }
+  html[data-season="easter"] .hero .stage::before { background-image: url(img/pile-easter-phone.webp); }
+  html[data-season="plain"] .hero .stage::before { background-image: url(img/pile-plain-phone.webp); }
+}
+/* Until the font arrives: Arial cut to the same width, so the narrower headline of wide screens does not change its lines and nothing jumps. */
+@font-face { font-family: "Hero Arial"; font-weight: 400; src: local("Arial"), local("ArialMT"); size-adjust: 93.3%; ascent-override: 99.7%; descent-override: 28.9%; line-gap-override: 0%; }
+@font-face { font-family: "Hero Arial"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 90.1%; ascent-override: 103.2%; descent-override: 30%; line-gap-override: 0%; }
+@font-face { font-family: "Hero Arial"; font-weight: 800; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 81.4%; ascent-override: 114.3%; descent-override: 33.2%; line-gap-override: 0%; }
+@media (min-width: 900px) { html[data-season] .hero-text { --font-ui: "Bricolage Grotesque", "Hero Arial", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-family: var(--font-ui); } }
+/* The real sheet, standing in the pile. */
+.hero-sheet { justify-self: center; width: min(62%, 270px); margin: -14px 0 -150px; rotate: 4deg; transition: rotate .5s var(--ease), translate .6s var(--ease); }
+.hero-sheet img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 24px 50px rgb(14 33 72 / .35); }
+.hero-sheet:hover { rotate: 0deg; translate: 0 -12px; }
+@media (min-width: 900px) {
+  html[data-season] .hero-text { max-width: 66%; }
+  html[data-season] .hero h1 { font-size: clamp(3.4rem, 6.3vw, 5.8rem); }
+  .hero-sheet { position: absolute; right: clamp(40px, 7vw, 130px); top: 50%; width: min(25vw, 400px, 62vh); margin: 0; transform: translateY(-50%); }
+}
