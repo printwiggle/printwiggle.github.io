@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="../assets/site.css?v=2">
 <link rel="stylesheet" href="tool.css">
 <link rel="stylesheet" href="../assets/studio.css?v=2">
+<link rel="stylesheet" href="cats.css">
 <link rel="stylesheet" href="../assets/desk.css?v=2">
 <script type="application/ld+json">
 {
@@ -72,7 +73,7 @@
      "name": "How many cards do I get?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Eight to a page. Paste a class list and you get one card per name, on as many pages as it takes, up to 40 names."
+      "text": "Eight flat cards or six standing cats to a page. Paste a class list and you get one card per name, on as many pages as it takes, up to 40 names."
      }
     },
     {
@@ -155,9 +156,10 @@ Leo" rows="6"></textarea></label>
         <p class="hint" id="count" role="status"></p>
         <div id="row-pages" class="pages"><span aria-hidden="true">Blank pages</span><div class="chipset " role="radiogroup" aria-label="Pages"><label><input type="radio" name="pages" value="1" checked><b>1</b></label><label><input type="radio" name="pages" value="2"><b>2</b></label><label><input type="radio" name="pages" value="3"><b>3</b></label><label><input type="radio" name="pages" value="4"><b>4</b></label></div></div>
         <div class="stickers" id="arts" role="group" aria-label="Drawings"></div>
+        <p class="cat-how" id="cat-how" hidden>Fold on the dotted line first. Then cut around the cat once, through both layers. Leave the ear tips joined and it stands up.</p>
       </div>
       <div class="dock">
-        <div class="part"><div class="chipset " role="radiogroup" aria-label="Color"><label><input type="radio" name="ink" value="full" checked><b>Full color</b></label><label><input type="radio" name="ink" value="save"><b>Save ink</b></label></div></div><div class="part"><span class="pick" data-pick="Paper"><span hidden><label><input type="radio" name="paper" value="letter" checked>US Letter</label><label><input type="radio" name="paper" value="a4">A4</label></span></span></div>
+        <div class="part"><span class="pick" data-pick="Shape"><span hidden><label><input type="radio" name="shape" value="flat" checked>Flat cards</label><label><input type="radio" name="shape" value="cats">Standing cats</label></span></span></div><div class="part"><div class="chipset " role="radiogroup" aria-label="Color"><label><input type="radio" name="ink" value="full" checked><b>Full color</b></label><label><input type="radio" name="ink" value="save"><b>Save ink</b></label></div></div><div class="part"><span class="pick" data-pick="Paper"><span hidden><label><input type="radio" name="paper" value="letter" checked>US Letter</label><label><input type="radio" name="paper" value="a4">A4</label></span></span></div>
         <button type="button" class="play" id="btn-shuffle">New wording</button>
         <button type="button" class="go" id="btn-print">Print the valentines</button>
       </div>
@@ -167,7 +169,7 @@ Leo" rows="6"></textarea></label>
   <div class="under no-print">
     <section class="split top-split ">
       <div><h2 class="is-long">How it works</h2><p class="lead">Paste the class list and every card comes out with a name on it. No writing twenty-four names the night before. The names stay on this device.</p></div>
-      <ol class="steps "><li><b>Paste the class list.</b> Copy it from the teacher’s email. One child per line is easiest.</li><li><b>Pick the drawings.</b> Eight are on to start with. Switch any of them off, or add the extra dinosaurs.</li><li><b>Print and cut.</b> Eight cards to a page, with dotted lines.</li></ol>
+      <ol class="steps "><li><b>Paste the class list.</b> Copy it from the teacher’s email. One child per line is easiest.</li><li><b>Pick the drawings.</b> Eight are on to start with. Switch any of them off, or add the extra dinosaurs.</li><li><b>Print and cut.</b> Eight flat cards to a page, or six cats that fold and stand up.</li></ol>
     </section>
 
     <section class="band hearts">
@@ -178,7 +180,7 @@ Leo" rows="6"></textarea></label>
     <section class="faq ">
       <h2>Questions parents ask</h2>
       <div>
-        <details><summary>How many cards do I get?</summary><p>Eight to a page. Paste a class list and you get one card per name, on as many pages as it takes, up to 40 names.</p></details>
+        <details><summary>How many cards do I get?</summary><p>Eight flat cards or six standing cats to a page. Paste a class list and you get one card per name, on as many pages as it takes, up to 40 names.</p></details>
         <details><summary>Are the names uploaded?</summary><p>No. The cards are put together inside your browser. The names are not sent or stored, and they are gone when you close the page.</p></details>
         <details><summary>Can my child write the names by hand?</summary><p>Yes. Leave the class list empty and every card has a line after To.</p></details>
         <details><summary>Do the messages suit kids who are just friends?</summary><p>Yes. The eight cards that are on to start with are all about being friends or classmates, and the extra dinosaurs say something kind. Click a message to change it, or switch off a drawing you do not want.</p></details>
@@ -206,7 +208,8 @@ Leo" rows="6"></textarea></label>
 
 <script src="../assets/motion.js"></script>
 <script src="art.js"></script>
-<script src="tool.js"></script>
+<script src="cats.js"></script>
+<script src="tool.js?v=2"></script>
 <script src="../assets/paper.js"></script>
 <script src="../assets/studio.js?v=2"></script>
 <script src="stickers.js"></script>

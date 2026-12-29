@@ -1,7 +1,7 @@
 /* Classroom valentines. Runs fully in the browser: no network calls, no storage. */
 (function () {
   'use strict';
-  var ART = window.VALENTINE_ART, IDS = Object.keys(ART), PER = 8, MAX = 40;
+  var FLAT = window.VALENTINE_ART, CATS = window.STAND_CATS, ART = Object.assign({}, FLAT, CATS), IDS = Object.keys(FLAT), PER = 8, MAX = 40;
   var $ = function (id) { return document.getElementById(id); };
   var wrap = $('sheetWrap'), variant = 0, custom = {}, page = 0, pages = 1;
   function val(n) { var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
@@ -19,18 +19,22 @@
     });
     return out.map(function (s) { return s.slice(0, 24).trim(); }).filter(Boolean);
   }
-  function picked() { return Array.prototype.map.call(document.querySelectorAll('input[name="art"]:checked'), function (i) { return i.value; }); }
+  function cats() { return val('shape') === 'cats'; }
+  function picked() { if (cats()) return Object.keys(CATS); return Array.prototype.map.call(document.querySelectorAll('input[name="art"]:checked'), function (i) { return i.value; }); }
 
   function card(id, to, from) {
-    var a = ART[id], c = el('div', 'v'), box = el('div', 'v-in'), art = el('div', 'v-art'), mid = el('div', 'v-mid'), who = el('div', 'v-who');
+    var a = ART[id], c = el('div', 'v'), box = el('div', a.stand ? 'cat' : 'v-in'), art = el('div', 'v-art'), mid = el('div', 'v-mid'), who = el('div', 'v-who');
     box.style.setProperty('--v', a.bg); box.style.setProperty('--vi', a.ink);
-    art.innerHTML = a.art;
+    if (a.stand) box.innerHTML = a.art; else art.innerHTML = a.art;
     var say = el('div', 'v-say', custom[id] != null ? custom[id] : a.say[variant]);
     say.contentEditable = 'true'; say.spellcheck = true; say.dataset.art = id;
     say.setAttribute('role', 'textbox'); say.setAttribute('aria-label', a.label + ' card message. You can edit it.');
     mid.appendChild(say);
     [['To', to], ['From', from]].forEach(function (p) { var s = el('span', '', p[0]); s.appendChild(el('b', '', p[1])); who.appendChild(s); });
-    box.appendChild(art); box.appendChild(mid); box.appendChild(who); c.appendChild(box);
+    if (!a.stand) box.appendChild(art);
+    box.appendChild(mid); box.appendChild(who);
+    if (a.stand) return box;
+    c.appendChild(box);
     return c;
   }
 
@@ -44,6 +48,7 @@
   function render() {
     var list = names(), over = list.length > MAX, art = picked(), from = clean($('f-from').value);
     list = list.slice(0, MAX);
+    PER = cats() ? 6 : 8; $('arts').hidden = cats(); $('cat-how').hidden = !cats();
     pages = list.length ? Math.ceil(list.length / PER) : +val('pages');
     $('row-pages').hidden = list.length > 0;
     var spare = pages * PER - list.length;
@@ -52,7 +57,7 @@
     wrap.classList.toggle('paper-a4', val('paper') === 'a4');
     wrap.textContent = '';
     for (var p = 0; p < pages; p++) {
-      var s = el('article', 'sheet ink-' + val('ink'));
+      var s = el('article', 'sheet ink-' + val('ink') + (cats() ? ' is-cats' : ''));
       for (var i = 0; i < PER; i++) { var n = p * PER + i; s.appendChild(card(art[n % art.length], list[n] || '', from)); }
       wrap.appendChild(s);
     }
@@ -60,7 +65,7 @@
     var tag = $('page-size') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'page-size' }));
     tag.textContent = '@page { size: ' + (val('paper') === 'a4' ? 'A4' : 'letter') + ' portrait; margin: 0; }';
     /* The last drawing cannot be switched off. */
-    document.querySelectorAll('input[name="art"]').forEach(function (i) { i.disabled = i.checked && art.length === 1; });
+    document.querySelectorAll('input[name="art"]').forEach(function (i) { i.disabled = !cats() && i.checked && art.length === 1; });
     show(); fit();
   }
 
@@ -111,7 +116,7 @@
   /* Optional presets from the address bar, e.g. ?art=rocket,robot&ink=save */
   var q = new URLSearchParams(location.search), want = (q.get('art') || '').split(',').filter(function (id) { return IDS.indexOf(id) >= 0; });
   if (want.length) document.querySelectorAll('input[name="art"]').forEach(function (i) { i.checked = want.indexOf(i.value) >= 0; });
-  ['ink', 'paper', 'pages'].forEach(function (n) {
+  ['shape', 'ink', 'paper', 'pages'].forEach(function (n) {
     var v = (q.get(n) || '').replace(/[^a-z0-9]/gi, ''), i = v && document.querySelector('input[name="' + n + '"][value="' + v + '"]');
     if (i) i.checked = true;
   });
