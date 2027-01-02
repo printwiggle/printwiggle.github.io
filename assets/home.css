@@ -111,3 +111,27 @@ html[data-season="plain"] .hero .stage::before { background-image: url(img/pile-
   html[data-season] .hero h1 { font-size: clamp(3.4rem, 6.3vw, 5.8rem); }
   .hero-sheet { position: absolute; right: clamp(40px, 7vw, 130px); top: 50%; width: min(25vw, 400px, 62vh); margin: 0; transform: translateY(-50%); }
 }
+
+/* Bookmarks: real prints from the bookmark page, hanging from ribbons. */
+.t-book { --t: #ff8a4c; --ti: #2a1038; grid-column: 1 / -1; }
+.t-book .tile-art { display: flex; justify-content: center; gap: clamp(8px, 3%, 30px); height: auto; padding: 0 16px 24px; overflow: visible; }
+.t-book .tile-art span { position: relative; flex: 0 1 112px; margin-top: var(--d); rotate: var(--r); transform-origin: 50% calc(-1 * var(--d)); transition: rotate .7s var(--ease); }
+.t-book .tile-art span::before { content: ""; position: absolute; z-index: 1; left: calc(50% - 4px); bottom: calc(100% - 15px); width: 8px; height: 140px; border-radius: 0 0 4px 4px; background: #d8334a; }
+.t-book .tile-art span:nth-child(1) { --d: 62px; --r: 2.2deg; }
+.t-book .tile-art span:nth-child(2) { --d: 34px; --r: .9deg; }
+.t-book .tile-art span:nth-child(3) { --d: 74px; --r: -.3deg; }
+.t-book .tile-art span:nth-child(4) { --d: 40px; --r: -1.3deg; }
+.t-book .tile-art span:nth-child(5) { --d: 58px; --r: -2.3deg; }
+.tiles .t-book .tile-art img { width: 100%; margin: 0; rotate: none; translate: none; border-radius: 3px; box-shadow: 0 14px 26px rgb(74 20 10 / .35); }
+@media (max-width: 479px) { .t-book .tile-art span:nth-child(5) { display: none; } }
+@media (min-width: 900px) {
+  .t-book { flex-direction: row-reverse; align-items: center; }
+  .t-book .tile-art { flex: 1 1 58%; align-self: flex-start; padding: 0 40px 44px 0; }
+  .t-book .tile-text { flex: 0 1 42%; margin: 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .t-book:hover .tile-art span { animation: bk-sway 1.6s ease-in-out; }
+  .t-book .tile-art span:nth-child(2n) { animation-delay: .09s !important; }
+  .t-book .tile-art span:nth-child(3n) { animation-delay: .17s !important; }
+}
+@keyframes bk-sway { 0%, 100% { rotate: var(--r); } 20% { rotate: 7deg; } 45% { rotate: -5deg; } 70% { rotate: 3deg; } 87% { rotate: -1deg; } }
